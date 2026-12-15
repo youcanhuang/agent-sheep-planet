@@ -78,10 +78,22 @@ async function poster(d){
   line(grade(d)+' 级   /   '+d.kind+'   /   '+d.category,86,465,34,'#2461ee',650);
   const last=wrap(d.name,570,58);
   const after=wrap(d.benefit,last+16,46);
-  if(after<=844){
-    line('第一步',86,Math.max(after,790),30,'#2461ee',700);
+  if(after<=820){
+    const y=Math.max(after,776);
+    line('第一步',86,y,30,'#2461ee',700);
     const hint=d.steps[0];
-    line(hint.length>30?hint.slice(0,29)+'…':hint,86,Math.max(after,790)+50,30,'#40587a');
+    let first='';
+    c.font='500 30px "PingFang SC","Microsoft YaHei",sans-serif';
+    for(const ch of hint){
+      if(c.measureText(first+ch).width>875)break;
+      first+=ch;
+    }
+    if(first.length<hint.length){
+      const cut=Math.max(first.lastIndexOf('，'),first.lastIndexOf('。'),first.lastIndexOf(' '));
+      if(cut>first.length/2)first=first.slice(0,cut+1);
+    }
+    line(first,86,y+43,30,'#40587a',500);
+    if(first.length<hint.length)line(hint.slice(first.length),86,y+82,30,'#40587a',500);
   }
   line(terms(d).join(' · '),86,935,33,'#40587a');
   line(d.ends?'截止日 '+d.ends+'（北京时间）':d.cycle,86,1000,34,'#2461ee');
