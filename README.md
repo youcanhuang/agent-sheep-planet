@@ -6,6 +6,14 @@
 
 网页在打开时获取最新检查结果，保持前台打开时每五分钟同步一次。GitHub Actions 计划在每小时第 17 分钟检查官网，无需维护者的电脑开机。云端排队可能导致延迟，请以页面上的实际检查时间为准。超过 36 小时未更新会标为待核对。
 
+## 查看更新和发布记录
+
+- [Git 提交历史](https://github.com/youcanhuang/agent-sheep-planet/commits/main/)可以查看每次改动。点开“更新福利额度与核对状态”，就能对比两次核对结果。
+- [GitHub Actions 运行记录](https://github.com/youcanhuang/agent-sheep-planet/actions/workflows/refresh.yml)可以查看每小时的任务。点开一次运行，查看 `check`（核对和测试）与 `deploy`（发布网站）是否成功。
+- [GitHub Pages 部署记录](https://github.com/youcanhuang/agent-sheep-planet/deployments)可以查看网站发布历史。选择 `github-pages`，查看当前生效的版本。
+
+自动任务先把核对结果保存到 Git，再发布网站。要确认新数据已经上线，请查看部署状态，并对照[福利广场](https://youcanhuang.github.io/agent-sheep-planet/)显示的检查时间。
+
 ## 数据维护
 
 - `docs/deals.js` 保存产品说明和官方链接。
