@@ -1,84 +1,84 @@
 {
   "version": 1,
-  "at": 1797294564325,
+  "at": 1797297011103,
   "rows": [
     {
       "id": "manus",
       "amount": 300,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "trae",
       "amount": 500,
-      "state": "matched",
+      "state": "network",
       "confirmed": 1797294564325
     },
     {
       "id": "githubcopilot",
       "amount": 2000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "claude",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "qoder",
       "amount": 300,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "lovable",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "codex",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "workbuddy",
       "amount": 500,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "runway",
       "amount": 125,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "tencentcloud",
       "amount": 15000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "kiro",
       "amount": 50,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "notion",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "n8n",
       "amount": 1000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "perplexity",
@@ -89,32 +89,32 @@
     {
       "id": "suno",
       "amount": null,
-      "state": "network",
+      "state": "format",
       "confirmed": null
     },
     {
       "id": "bailian",
       "amount": null,
-      "state": "matched",
+      "state": "network",
       "confirmed": 1797294564325
     },
     {
       "id": "openai",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "make",
       "amount": 1000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "elevenlabs",
       "amount": 10000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "qwen",
@@ -125,134 +125,134 @@
     {
       "id": "grok",
       "amount": null,
-      "state": "network",
-      "confirmed": null
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "kimi",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "genspark",
-      "amount": null,
-      "state": "network",
-      "confirmed": null
+      "amount": 100,
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "antigravity",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "opencode",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "gemini",
       "amount": null,
-      "state": "network",
-      "confirmed": null
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "notebooklm",
-      "amount": null,
-      "state": "network",
-      "confirmed": null
+      "amount": 50,
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "junie",
       "amount": null,
-      "state": "network",
-      "confirmed": null
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "gamma",
-      "amount": null,
-      "state": "network",
-      "confirmed": null
+      "amount": 400,
+      "state": "matched",
+      "confirmed": 1797297011103
     },
     {
       "id": "doubao",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "deepseek",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "qianwen",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "yuanbao",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "minimax",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "chatglm",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "openclaw",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "hermesagent",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "dify",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "cline",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "claudecode",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "traecampus",
       "amount": 2000,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     },
     {
       "id": "traeteam",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797294564325
+      "confirmed": 1797297011103
     }
   ]
 }
