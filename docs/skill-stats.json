@@ -1,0 +1,1574 @@
+{
+  "at": 1797298923281,
+  "repos": {
+    "anthropics/skills": {
+      "stars": 208105,
+      "pushed": "2026-12-04T17:29:03Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 208105
+      },
+      "changed": []
+    },
+    "openai/skills": {
+      "stars": 29884,
+      "pushed": "2026-10-28T17:31:41Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 29884
+      },
+      "changed": []
+    },
+    "obra/superpowers": {
+      "stars": 337892,
+      "pushed": "2026-12-12T00:33:23Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 337892
+      },
+      "changed": []
+    },
+    "vercel-labs/agent-skills": {
+      "stars": 35935,
+      "pushed": "2026-12-11T12:34:38Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 35935
+      },
+      "changed": []
+    },
+    "vercel-labs/skills": {
+      "stars": 43694,
+      "pushed": "2026-12-15T01:27:45Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 43694
+      },
+      "changed": []
+    },
+    "JimLiu/baoyu-skills": {
+      "stars": 28421,
+      "pushed": "2026-11-20T05:47:41Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 28421
+      },
+      "changed": []
+    },
+    "coreyhaines31/marketingskills": {
+      "stars": 66342,
+      "pushed": "2026-12-14T19:10:48Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 66342
+      },
+      "changed": []
+    },
+    "googleworkspace/cli": {
+      "stars": 32777,
+      "pushed": "2026-12-11T01:12:50Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 32777
+      },
+      "changed": []
+    },
+    "microsoft/skills": {
+      "stars": 3341,
+      "pushed": "2026-12-14T23:15:11Z",
+      "checked": 1797298923281,
+      "history": {
+        "2026-12-15": 3341
+      },
+      "changed": []
+    }
+  },
+  "candidates": [
+    {
+      "repo": "anthropics/skills",
+      "dir": "skills/academy-guide",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "anthropics/skills",
+      "dir": "skills/brand-guidelines",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "anthropics/skills",
+      "dir": "skills/claude-api",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "anthropics/skills",
+      "dir": "skills/discernment-nudge",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "anthropics/skills",
+      "dir": "skills/slack-gif-creator",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/aspnet-core",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/chatgpt-apps",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/cli-creator",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/cloudflare-deploy",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/define-goal",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma-code-connect-components",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma-create-new-file",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma-generate-design",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma-generate-library",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma-use",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/figma",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/hatch-pet",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/linear",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/migrate-to-codex",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/netlify-deploy",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/pdf",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/playwright-interactive",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/render-deploy",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/screenshot",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/security-best-practices",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/security-ownership-map",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/security-threat-model",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/sentry",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/vercel-deploy",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/winui-app",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "openai/skills",
+      "dir": "skills/.curated/yeet",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/diagnosing-superpowers",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/dispatching-parallel-agents",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/finishing-a-development-branch",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/subagent-driven-development",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/using-git-worktrees",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "obra/superpowers",
+      "dir": "skills/using-superpowers",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "dir": "skills/deploy-to-vercel",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "dir": "skills/react-view-transitions",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "dir": "skills/vercel-cli-with-tokens",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "dir": "skills/vercel-optimize",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "dir": "skills/writing-guidelines",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-comic",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-danger-gemini-web",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-danger-x-to-markdown",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-electron-extract",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-image-gen",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-markdown-to-html",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-podcast-summary",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-post-to-wechat",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-post-to-weibo",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-post-to-x",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-wechat-summary",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "JimLiu/baoyu-skills",
+      "dir": "skills/baoyu-youtube-transcript",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/ab-testing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/ad-creative",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/ads",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/ai-seo",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/analytics",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/aso",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/attribution",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/churn-prevention",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/co-marketing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/cold-email",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/community-marketing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/competitor-profiling",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/competitors",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/conversion-tracking",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/cro",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/directory-submissions",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/emails",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/events",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/free-tools",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/image",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/influencer-marketing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/lead-magnets",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/link-building",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/marketing-council",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/marketing-loops",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/marketing-plan",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/marketing-psychology",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/offers",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/onboarding",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/paywalls",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/popups",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/pricing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/product-marketing",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/programmatic-seo",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/prospecting",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/public-relations",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/referrals",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/reverse-engineer-marketing",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/revops",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/sales-enablement",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/schema",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/signup",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/site-architecture",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/sms",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "dir": "skills/video",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-admin-reports",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-calendar-insert",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-calendar",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-chat-send",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-chat",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-classroom",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-docs-write",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-docs",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-drive-upload",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-drive",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-events-renew",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-events-subscribe",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-events",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-forms",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-forward",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-read",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-reply-all",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-reply",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-send",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-triage",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail-watch",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-gmail",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-keep",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-meet",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-modelarmor-create-template",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-modelarmor-sanitize-prompt",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-modelarmor-sanitize-response",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-modelarmor",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-people",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-script-push",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-script",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-shared",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-sheets-append",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-sheets",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-slides",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-tasks",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-workflow-email-to-task",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-workflow-file-announce",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/gws-workflow",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-content-creator",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-customer-support",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-event-coordinator",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-exec-assistant",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-hr-coordinator",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-it-admin",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-project-manager",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-researcher",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-sales-ops",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/persona-team-lead",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-backup-sheet-as-csv",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-batch-invite-to-event",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-block-focus-time",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-bulk-download-folder",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-collect-form-responses",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-compare-sheet-tabs",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-copy-sheet-for-new-month",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-classroom-course",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-doc-from-template",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-events-from-sheet",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-expense-tracker",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-feedback-form",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-gmail-filter",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-meet-space",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-presentation",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-shared-drive",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-task-list",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-create-vacation-responder",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-draft-email-from-doc",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-email-drive-link",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-find-free-time",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-find-large-files",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-forward-labeled-emails",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-generate-report-from-sheet",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-label-and-archive-emails",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-log-deal-update",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-organize-drive-folder",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-plan-weekly-schedule",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-post-mortem-setup",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-reschedule-meeting",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-review-meet-participants",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-review-overdue-tasks",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-save-email-attachments",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-save-email-to-doc",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-schedule-recurring-event",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-send-team-announcement",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-share-doc-and-notify",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-share-event-materials",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-share-folder-with-team",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-sync-contacts-to-sheet",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "googleworkspace/cli",
+      "dir": "skills/recipe-watch-drive-changes",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/applicationinsights-web-ts",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/cloud-solution-architect",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/continual-learning",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/copilot-sdk",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/debugview",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/entra-agent-id",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/github-issue-creator",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/kql",
+      "reason": "未收录目录",
+      "risks": []
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/mcp-builder",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件",
+        "含依赖配置"
+      ]
+    },
+    {
+      "repo": "microsoft/skills",
+      "dir": ".github/skills/skill-creator",
+      "reason": "未收录目录",
+      "risks": [
+        "含脚本或可执行文件"
+      ]
+    },
+    {
+      "repo": "morluto/rea",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 499580
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 213203
+    },
+    {
+      "repo": "garrytan/gstack",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 144047
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 129329
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 126585
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 124781
+    },
+    {
+      "repo": "paperclipai/paperclip",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 121937
+    },
+    {
+      "repo": "nexu-io/open-design",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 112263
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 110366
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 104340
+    },
+    {
+      "repo": "career-ops-hq/career-ops",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 88561
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 84475
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 82134
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 81651
+    },
+    {
+      "repo": "blader/humanizer",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 80754
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 65394
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 60559
+    },
+    {
+      "repo": "hesreallyhim/awesome-claude-code",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 60043
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 59424
+    },
+    {
+      "repo": "CherryHQ/cherry-studio",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 54429
+    },
+    {
+      "repo": "VoltAgent/awesome-openclaw-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 54256
+    },
+    {
+      "repo": "sickn33/agentic-awesome-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 51512
+    },
+    {
+      "repo": "reactive-resume/reactive-resume",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 46615
+    },
+    {
+      "repo": "wshobson/agents",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 43586
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 42129
+    },
+    {
+      "repo": "alchaincyf/nuwa-skill",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 40453
+    },
+    {
+      "repo": "virgiliojr94/book-to-skill",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 40361
+    },
+    {
+      "repo": "VoltAgent/claude-code-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 38097
+    },
+    {
+      "repo": "davila7/claude-code-templates",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 35011
+    },
+    {
+      "repo": "topoteretes/cognee",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 34002
+    },
+    {
+      "repo": "alchaincyf/huashu-design",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 32279
+    },
+    {
+      "repo": "alirezarezvani/claude-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 31287
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 29762
+    },
+    {
+      "repo": "NVIDIA/SkillSpector",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 29722
+    },
+    {
+      "repo": "yikart/AiToEarn",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 29317
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 28763
+    },
+    {
+      "repo": "OthmanAdi/planning-with-files",
+      "dir": "",
+      "reason": "新仓库线索",
+      "stars": 28581
+    }
+  ],
+  "searchFailed": false,
+  "failed": 0
+}

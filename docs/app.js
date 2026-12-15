@@ -211,8 +211,8 @@ function render(){
   ending.hidden=!live.some(d=>inCollection(d,'即将结束'))&&state.collection!=='即将结束';
   $('#query').placeholder=innerWidth<560?'搜索工具、额度或福利…':'搜索工具名称、免费额度或关键词…';
   results.innerHTML=filtered.map(card).join('');
-  $('#count').textContent=saved.size;
-  for(const [tab,selected] of [['#allTab',!state.saved],['#savedTab',state.saved]]){
+  updateSavedCounts();
+  for(const [tab,selected] of [['#allTab',!state.saved&&!skillMode()],['#skillsTab',location.hash==='#skills'],['#savedTab',state.saved||location.hash==='#saved-skills']]){
     if(selected)$(tab).setAttribute('aria-current','page');else $(tab).removeAttribute('aria-current');
   }
   filterOptions.forEach(b=>b.setAttribute('aria-pressed',state[b.dataset.field]===b.dataset.value));
@@ -238,6 +238,7 @@ function reset(){
 }
 function navigate(){
   state.saved=location.hash==='#saved';
+  showHub();
   toggleFilters(false);reset();window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',navigate);
@@ -252,7 +253,8 @@ $('#search').onsubmit=e=>{
 };
 document.addEventListener('keydown',e=>{
   if(popup.open||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.key==='/'&&document.activeElement!==query){e.preventDefault();query.focus();query.select()}
+  const input=skillMode()?$('#sq'):query;
+  if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();input.select()}
   if(e.key==='Escape'&&document.activeElement!==query){toggleFilters(false);categoriesOpen(false)}
 });
 $('#top').onclick=()=>window.scrollTo(0,0);
@@ -279,7 +281,7 @@ function details(d){
     <div class="modalActions">${saveButton(d)}${claim(d,'前往官网')}</div>`);
   popup.dataset.deal=d.id;
 }
-$('#guide').onclick=()=>openDialog(`<h2 id="detailTitle">领取指南</h2>
+$('#guide').onclick=()=>skillMode()?skillHelp():openDialog(`<h2 id="detailTitle">领取指南</h2>
   <h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
   <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
   <h3>先看适用条件</h3><p>选择上方专区，再次点击可取消。热门羊毛为编辑精选。即将结束只显示 30 天内截止的活动。点击卡片查看限制、步骤和官方规则。地区指产品或版本的归属，实际可用范围以官网为准。</p>
@@ -309,7 +311,7 @@ document.addEventListener('click',e=>{
   if(inModal)b.outerHTML=saveButton(d);
   if(state.saved&&!saved.has(id))render();
   else {
-    $('#count').textContent=saved.size;
+    updateSavedCounts();
     const gridButton=results.querySelector('[data-id="'+id+'"]');
     if(gridButton)gridButton.outerHTML=saveButton(d);
   }
@@ -326,4 +328,5 @@ function refreshDate(){
 }
 setInterval(refreshDate,30000);
 document.addEventListener('visibilitychange',refreshDate);
+initSkills();
 startUpdates();

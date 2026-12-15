@@ -42,3 +42,6 @@ for(const [target,data] of [[file,report],[legacy,compat]]){
 // 扩展目录独立于两版旧数据，保留离线分享包兼容性。
 const {updateCatalog}=await import('./lib/discover.mjs');
 await updateCatalog();
+
+const {updateSkills}=await import('./lib/skills.mjs');
+await updateSkills();
