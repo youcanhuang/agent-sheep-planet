@@ -2,12 +2,12 @@
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(el => el.outerHTML = icon(el.dataset.i));
-const types = {'全部福利':'LayoutGrid','通用助手':'Bot','编程开发':'CodeXml','办公效率':'BriefcaseBusiness','创意设计':'Palette','智能体搭建':'Workflow'};
+const types = {'全部福利':'LayoutGrid','通用助手':'Bot','编程开发':'CodeXml','办公效率':'BriefcaseBusiness','创意设计':'Palette','智能体搭建':'Workflow','云资源':'Cloud','软件限免':'Ticket','免费资源':'Gift'};
 const tags = {'免费额度':'green','免费试用':'orange','学生优惠':'purple','开源免费':'sky','免费安装':'slate','资格申请':'purple','限时活动':'orange'};
-const defaultFilters = {category:'全部福利',collection:'',market:'不限',kind:'不限',cycle:'不限',status:'不限'};
+const defaultFilters = {category:'全部福利',collection:'',market:'不限',kind:'不限',cycle:'不限',status:'不限',grade:'不限'};
 const state = {...defaultFilters, saved:location.hash==='#saved'};
 const collections = {
-  '热门羊毛':'Flame','新人专享':'Gift','每日可领':'CalendarDays',
+  '今日精选':'SunMedium','最新羊毛':'RefreshCw','热门羊毛':'Flame','新人专享':'Gift','每日可领':'CalendarDays',
   '学生专享':'GraduationCap','即将结束':'Timer','开源免费':'CodeXml'
 };
 const featured=['kimi','antigravity','manus','opencode','trae','claudecode','genspark','openclaw','gemini','codex','githubcopilot','deepseek'];
@@ -20,8 +20,12 @@ function timeLabel(d){
   if(!d.ends)return d.cycle;
   return (left===0?'今日截止':'剩 '+left+' 天')+' · '+Number(d.ends.slice(5,7))+' 月 '+Number(d.ends.slice(8))+' 日';
 }
+let picks=[];
 function inCollection(d,group){
   switch(group){
+    case '今日精选':return picks.includes(d);
+    case '今日新增':return isNew(d);
+    case '7 天内截止':return days(d)>=0&&days(d)<=7;
     case '热门羊毛':return featured.includes(d.id);
     case '新人专享':return d.newUser||['runway','bailian'].includes(d.id);
     case '每日可领':return d.cycle==='每日刷新';
@@ -41,7 +45,7 @@ function persist(key, value){
   catch {return false}
 }
 const existing = read('saved',[]);
-const saved = new Set(deals.filter(d=>Array.isArray(existing)&&existing.includes(d.id)).map(d=>d.id));
+const saved = new Set(Array.isArray(existing)?existing.filter(x=>typeof x==='string'&&/^[a-z0-9-]+$/.test(x)):[]);
 const results=$('#results'), query=$('#query'), popup=$('dialog'), filters=$('#filters');
 let timer;
 function toast(message){
@@ -84,14 +88,25 @@ $('.categories').innerHTML=Object.entries(types).map(([label,i])=>option('catego
 filters.innerHTML=[
   ['market','产品地区',['不限','国内','海外']],
   ['kind','福利类型',['不限',...Object.keys(tags)]],
-  ['status','核对状态',['不限','已匹配','待核对']],
+  ['status','核对状态',['不限','已核对','待核对']],
+  ['grade','福利评级',['不限','S 级','A 级','B 级']],
   ['cycle','刷新周期',['不限','每日刷新','每周刷新','每月刷新','其他']]
 ].map(([field,label,values])=>`<div role="group" aria-label="${label}"><span>${label}</span>${values.map(v=>option(field,v)).join('')}</div>`).join('');
+$('#shortcuts').innerHTML='<button id="any">全部</button>'+option('status','已核对',icon('Check'))+option('status','待核对')+option('grade','S 级');
+$('#any').onclick=()=>{state.status=state.grade='不限';render()};
+const order=$('#order');
+order.onchange=()=>{
+  if(state.collection==='最新羊毛'&&order.value!=='最新收录')state.collection='';
+  render();
+};
 const filterOptions = document.querySelectorAll('button[data-field]');
 filterOptions.forEach(b=>b.onclick=()=>{
   const {field,value}=b.dataset;
-  if(field==='category'&&value===defaultFilters.category)state.collection='';
-  if(field==='collection'&&state.collection===value)state.collection='';
+  if(field==='category'&&value===defaultFilters.category){state.collection='';order.value='推荐排序'}
+  if(field==='collection'){
+    state.collection=state.collection===value?'':value;
+    order.value=({'最新羊毛':'最新收录','即将结束':'即将截止'})[state.collection]||'推荐排序';
+  }else if(b.closest('#shortcuts')&&state[field]===value)state[field]='不限';
   else state[field]=value;
   categoriesOpen(false);
   render();
@@ -102,58 +117,106 @@ function toggleFilters(open) {
 }
 $('#filterToggle').onclick=()=>toggleFilters(filters.hidden);
 function badge(d){return `<span class="tag ${tags[d.kind]}">${d.kind}</span>`}
-function logo(d){return `<span class="logo ${d.id}"><img src="assets/${d.id}.svg" alt=""></span>`}
+function logo(d){
+  if(d.external)return '<span class="logo generated '+(d.student?'student':'model')+'">'+icon(types[d.category]||'Cloud')+'</span>';
+  return `<span class="logo ${d.id}"><img src="assets/${d.id}.svg" alt=""></span>`}
 function saveButton(d){
   const active=saved.has(d.id),label=(active?'取消收藏':'收藏')+d.name;
   return `<button class="save square" data-id="${d.id}" aria-label="${label}" title="${label}" aria-pressed="${active}">${icon('Bookmark')}</button>`;
 }
 function claim(d,label=d.action||(d.kind==='开源免费'?'看项目':'去领取')){
+  if(d.withdrawn)return '<span class="ended">已下架</span>';
   if(days(d)<0)return '<span class="ended">活动已结束</span>';
   return `<a class="claim" target="_blank" rel="noopener noreferrer" href="${d.url}" aria-label="${d.name}，${label}（新窗口打开官网）">${label}${icon('ArrowUpRight')}</a>`;
 }
+function checkLine(d){
+  const status=!isActive(d)?(d.withdrawn?'已下架':'已结束'):d.check==='matched'?'已核对':'待核对';
+  return '<span class="checkLine '+(status==='已核对'?'ok':'')+'">'+status+(d.checked?' · '+(status==='已核对'?'':'上次 ')+dateStamp(d.checked):'')+'</span>';
+}
+function shareControls(d){
+  return (isActive(d)?'<button data-action="copy">复制</button><button data-action="share">文案与海报</button>':'')+
+    '<button data-action="report">失效反馈</button>';
+}
 function card(d){
-  return `<article>
+  return `<article data-offer="${d.id}">
     <div class="product">${logo(d)}
       <div class="identity"><h2><button data-info="${d.id}" aria-label="${d.name}，查看福利详情">${d.name}</button></h2>
-      <p>${d.intro}${days(d)<0?'<em>已结束</em>':d.check==='matched'?'':'<em>待核对</em>'}</p></div>
+      <p>${d.intro}</p></div>
     </div>
     ${saveButton(d)}
-    <div class="benefit">${badge(d)}<strong>${d.benefit}</strong></div>
-    <div class="bottom"><span class="${d.ends?'deadline':''}">${icon(d.ends?'Timer':'Clock3')}${timeLabel(d)}</span>${claim(d)}</div>
+    <div class="benefit"><strong>${d.benefit}</strong></div>
+    <div class="labels"><span class="grade g${grade(d)}">${grade(d)} 级</span>${badge(d)}<span class="${d.ends?'deadline':''}">${d.withdrawn?'已下架':timeLabel(d)}</span></div>
+    <p class="terms">${terms(d).join(' · ')}</p>
+    <div class="meta">${checkLine(d)}<button data-action="details">查看详情</button></div>
+    <div class="bottom"><div class="links">${shareControls(d)}</div>${claim(d)}</div>
   </article>`;
+}
+function overview(live){
+  const due=live.filter(d=>inCollection(d,'7 天内截止')).sort((a,b)=>days(a)-days(b));
+  const counts=[['在架福利',live.length],['今日新增',live.filter(isNew).length],['已核对',live.filter(d=>d.check==='matched').length],['7 天内截止',due.length]];
+  $('#stats').innerHTML=counts.map(([label,n])=>`<button data-stat="${label}"><strong>${n}</strong>${label}</button>`).join('');
+  $('#catalogWarning').hidden=!catalogWarning;
+  $('#catalogWarning').textContent=catalogWarning;
+  $('#notice').hidden=state.saved||!due.length||read('dismiss','')===today()+due.map(d=>d.id).join();
+  $('#notice').innerHTML='<strong>'+icon('Timer')+'即将截止</strong>'+due.slice(0,2).map(d=>`<button data-due="${d.id}">${d.name}<b>${timeLabel(d).split(' · ')[0]}</b></button>`).join('')+
+    '<button data-stat="7 天内截止">查看全部</button><button id="hideNotice" aria-label="今天不再提醒">'+icon('X')+'</button>';
+  $('#hideNotice').onclick=()=>{persist('dismiss',today()+due.map(d=>d.id).join());$('#notice').hidden=true};
+}
+function statView(label){
+  if(state.saved)history.replaceState(null,'','#all');
+  state.saved=false;
+  Object.assign(state,defaultFilters);query.value='';
+  if(label==='已核对')state.status='已核对';
+  if(['今日新增','7 天内截止'].includes(label))state.collection=label;
+  order.value=label==='7 天内截止'?'即将截止':label==='今日新增'?'最新收录':'推荐排序';
+  render();$('.toolbar').scrollIntoView();
 }
 function match(d,words){
   if(state.saved && !saved.has(d.id))return false;
-  if(!state.saved && days(d)<0)return false;
+  if(!state.saved&&!isActive(d))return false;
+  if(state.grade!=='不限'&&grade(d)+' 级'!==state.grade)return false;
   if(!inCollection(d,state.collection))return false;
-  if(state.status!=='不限'&&state.status!==(d.check==='matched'?'已匹配':'待核对'))return false;
+  if(state.status==='已核对'&&!isActive(d))return false;
+  if(state.status!=='不限'&&state.status!==(d.check==='matched'?'已核对':'待核对'))return false;
   for(const key of ['market','kind','category']){
+    if(key==='category'&&((state.category==='云资源'&&['bailian','tencentcloud'].includes(d.id))||
+       (state.category==='免费资源'&&d.kind==='开源免费')))continue;
     if(state[key]!==defaultFilters[key]&&state[key]!==d[key])return false;
   }
   const cycle=['每日刷新','每周刷新','每月刷新'].includes(d.cycle)?d.cycle:'其他';
   if(state.cycle!=='不限'&&cycle!==state.cycle)return false;
-  const info=[d.name,d.intro,d.kind,d.market,d.benefit,d.cycle,d.category,d.tags,d.limits].join(' ').toLowerCase().replaceAll(',','');
+  const info=[d.name,d.intro,d.kind,d.market,d.benefit,d.cycle,d.category,d.tags,d.limits,...terms(d)].join(' ').toLowerCase().replaceAll(',','');
   return words.every(word=>info.includes(word));
 }
 function render(){
   const words=query.value.trim().toLowerCase().replaceAll(',','').split(/\s+/).filter(Boolean);
-  const filtered=deals.filter(d=>match(d,words));
-  if(state.collection==='即将结束')filtered.sort((a,b)=>days(a)-days(b));
-  else if(!state.saved)filtered.sort((a,b)=>rank(a)-rank(b));
+  const live=allDeals().filter(isActive);
+  picks=dailySelection(live);
+  overview(live);
+  const filtered=allDeals().filter(d=>match(d,words));
+  const byGrade=d=>['S','A','B'].indexOf(grade(d));
+  const recommended=(a,b)=>rank(a)-rank(b)||Number(b.check==='matched')-Number(a.check==='matched')||byGrade(a)-byGrade(b);
+  const compare={
+    '最新收录':(a,b)=>b.added-a.added||recommended(a,b),
+    '价值优先':(a,b)=>byGrade(a)-byGrade(b)||recommended(a,b),
+    '即将截止':(a,b)=>days(a)-days(b)||recommended(a,b),
+    '推荐排序':recommended
+  };
+  filtered.sort(compare[order.value]);
+  $('#any').setAttribute('aria-pressed',state.grade==='不限'&&state.status==='不限');
   $('#categoryToggle span').textContent=state.category;
   $('#categoryToggle').classList.toggle('active',state.category!==defaultFilters.category);
-  const live=deals.filter(d=>days(d)>=0);
+
   const ending=$('[data-value="即将结束"]');
   ending.hidden=!live.some(d=>inCollection(d,'即将结束'))&&state.collection!=='即将结束';
-  const total=new Set(live.map(d=>d.product||d.id)).size;
-  $('#query').placeholder=innerWidth<560?'搜索 '+total+' 款 AI 工具…':'搜索 '+total+' 款 AI 工具、'+live.length+' 项福利…';
+  $('#query').placeholder=innerWidth<560?'搜索工具、额度或福利…':'搜索工具名称、免费额度或关键词…';
   results.innerHTML=filtered.map(card).join('');
   $('#count').textContent=saved.size;
   for(const [tab,selected] of [['#allTab',!state.saved],['#savedTab',state.saved]]){
     if(selected)$(tab).setAttribute('aria-current','page');else $(tab).removeAttribute('aria-current');
   }
   filterOptions.forEach(b=>b.setAttribute('aria-pressed',state[b.dataset.field]===b.dataset.value));
-  const advanced=['market','kind','cycle','status'].filter(key=>state[key]!=='不限');
+  const advanced=['market','kind','cycle','status','grade'].filter(key=>state[key]!=='不限');
   $('#filterCount').textContent=advanced.length;
   $('#filterCount').hidden=!advanced.length;
   $('#filterToggle').classList.toggle('active',!!advanced.length);
@@ -170,7 +233,7 @@ function render(){
   if(!emptySaved)$('#empty button').onclick=reset;
 }
 function reset(){
-  Object.assign(state,defaultFilters);
+  Object.assign(state,defaultFilters);order.value='推荐排序';
   categoriesOpen(false);query.value='';$('.categories').scrollLeft=0;render();
 }
 function navigate(){
@@ -195,33 +258,51 @@ document.addEventListener('keydown',e=>{
 $('#top').onclick=()=>window.scrollTo(0,0);
 $('#stamp').textContent='资料核对日期 '+checkedOn;
 function openDialog(body){
+  delete popup.dataset.deal;
   $('#panel').innerHTML=`<button class="close square" aria-label="关闭">${icon('X')}</button>`+body;
   $('.close').onclick=()=>popup.close();
-  if(!popup.open)popup.showModal();popup.scrollTop=0;
+  if(!popup.open)popup.showModal();
+  popup.scrollTop=0;
 }
 popup.addEventListener('close',()=>delete popup.dataset.deal);
 popup.addEventListener('click',e=>{if(e.target===popup)popup.close()});
 function details(d){
-  popup.dataset.deal=d.id;
   openDialog(`<div class="product">${logo(d)}<div class="identity"><h2 id="detailTitle">${d.name}</h2><p>${d.market} · ${d.category}</p></div></div>
     <div class="benefit">${badge(d)}<strong>${d.benefit}</strong></div>
     ${d.ends?'<p class="dateInfo">'+(days(d)<0?'已结束，以下为历史记录':'截止日期 '+d.ends+'（北京时间）')+'</p>':''}
-    ${days(d)<0?'':checkNotice(d)}<h3>适用条件</h3><p>${d.limits}</p>
+    ${d.withdrawn?'<p class="warn">来源已撤下或变更条款，以下仅为历史信息。</p>':days(d)<0?'':checkNotice(d)}
+    <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).join(' · ')}</p><p>${d.limits}</p>
     <h3>${d.kind==='开源免费'||d.kind==='免费安装'?'使用步骤':'领取步骤'}</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-    <div class="source"><a target="_blank" href="${d.source||d.url}" rel="noopener noreferrer">${d.sourceLabel||'查看官方规则'}${icon('ExternalLink')}</a>上次记录 ${d.confirmed}</div>
+    <div class="source"><a target="_blank" href="${d.source||d.url}" rel="noopener noreferrer">${d.sourceLabel||'查看官方规则'}${icon('ExternalLink')}</a>${checkLine(d)}</div>
+    <p class="added">收录于 ${ctime(d.added)}（北京时间）</p>
+    <div class="links" data-offer="${d.id}">${shareControls(d)}</div>
     <div class="modalActions">${saveButton(d)}${claim(d,'前往官网')}</div>`);
+  popup.dataset.deal=d.id;
 }
 $('#guide').onclick=()=>openDialog(`<h2 id="detailTitle">领取指南</h2>
+  <h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
+  <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
   <h3>先看适用条件</h3><p>选择上方专区，再次点击可取消。热门羊毛为编辑精选。即将结束只显示 30 天内截止的活动。点击卡片查看限制、步骤和官方规则。地区指产品或版本的归属，实际可用范围以官网为准。</p>
-  <h3>到官网领取</h3><p>点击「去领取」会在新窗口打开官方页面。部分福利登录后自动生效。免费安装仅指下载应用。开源工具接入的模型可能另计费。试用前请确认是否需要绑卡、是否会自动续费。学生折扣仍需付费。</p>
+  <h3>到官网领取</h3><p>点击「去领取」会在新窗口打开官方页面。部分福利登录后自动生效。免费安装仅指下载应用。开源工具接入的模型可能另计费。试用前请确认是否需要绑卡、是否会自动续费。部分学生折扣仍需付费。</p>
   <h3>在这台设备上收藏</h3><p>点击书签可收藏或取消。收藏保存在当前浏览器，清理网站数据、更换浏览器或移动本地文件后可能无法读取。</p>
   <div class="note">云端计划每小时检查一次官网。打开页面时同步最新结果，停留在前台时每 5 分钟同步一次。刷新页面不会重新检查官网。只更新明确的额度，待核对项保留历史信息。不代领、不收款，也不需要你的账号密码。</div>`);
 document.addEventListener('click',e=>{
+  const control=e.target.closest('[data-action],[data-stat],[data-due]');
+  if(control){
+    if(control.dataset.stat)return statView(control.dataset.stat);
+    const id=control.dataset.due||control.closest('[data-offer]').dataset.offer;
+    const d=allDeals().find(item=>item.id===id);
+    if(!d)return;
+    if(control.dataset.action==='copy')return copyText(brief(d),control);
+    if(control.dataset.action==='share')return sharing(d);
+    if(control.dataset.action==='report')return feedback(d);
+    return details(d);
+  }
   const info=!e.target.closest('a,.save') && e.target.closest('article')?.querySelector('[data-info]');
-  if(info){details(deals.find(d=>d.id===info.dataset.info));return}
+  if(info){details(allDeals().find(d=>d.id===info.dataset.info));return}
   const b=e.target.closest('.save');
   if(!b)return;
-  const id=b.dataset.id, d=deals.find(d=>d.id===id);
+  const id=b.dataset.id, d=allDeals().find(d=>d.id===id);
   if(saved.has(id))saved.delete(id);else saved.add(id);
   const stored=persist('saved',[...saved]);
   const inModal=popup.open;

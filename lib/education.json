@@ -1,0 +1,184 @@
+{
+  "microsoft": {
+    "name": "Microsoft Azure",
+    "category": "云资源",
+    "intro": "云计算与部署",
+    "benefit": "18 岁以上学生可享 100 美元云额度",
+    "hash": "51abd338ecf20f918900f48f4ab1afe915696ae944378439275723e899705975"
+  },
+  "heroku": {
+    "name": "Heroku",
+    "category": "云资源",
+    "intro": "应用托管",
+    "benefit": "每月 13 美元额度，持续 24 个月",
+    "hash": "fcab7c93aaabfe4c71cb1198e46df998de43636dba3d42aecd0fe26f4125359f"
+  },
+  "mongodb": {
+    "name": "MongoDB",
+    "category": "云资源",
+    "intro": "云数据库",
+    "benefit": "Atlas 提供 50 美元云额度",
+    "hash": "037f8c8688d70c40caf9a70ee80069542da11b77cc75e776e5cc9c4ac1cdd36a"
+  },
+  "github-codespaces": {
+    "name": "GitHub Codespaces",
+    "category": "云资源",
+    "intro": "云端开发环境",
+    "benefit": "学生可用 Pro 级云开发额度",
+    "hash": "faad390f6e3bd41e5dc029b3b2d946cebe213d7a0eeffe220d9c1e9d847494a1"
+  },
+  "appwrite": {
+    "name": "Appwrite",
+    "category": "云资源",
+    "intro": "应用后端",
+    "benefit": "教育套餐免费 6 个月，含 2 个项目",
+    "hash": "76d269203d66668e1000fe5c25c6b34c23a0f4e011c540b8b485d525813b48ff"
+  },
+  "datadog": {
+    "name": "Datadog",
+    "category": "云资源",
+    "intro": "服务器监控",
+    "benefit": "Pro 免费 2 年，含 10 台服务器",
+    "hash": "726673cf988b1f81b41ce5d039d6d414a760ddac05c1cf5ba12bb9551d09ec9d"
+  },
+  "notion": {
+    "name": "Notion",
+    "category": "办公效率",
+    "intro": "协作文档",
+    "benefit": "教育版含额外 AI 回复次数",
+    "hash": "97354c0214e9d11289cf79cf9d7ec51e2591877d11a21e2cee77da43a5e76843"
+  },
+  "github": {
+    "name": "GitHub",
+    "category": "编程开发",
+    "intro": "代码托管",
+    "benefit": "在读期间免费使用 GitHub Pro",
+    "hash": "d26ddbaeed8135be499359342949edf317a29fb07c52bbcbc9af52947cbeb0fb"
+  },
+  "github-copilot": {
+    "name": "GitHub Copilot",
+    "category": "编程开发",
+    "intro": "AI 编程助手",
+    "benefit": "学生版不限代码补全次数，聊天与智能体有限额且仅可自动选模型",
+    "hash": "dc46de3f94aab921e32db90a0f6f10e69498dcc152056dbb39a85fe5d14b762e"
+  },
+  "popsql": {
+    "name": "PopSQL",
+    "category": "免费资源",
+    "intro": "学生专享订阅",
+    "benefit": "在读期间免费使用 Premium 套餐",
+    "hash": "b7818e8d3212f053af057a7b167b602e3c53beca3fa616ee22ccc6fc4a119ef0"
+  },
+  "jetbrains": {
+    "name": "JetBrains",
+    "category": "编程开发",
+    "intro": "编程开发套件",
+    "benefit": "学生免费订阅，每年续期",
+    "hash": "6e780a558e1aee88489dd9c0bee625256b3f3fde08fe4843dc735d8edd6fcd6b"
+  },
+  "bootstrapstudio": {
+    "name": "Bootstrap Studio",
+    "category": "编程开发",
+    "intro": "网页设计",
+    "benefit": "在读期间可领免费许可",
+    "hash": "a6213fc5fd1463f3529af287ff046ced10a682d1d5f331cfc6d5fc3466deb940"
+  },
+  "termius": {
+    "name": "Termius",
+    "category": "编程开发",
+    "intro": "远程终端",
+    "benefit": "学生可用 Pro 和 Team 功能",
+    "hash": "bb2c30b6962db8fb6d57f5deb279bc7248b9c3cb6f08f4e1cd6f295188019f2d"
+  },
+  "deepnote": {
+    "name": "Deepnote",
+    "category": "编程开发",
+    "intro": "数据分析",
+    "benefit": "在读期间可用 Team 套餐",
+    "hash": "549199878be8cd56b1243699f551749a2160d4e5e71568a4f0618dadb03b64a8"
+  },
+  "datacamp": {
+    "name": "DataCamp",
+    "category": "免费资源",
+    "intro": "数据科学课程",
+    "benefit": "通过学生账号订阅可免费学习 3 个月",
+    "hash": "f47e0cf54a99da0a4d663b5d179a27183af89c78b16eeabd238ce46813d0b83e"
+  },
+  "educative": {
+    "name": "Educative",
+    "category": "免费资源",
+    "intro": "编程与机器学习课程",
+    "benefit": "70 多门实践课免费学习 6 个月",
+    "hash": "74150e6df92cacab3be86eabed9c09b3641c1be387f9c2b630a2ca106f311c2b"
+  },
+  "frontendmasters": {
+    "name": "FrontendMasters",
+    "category": "免费资源",
+    "intro": "前端课程",
+    "benefit": "全部课程和工作坊免费 6 个月",
+    "hash": "2ed7fef309406848b88cf6098ae9836abba409052b755b6a9d4c5ef1220a9da6"
+  },
+  "icons8": {
+    "name": "Icons8",
+    "category": "免费资源",
+    "intro": "图片与音乐素材",
+    "benefit": "图标、照片、插画和音乐订阅免费 3 个月",
+    "hash": "212f1fb280db85a6e523c4f0c70bf21fe2cffba998a0f37fd3f48471144e654e"
+  },
+  "iconscout": {
+    "name": "IconScout",
+    "category": "免费资源",
+    "intro": "设计素材",
+    "benefit": "每月可用 60 枚指定高级图标，持续 1 年",
+    "hash": "8635555dfc8ca5bf6625211deb0508816708be90f859d475a4be3ad68817d626"
+  },
+  "symfonycasts": {
+    "name": "SymfonyCasts",
+    "category": "免费资源",
+    "intro": "编程课程",
+    "benefit": "学生订阅免费 3 个月",
+    "hash": "573a2736c9ecfdc820c3aeee019bd8edb33449b90cce7b82f12bf4d2e1476515"
+  },
+  "1password": {
+    "name": "1Password",
+    "category": "软件限免",
+    "intro": "密码管理",
+    "benefit": "含开发工具，免费使用 2 年",
+    "hash": "04e7e8021abf4e2d6ac93a1a1ca7284581818e3dec6224ba6ff16a2ec1a91f58"
+  },
+  "polypane": {
+    "name": "Polypane",
+    "category": "软件限免",
+    "intro": "多尺寸网页调试",
+    "benefit": "个人版免费 1 年",
+    "hash": "df812ec493107bb6717e2af54bdf7baa0d49f46d23a3b43d610b572b25bbc485"
+  },
+  "visme": {
+    "name": "Visme",
+    "category": "软件限免",
+    "intro": "演示与海报设计",
+    "benefit": "Starter 方案免费 3 个月",
+    "hash": "3a6892e4d0c77a9e3edf3592dea51f0b1d6344926d05f56e76f948a26504da0d"
+  },
+  "dashlane": {
+    "name": "Dashlane",
+    "category": "软件限免",
+    "intro": "密码管理",
+    "benefit": "Premium 免费 6 个月",
+    "hash": "c7337414601feb4c997214f0cadf18193a7ebb0a981b61a7090315db7dc9820b"
+  },
+  "browserstack": {
+    "name": "BrowserStack",
+    "category": "软件限免",
+    "intro": "移动应用测试",
+    "benefit": "自动化移动测试免费 1 年，限 1 人、1 路并发",
+    "hash": "f13d8d08293eedaf4b2607ebf4a6d6df609a11fe9d716b572fc4c4a85c56e940"
+  },
+  "gitkraken": {
+    "name": "GitKraken",
+    "category": "软件限免",
+    "intro": "Git 图形工具",
+    "benefit": "前 6 个月免费，此后在读可享付费折扣",
+    "hash": "1ab045abdf976a1ea0bda4c6d373b3a1d1383f7f598d747fbaa76ce973fbf60c"
+  }
+}

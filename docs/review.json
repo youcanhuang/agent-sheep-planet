@@ -1,0 +1,457 @@
+[
+  {
+    "key": "namecom",
+    "hash": "1bff9bce562a2ecaf3d3647a1a7bd9a015869a5e2e0825179019efde6256293c",
+    "url": "https://education.github.com/pack#namecom",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "namecheap",
+    "hash": "a02c48f4902dea117864a756f38d22376da5c69ec9f2e46d7cd13354631189d3",
+    "url": "https://education.github.com/pack#namecheap",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "microsoft-365",
+    "hash": "e22ebeeab32bd7c7d00e637c65444fdcae31232a4bb99abd588a24ceb348b5cd",
+    "url": "https://education.github.com/pack#microsoft-365",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "boot-dev",
+    "hash": "0e800d101e11c9648e6a78cf48770cf070eb8385be310a31eaf7cced8ac0bc77",
+    "url": "https://education.github.com/pack#boot-dev",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "microsoft-azure-13-17",
+    "hash": "3e97a280b59a7e1bf1e7c835a43b49085cfa2bc8d39e0ddc33fb82aa013273fb",
+    "url": "https://education.github.com/pack#microsoft-azure-13-17",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "codedex",
+    "hash": "8d41f216aa878c7080da4fb6f43d53837cc3118c3d40739a37bcbea07f68195c",
+    "url": "https://education.github.com/pack#codedex",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "github-pages",
+    "hash": "15e1b0bf8d8a3ad81d2a51ff25540b6fc409d43d2c177b0c1493f115336419da",
+    "url": "https://education.github.com/pack#github-pages",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "stripe",
+    "hash": "e1adc66ca9d92ab6ccfb16ee42886af1d131dce5092651b6bc6aba2e0a9247c9",
+    "url": "https://education.github.com/pack#stripe",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "sentry",
+    "hash": "e3411ef26a9a854462bada664ecde487dc34517d539738d7e2387ffe311252f1",
+    "url": "https://education.github.com/pack#sentry",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "microsoftvisualstudio",
+    "hash": "81bf2e14c801fcd5686d5d25a60322f1b6fe19aab79aba7aacd27aa784fe7e65",
+    "url": "https://education.github.com/pack#microsoftvisualstudio",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "cambercloud",
+    "hash": "a4ccc055580f0ebc4c526ed269ef5128a598fcbae0f340ceca1652d7944b5593",
+    "url": "https://education.github.com/pack#cambercloud",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "student-vscode",
+    "hash": "9797dd1855de1fb70c4ae6e70b1bfd385cc68447c00a2d7d93291077ba8335cb",
+    "url": "https://education.github.com/pack#student-vscode",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "github-campus-experts",
+    "hash": "4639476fbaca0f70010edea88c515b3a6fbcd60504a5e423f404528b63b55787",
+    "url": "https://education.github.com/pack#github-campus-experts",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "notion-templates",
+    "hash": "00037019ed4be01f062a291f187e37ad79e807de234e6f02c00166cacbd264fd",
+    "url": "https://education.github.com/pack#notion-templates",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "newrelic",
+    "hash": "df67b4e03c9a743973e02046c0e52ad1596bd8b77516fd4a564fb75b9ffe16d4",
+    "url": "https://education.github.com/pack#newrelic",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "scrapinghub",
+    "hash": "91494f86c1dbf70b35e1fff60e66d60bc4e9ba955d72d0b61398adf38c188e7e",
+    "url": "https://education.github.com/pack#scrapinghub",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "localstack",
+    "hash": "95c6ec00b6ca43017f4109647eb847bf8a1a34000689367bc362ac8bc315223b",
+    "url": "https://education.github.com/pack#localstack",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "lambdatest",
+    "hash": "02190d7223198f8a47af07384e9a5d9b2f67b5849cca0e95f52eec7e991ea18e",
+    "url": "https://education.github.com/pack#lambdatest",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "pomodone",
+    "hash": "1b75451f022233cb6a07a616f5794e336e979eec12783c7f18408c91e54b7e33",
+    "url": "https://education.github.com/pack#pomodone",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "arduino",
+    "hash": "e2cbe822f0b37351afa9bcb457a934db73ce5818350c7152eb9414f9e6738c7d",
+    "url": "https://education.github.com/pack#arduino",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "doppler",
+    "hash": "d6ddc8adb096fcdab100bbeba86ad31b74499cdd2753a07b489cd9d39d115533",
+    "url": "https://education.github.com/pack#doppler",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "travis",
+    "hash": "f3f410b8af2fb6973d8bd541aebd996333cd13d4fd6cedd67c432ee1a7254bc8",
+    "url": "https://education.github.com/pack#travis",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "scrimba",
+    "hash": "cd2cef23cb240839ea892a43b377ca4d6d0c54f5560ce283230bbc28ea6c2767",
+    "url": "https://education.github.com/pack#scrimba",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "blackfire",
+    "hash": "f896aa3287713618de69b74fe18327b3dbbc9fc9a18fb6c4e015f20802728ead",
+    "url": "https://education.github.com/pack#blackfire",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "codescene",
+    "hash": "720773cbe71aa7af9e8877e44e2cd01c280f64fe78b6e2a049c2f5ab637d75e4",
+    "url": "https://education.github.com/pack#codescene",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "ghdesktop",
+    "hash": "8aaf754c804ca8bb7d5b90632db29f7aa60ae3c926a2f58eba419826030a6551",
+    "url": "https://education.github.com/pack#ghdesktop",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "hazeover",
+    "hash": "b16b657c8568c15357f4fab508d62c058cbe45035f02ee0dfd310b93da6cd789",
+    "url": "https://education.github.com/pack#hazeover",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "simpleanalytics",
+    "hash": "78b568c7e296822cc3e046d93d13a7269e6b6316afc24ac0447a4087024b14c9",
+    "url": "https://education.github.com/pack#simpleanalytics",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "octicons",
+    "hash": "094766655961a74f392fdaf0cb0f8927b594359774b159625365d7699eaec357",
+    "url": "https://education.github.com/pack#octicons",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "gitlens",
+    "hash": "f9771b6490cb10ae89149213607b4b3ce4afe55f836de365227a99df1191f15d",
+    "url": "https://education.github.com/pack#gitlens",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "adafruit",
+    "hash": "d20084ee5e84f9000d96374d3e2b7ed8c88feb1405df364c96f07ea589cd07e0",
+    "url": "https://education.github.com/pack#adafruit",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "interviewcake",
+    "hash": "e371a3a2979e820bd22a4901510e9d5d84a106bd5f699729c6750714abee2a33",
+    "url": "https://education.github.com/pack#interviewcake",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "todiagram",
+    "hash": "3162dfed3f728b61e5c50ca646d774b9c2681bfa05955ef08ec1e7ccb8c42dc2",
+    "url": "https://education.github.com/pack#todiagram",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "sqlgate",
+    "hash": "4dcafb65f8f6681e3c528a8cbb1e054372ef914b0c1168129dad00718d7e726e",
+    "url": "https://education.github.com/pack#sqlgate",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "algoexpert",
+    "hash": "9257e634aad8b2233e1ea86b0f5ee3aa6a4086aa80a40ae2d65ce19c26038e12",
+    "url": "https://education.github.com/pack#algoexpert",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "imgbot",
+    "hash": "b2d84acb2bd1352cebd342c014aedd7fada1b7341d349ba8afae254f4c807f33",
+    "url": "https://education.github.com/pack#imgbot",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "codecov",
+    "hash": "975b7c0b904f545ce5567dcda0a492879370eb83ddff3ce17acc896f91cba073",
+    "url": "https://education.github.com/pack#codecov",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "requestly",
+    "hash": "219a3517e171f5e27dc92a2d309750a9e2dc7e3f9d7459add06c05da6060ceb8",
+    "url": "https://education.github.com/pack#requestly",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "astra",
+    "hash": "5cecae2de6e70a98235502f78f7f7371380eba7be90fa62777d2960ddbaf65c3",
+    "url": "https://education.github.com/pack#astra",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "xojo",
+    "hash": "b96c107c726613ba6b50c96117cf419959f75d54f32f114c7ad16c519b5c315f",
+    "url": "https://education.github.com/pack#xojo",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "honeybadger",
+    "hash": "c0a1a3f0fe3aa303f17cbdd21bc3306f6d39457943a391318f2993982ab6df09",
+    "url": "https://education.github.com/pack#honeybadger",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "cartodb",
+    "hash": "cd0d0e8958629bada8afbf348edc50165b81f120ec5a1f67328b0127909b1281",
+    "url": "https://education.github.com/pack#cartodb",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "workingcopy",
+    "hash": "f830d8f632bf45a66f323433426c25ea6529e8130c3293b82d980e56561da6ed",
+    "url": "https://education.github.com/pack#workingcopy",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "gorails",
+    "hash": "1c0eb334d2d6db128a6550d14d54a40e8597e439e9573ef2bfc0bf002d7cffce",
+    "url": "https://education.github.com/pack#gorails",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "configcat",
+    "hash": "93dcdd8701acc9ac715f5513493ac052d5184cf7cf9297f290c07e9e85e6b984",
+    "url": "https://education.github.com/pack#configcat",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "poeditor",
+    "hash": "ed048e803e0dcf2b5f90d0bc9876b34771efd52ab6ecc75f355759ff75f54fad",
+    "url": "https://education.github.com/pack#poeditor",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "appfigures",
+    "hash": "4af419192ca604b0a39ccb3f4591ff23c6815c4be18f8187008a12d3cb0fd7d0",
+    "url": "https://education.github.com/pack#appfigures",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "vaadin",
+    "hash": "d8f7ec042e604384226ccc06dab8c5ba1883993bc76d37d74e93aaf09c6b55d3",
+    "url": "https://education.github.com/pack#vaadin",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "devcycle",
+    "hash": "8c1222a1a2e9226bfe4ae17ac1a4efe95808edbeb969334f98902f81bf48bdbf",
+    "url": "https://education.github.com/pack#devcycle",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "blockchair",
+    "hash": "ca1312ef7e7b209104a1bc4dcc5607612c2ee0cc16b83369392ff2fabb62d506",
+    "url": "https://education.github.com/pack#blockchair",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "deepscan",
+    "hash": "9e7cee1bf1c85bd2d32e5bf1a58f553f99c1f9ac9b22bd1496acf1235259a0dc",
+    "url": "https://education.github.com/pack#deepscan",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "themeisle",
+    "hash": "ef27ec578eb1a8aafd458f7731c42a0975b818ead35c2bc5faf5d4b4ac6fc0d6",
+    "url": "https://education.github.com/pack#themeisle",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "key": "tower",
+    "hash": "5bbd96ecb60fa46693e333335b349a5268f861dc82fab2b6e83f870a9a48b9a4",
+    "url": "https://education.github.com/pack#tower",
+    "reason": "待确认资格与期限",
+    "source": "education"
+  },
+  {
+    "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-11-17",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/chatgpt-plus-for-veterans",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-11-11",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/helping-caregivers-use-ai-in-everyday-life",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-11-10",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/legora",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-10-28",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/ted-taylor-restaurant",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-10-20",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/the-den-family-social",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-10-01",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/lenfest-ai-collaborative-expansion",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-09-28",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/helping-older-adults-use-ai-in-everyday-life",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-09-17",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/teen-development-research-grants",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-09-08",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-08-31",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/replit",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-08-19",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/testing-ads-in-chatgpt",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-08-11",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-08-06",
+    "source": "news"
+  },
+  {
+    "url": "https://openai.com/index/chatgpt-for-academic-researchers",
+    "reason": "公告线索，需确认适用人群、金额与截止日",
+    "published": "2026-07-29",
+    "source": "news"
+  }
+]

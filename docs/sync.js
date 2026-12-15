@@ -1,4 +1,4 @@
-// 服务器只提供数字和核对状态，文字、链接和图片随网站一起发布。
+// 原始 42 项继续从独立接口获取额度和核对状态，扩展目录由 catalog.js 校验。
 const endpoint='./status-v2.json';
 const fallback={"version":1,"at":1797294564325,"rows":[{"id":"manus","amount":300,"state":"matched","confirmed":1797294564325},{"id":"trae","amount":500,"state":"matched","confirmed":1797294564325},{"id":"githubcopilot","amount":2000,"state":"matched","confirmed":1797294564325},{"id":"claude","amount":null,"state":"matched","confirmed":1797294564325},{"id":"qoder","amount":300,"state":"matched","confirmed":1797294564325},{"id":"lovable","amount":null,"state":"matched","confirmed":1797294564325},{"id":"codex","amount":null,"state":"matched","confirmed":1797294564325},{"id":"workbuddy","amount":500,"state":"matched","confirmed":1797294564325},{"id":"runway","amount":125,"state":"matched","confirmed":1797294564325},{"id":"tencentcloud","amount":15000,"state":"matched","confirmed":1797294564325},{"id":"kiro","amount":50,"state":"matched","confirmed":1797294564325},{"id":"notion","amount":null,"state":"matched","confirmed":1797294564325},{"id":"n8n","amount":1000,"state":"matched","confirmed":1797294564325},{"id":"perplexity","amount":null,"state":"network","confirmed":null},{"id":"suno","amount":null,"state":"network","confirmed":null},{"id":"bailian","amount":null,"state":"matched","confirmed":1797294564325},{"id":"openai","amount":null,"state":"matched","confirmed":1797294564325},{"id":"make","amount":1000,"state":"matched","confirmed":1797294564325},{"id":"elevenlabs","amount":10000,"state":"matched","confirmed":1797294564325},{"id":"qwen","amount":null,"state":"format","confirmed":null},{"id":"grok","amount":null,"state":"network","confirmed":null},{"id":"kimi","amount":null,"state":"matched","confirmed":1797294564325},{"id":"genspark","amount":null,"state":"network","confirmed":null},{"id":"antigravity","amount":null,"state":"matched","confirmed":1797294564325},{"id":"opencode","amount":null,"state":"matched","confirmed":1797294564325},{"id":"gemini","amount":null,"state":"network","confirmed":null},{"id":"notebooklm","amount":null,"state":"network","confirmed":null},{"id":"junie","amount":null,"state":"network","confirmed":null},{"id":"gamma","amount":null,"state":"network","confirmed":null},{"id":"doubao","amount":null,"state":"matched","confirmed":1797294564325},{"id":"deepseek","amount":null,"state":"matched","confirmed":1797294564325},{"id":"qianwen","amount":null,"state":"matched","confirmed":1797294564325},{"id":"yuanbao","amount":null,"state":"matched","confirmed":1797294564325},{"id":"minimax","amount":null,"state":"matched","confirmed":1797294564325},{"id":"chatglm","amount":null,"state":"matched","confirmed":1797294564325},{"id":"openclaw","amount":null,"state":"matched","confirmed":1797294564325},{"id":"hermesagent","amount":null,"state":"matched","confirmed":1797294564325},{"id":"dify","amount":null,"state":"matched","confirmed":1797294564325},{"id":"cline","amount":null,"state":"matched","confirmed":1797294564325},{"id":"claudecode","amount":null,"state":"matched","confirmed":1797294564325},{"id":"traecampus","amount":2000,"state":"matched","confirmed":1797294564325},{"id":"traeteam","amount":null,"state":"matched","confirmed":1797294564325}]};
 const original=deals.map(d=>({...d}));
@@ -24,7 +24,10 @@ function displayReport(report,notice){
     const src=original[i],d=deals[i],row=report.rows.find(x=>x.id===src.id);
     Object.assign(d,src);
     d.check=stale?'stale':row.state;
-    d.confirmed=ctime(row.confirmed);
+    d.checked=row.confirmed;
+    // 原目录分两批首次提交，使用首次入库时间，复查不改变日期。
+    d.added=i<21?1797293910000:1797294800000;
+    d.confirmed=row.confirmed?ctime(row.confirmed):'尚无成功匹配记录';
     if(d.check!=='matched'&&days(d)>=0)review++;
     if(row.amount&&amounts[d.id]){
       const before=amounts[d.id],after=row.amount.toLocaleString('en-US');
@@ -32,6 +35,8 @@ function displayReport(report,notice){
       d.limits=src.limits.replace(before,after);
     }
   }
+  refreshExtras();
+  review+=extras.filter(d=>isActive(d)&&d.check!=='matched').length;
   const message=notice+' · '+ctime(report.at).slice(5)+' 检查';
   $('#freshness').textContent=message;
   $('#reviewStat').textContent=review?'待核对 '+review+' 项':'全部匹配';
@@ -41,7 +46,8 @@ function displayReport(report,notice){
   if(popup.open&&popup.dataset.deal){
     const id=popup.dataset.deal;
     const y=popup.scrollTop;
-    details(deals.find(d=>d.id===id));
+    const item=allDeals().find(d=>d.id===id);
+    if(item)details(item);else popup.close();
     popup.scrollTop=y;
   }
 }
@@ -55,22 +61,24 @@ async function sync(manual=false){
   lastAttempt=Date.now();fetching=true;
   const button=$('#sync');button.disabled=true;
   const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),10000);
+  const incoming=loadCatalog(controller.signal);
   try{
     const r=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
     if(!r.ok)throw Error();
     const report=await r.json();
     if(!valid(report)||report.at<current.at)throw Error();
-    if(report.at!==current.at||!$('#freshness').textContent.startsWith('已同步')||Date.now()-report.at>36*3600000){
-      persist('status2',report);
-      displayReport(report,'已同步');
-    }
-    if(manual)toast('已获取最新检查结果');
+    await incoming;
+    persist('status2',report);
+    displayReport(report,'已同步');
+    if(manual)toast(catalogWarning||'已获取最新检查结果');
   }catch{
+    await incoming;
     displayReport(current,'未能同步，显示存档');
     if(manual)toast('连接失败，已保留上次记录');
   }finally{clearTimeout(deadline);fetching=false;button.disabled=false}
 }
 function startUpdates(){
+  useCatalog(read('catalog',null));
   const cache=read('status2',null);
   displayReport(valid(cache)&&cache.at>=fallback.at?cache:fallback,endpoint?'本地记录':'离线版');
   $('#sync').hidden=!endpoint;
