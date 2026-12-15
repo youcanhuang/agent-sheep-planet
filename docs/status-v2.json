@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "at": 1797294564325,
+  "rows": [
+    {
+      "id": "manus",
+      "amount": 300,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "trae",
+      "amount": 500,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "githubcopilot",
+      "amount": 2000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "claude",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "qoder",
+      "amount": 300,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "lovable",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "codex",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "workbuddy",
+      "amount": 500,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "runway",
+      "amount": 125,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "tencentcloud",
+      "amount": 15000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "kiro",
+      "amount": 50,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "notion",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "n8n",
+      "amount": 1000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "perplexity",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "suno",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "bailian",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "openai",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "make",
+      "amount": 1000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "elevenlabs",
+      "amount": 10000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "qwen",
+      "amount": null,
+      "state": "format",
+      "confirmed": null
+    },
+    {
+      "id": "grok",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "kimi",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "genspark",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "antigravity",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "opencode",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "gemini",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "notebooklm",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "junie",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "gamma",
+      "amount": null,
+      "state": "network",
+      "confirmed": null
+    },
+    {
+      "id": "doubao",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "deepseek",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "qianwen",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "yuanbao",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "minimax",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "chatglm",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "openclaw",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "hermesagent",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "dify",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "cline",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "claudecode",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "traecampus",
+      "amount": 2000,
+      "state": "matched",
+      "confirmed": 1797294564325
+    },
+    {
+      "id": "traeteam",
+      "amount": null,
+      "state": "matched",
+      "confirmed": 1797294564325
+    }
+  ]
+}

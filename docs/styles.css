@@ -214,3 +214,75 @@ li+li{margin-top:4px}
   .list .identity p:has(em){display:block;font-size:0}
   .list .identity em{margin-left:0}
 }
+
+/* 福利专区与截止日期 */
+#categoryToggle{display:none}
+.updateLine{gap:13px;margin-top:17px}
+.updateLine .collections{gap:7px;flex:1}
+.collections button{gap:6px;color:var(--text);font-size:14px;font-weight:550;border-radius:9px;padding:7px 10px;white-space:nowrap}
+.collections button:first-child{margin-left:-7px}
+.collections button:hover,.collections button[aria-pressed=true]{color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px #669eff56}
+.collections .icon{width:17px;height:17px;color:var(--accent)}
+.collections [data-value="热门羊毛"] .icon{color:#f05334}
+.collections [data-value="新人专享"] .icon{color:#e48218}
+.collections [data-value="每日可领"] .icon{color:#0c9a6a}
+.collections [data-value="学生专享"] .icon{color:#8864cd}
+.collections [data-value="即将结束"] .icon{color:#ed643c}
+.updateLine .stamp{white-space:nowrap}
+#sync{white-space:nowrap}
+.toolbar{margin:12px 0 18px}
+.sky{color:#1661ac;background:#e8f3ff}
+.slate{color:var(--text);background:var(--faint)}
+[data-theme=dark] .sky{color:#b3d8ff;background:#243e60}
+.traecampus,.traeteam{background:#142136}
+.gamma img,.genspark img{width:100%;height:100%}
+.bottom .deadline,#panel .dateInfo{color:#bd5207;font-weight:550}
+[data-theme=dark] .bottom .deadline,[data-theme=dark] #panel .dateInfo{color:#ffba84}
+#panel .dateInfo{margin-bottom:8px}
+@media(max-width:1160px){
+  .collections button{padding:6px;gap:4px;font-size:13px}
+  .updateLine .collections{gap:2px}
+  .updateLine,.updateLine .stamp{gap:7px;font-size:12px}
+}
+@media(max-width:1020px){
+  .toolbar{align-items:stretch;gap:10px}
+  .tools{width:100%;justify-content:flex-start}
+  #categoryToggle{display:inline-flex;border:1px solid var(--line);background:var(--paper)}
+  #categoryToggle.active,#categoryToggle[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+  #categoryToggle .icon{width:16px}
+  .tools .switch{margin-left:auto}
+  .tools .sep{display:none}
+  .categories{display:none;order:2}
+  .categories.expanded{display:grid;grid-template-columns:repeat(3,1fr);padding:7px;border:1px solid var(--line);background:var(--paper);border-radius:14px}
+  .updateLine{flex-wrap:wrap}
+  .updateLine .collections{flex:none;width:100%;justify-content:space-between;order:1}
+  .collections button{font-size:14px;padding:7px 9px}
+}
+@media(max-width:760px){
+  .updateLine{margin-top:12px}
+  .collections button,.collections button:first-child{margin:0;padding:5px;font-size:13px}
+  .toolbar{margin:8px 0 14px}
+  #categoryToggle{height:35px}
+}
+@media(max-width:610px){
+  .updateLine .collections{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px}
+  .collections button{height:34px;border:1px solid var(--line);background:var(--paper);gap:5px}
+  .collections button[aria-pressed=true]{border-color:var(--accent);box-shadow:none}
+  #categoryToggle,#filterToggle{font-size:13px;gap:4px;padding:0 9px}
+  #summary strong{font-weight:500}
+  .list .bottom .ended{display:block;font-size:12px}
+}
+@media(max-width:380px){
+  .tools{gap:5px}
+  #categoryToggle,#filterToggle{padding:0 6px}
+  #categoryToggle .icon:first-child,#filterToggle .icon:last-child{display:none}
+  .collections button{font-size:12px}
+  .updateLine,.updateLine .stamp{gap:4px}
+  #sync{font-size:12px}
+}
+
+@media(max-width:360px){
+  .updateLine .stamp{font-size:11px}
+  #sync .icon{display:none}
+  #reviewStat{font-size:11px;padding:1px 4px}
+}

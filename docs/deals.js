@@ -143,9 +143,404 @@ const deals = [
   },
   {
     id:'grok', name:'Grok Build', category:'编程开发', market:'海外', kind:'免费额度',
-    intro:'Grok 编程智能体', benefit:'免费版含限量编程请求', cycle:'动态限额',
+    intro:'原 Cursor 编程智能体', benefit:'免费版含限量编程请求', cycle:'动态限额',
     limits:'Free 方案提供有限的 Grok Build 智能体请求。第三方模型可能单独计费，使用前请确认模型和价格。',
     steps:['在官网选择个人 Free 方案并登录。','找到 Grok Build，确认有剩余免费额度再提交编程任务。'],
-    url:'https://grok.com/pricing',tags:'xAI'
+    url:'https://grok.com/pricing',tags:'xAI Cursor'
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi Work",
+    "category": "办公效率",
+    "market": "国内",
+    "kind": "免费试用",
+    "intro": "月之暗面桌面智能体",
+    "benefit": "新人试用，可设 2 个定时任务",
+    "cycle": "限量试用",
+    "limits": "免费账号可在 Mac 或 Windows 使用。新用户有少量体验额度，最多可设 2 个定时任务。任务仍会消耗额度。",
+    "steps": [
+      "从 Kimi 官网进入 Kimi Work，选择电脑系统并安装。",
+      "登录免费账号，确认可用额度，再试一次文件整理任务。"
+    ],
+    "url": "https://www.kimi.com/",
+    "tags": "Kimi Agent 智能助手 文件 办公自动化",
+    "newUser": true,
+    "source": "https://www.kimi.com/resources/kimi-work-introduction"
+  },
+  {
+    "id": "genspark",
+    "name": "Genspark",
+    "category": "通用助手",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "多步骤研究与演示文稿",
+    "benefit": "每天 100 积分，有累计上限",
+    "cycle": "每日刷新",
+    "limits": "免费账号有累计赠送上限，达到后不再每日补充。运行 Super Agent 需要一定余额。免费账户不能下载或导出文件。",
+    "steps": [
+      "进入官网并使用 Free 套餐。",
+      "查看积分余额，再打开 Super Agent 完成搜索或整理任务。"
+    ],
+    "url": "https://www.genspark.ai/",
+    "tags": "Super Agent PPT 搜索",
+    "amountText": "100",
+    "source": "https://www.genspark.ai/helpcenter/credits-guide"
+  },
+  {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "category": "编程开发",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "Google 智能编程工作区",
+    "benefit": "个人免费版每周补充额度",
+    "cycle": "每周刷新",
+    "limits": "个人基础方案无需订阅。官方给出刷新周期，可完成的任务数取决于模型和工作量。",
+    "steps": [
+      "在定价页找到个人免费方案，选择 Get started。",
+      "登录 Google 账号，在使用页面查看剩余额度和刷新时间。"
+    ],
+    "url": "https://antigravity.google/pricing/",
+    "tags": "谷歌 反重力 Gemini CLI Code Assist"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "category": "编程开发",
+    "market": "海外",
+    "kind": "开源免费",
+    "intro": "开源编程助手",
+    "benefit": "内置免费模型，无需注册",
+    "cycle": "按模型限额",
+    "limits": "仅标明免费的模型适用。接入其他模型或自己的密钥时，按对应服务商的规则收费。",
+    "steps": [
+      "从官网选择适合电脑的版本。",
+      "在模型选择器中找免费模型，先用小任务体验。"
+    ],
+    "url": "https://opencode.ai/",
+    "tags": "Open Code 终端 CLI"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "category": "通用助手",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "Google 深度研究助手",
+    "benefit": "免费账号可用深度研究",
+    "cycle": "动态限额",
+    "limits": "未订阅 Google AI 方案也可以使用 Deep Research。研究任务消耗较高，高峰时可能暂时不可用，账号和地区也会影响功能。",
+    "steps": [
+      "登录 Gemini，在工具菜单中选 Deep Research。",
+      "输入研究问题，阅读计划和额度提示，再启动研究。"
+    ],
+    "url": "https://gemini.google.com/",
+    "tags": "谷歌 Deep Research",
+    "source": "https://support.google.com/gemini/answer/16275805?hl=zh-Hans"
+  },
+  {
+    "id": "notebooklm",
+    "name": "NotebookLM",
+    "category": "办公效率",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "Google 个人资料库",
+    "benefit": "每本笔记可加 50 个资料来源",
+    "cycle": "免费版上限",
+    "limits": "免费方案适用于符合条件的 Google 账号。这里统计每本笔记中的外部资料，笔记来源另算。音频、对话和生成报告另有限额。",
+    "steps": [
+      "打开 NotebookLM 并登录 Google 账号。",
+      "新建笔记本，添加一份有权使用的资料，按来源提问。"
+    ],
+    "url": "https://notebooklm.google.com/",
+    "tags": "Gemini Notebook 谷歌 知识库 学习",
+    "amountText": "50",
+    "source": "https://support.google.com/gemininotebook/answer/16213268?hl=zh-Hans"
+  },
+  {
+    "id": "junie",
+    "name": "Junie Lite",
+    "category": "编程开发",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "JetBrains 编程智能体",
+    "benefit": "登录即可使用免费基础模型",
+    "cycle": "动态限额",
+    "limits": "JetBrains 免费账号也可用 Lite。当前未公布固定次数，模型容量用尽时请求可能暂停。切换其他模型前请核对费用。",
+    "steps": [
+      "进入 Junie 官网，选择支持的开发工具。",
+      "登录 JetBrains 账号并选 Junie Lite。"
+    ],
+    "url": "https://junie.jetbrains.com/",
+    "tags": "IDE JetBrains AI",
+    "source": "https://junie.jetbrains.com/docs/junie-lite.html"
+  },
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "category": "办公效率",
+    "market": "海外",
+    "kind": "免费额度",
+    "intro": "AI 演示文稿与网页",
+    "benefit": "新用户获 400 积分",
+    "cycle": "一次性赠送",
+    "limits": "免费版的初始积分用完后不会自动补充。每次生成、修改内容前，先确认积分消耗。",
+    "steps": [
+      "选择 Free 方案注册账号。",
+      "在工作区查看余额，输入提纲生成一份演示文稿。"
+    ],
+    "url": "https://gamma.app/pricing",
+    "tags": "PPT 幻灯片",
+    "newUser": true,
+    "amountText": "400",
+    "source": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma"
+  },
+  {
+    "id": "doubao",
+    "name": "豆包",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "免费安装",
+    "intro": "字节跳动 AI 助手",
+    "benefit": "iPhone 版可免费下载",
+    "cycle": "功能另计",
+    "limits": "中国区 App Store 将此应用列为免费下载。工作任务等功能是否收费、账号是否有赠送额度，请查看应用内提示。网页版权益可能不同。",
+    "steps": [
+      "从官网找到对应客户端，或点下方商店链接查看中国区应用。",
+      "确认开发者和下载价格。使用「工作任务」前先查看消耗说明。"
+    ],
+    "url": "https://www.doubao.com/chat/",
+    "tags": "豆包工作 智能体",
+    "action": "去官网",
+    "sourceLabel": "查看应用商店",
+    "source": "https://apps.apple.com/cn/app/id6459478672"
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek Harness",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "开源免费",
+    "intro": "可扩展的桌面智能体",
+    "benefit": "桌面预览版开放测试，源码公开",
+    "cycle": "开放测试",
+    "limits": "桌面工具可下载，项目按 MIT 许可开源。模型服务、外部插件和计算资源可能另外收费。只授予任务必需的文件权限。",
+    "steps": [
+      "从官网选择适配的 macOS 或 Windows 版本。",
+      "按需启用插件和模型，先用一份非敏感文件测试。"
+    ],
+    "url": "https://www.deepseek.com/zh/harness/",
+    "tags": "深度求索 Deep Seek 插件"
+  },
+  {
+    "id": "qianwen",
+    "name": "千问",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "免费安装",
+    "intro": "阿里 AI 助手",
+    "benefit": "iPhone 版可免费下载",
+    "cycle": "功能另计",
+    "limits": "中国区 App Store 将此应用列为免费下载。定时任务等功能是否收费、账号是否有赠送额度，请查看应用内提示。网页版权益可能不同。",
+    "steps": [
+      "从官网找到对应客户端，或点下方商店链接查看中国区应用。",
+      "确认开发者和下载价格。使用「定时任务」前先查看消耗说明。"
+    ],
+    "url": "https://www.qianwen.com/chat/",
+    "tags": "Qwen 通义千问 阿里",
+    "action": "去官网",
+    "sourceLabel": "查看应用商店",
+    "source": "https://apps.apple.com/cn/app/id6466733523"
+  },
+  {
+    "id": "yuanbao",
+    "name": "腾讯元宝",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "免费安装",
+    "intro": "搜索、创作与录音整理",
+    "benefit": "iPhone 版可免费下载",
+    "cycle": "功能另计",
+    "limits": "中国区 App Store 将此应用列为免费下载。录音总结等功能是否收费、账号是否有赠送额度，请查看应用内提示。网页版权益可能不同。",
+    "steps": [
+      "从官网找到对应客户端，或点下方商店链接查看中国区应用。",
+      "确认开发者和下载价格。使用「录音总结」前先查看消耗说明。"
+    ],
+    "url": "https://yuanbao.tencent.com/app",
+    "tags": "Yuanbao 腾讯",
+    "action": "去官网",
+    "sourceLabel": "查看应用商店",
+    "source": "https://apps.apple.com/cn/app/id6480446430"
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax Code",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "免费安装",
+    "intro": "多步骤任务与编程助手",
+    "benefit": "iPhone 版可免费下载",
+    "cycle": "功能另计",
+    "limits": "中国区 App Store 将此应用列为免费下载。多步骤任务等功能是否收费、账号是否有赠送额度，请查看应用内提示。网页版权益可能不同。",
+    "steps": [
+      "从官网找到对应客户端，或点下方商店链接查看中国区应用。",
+      "确认开发者和下载价格。使用「多步骤任务」前先查看消耗说明。"
+    ],
+    "url": "https://agent.minimax.cn/",
+    "tags": "MiniMax Agent 海螺",
+    "action": "去官网",
+    "sourceLabel": "查看应用商店",
+    "source": "https://apps.apple.com/cn/app/id6446482834"
+  },
+  {
+    "id": "chatglm",
+    "name": "智谱清言",
+    "category": "通用助手",
+    "market": "国内",
+    "kind": "免费安装",
+    "intro": "智谱多智能体协作",
+    "benefit": "iPhone 版可免费下载",
+    "cycle": "功能另计",
+    "limits": "中国区 App Store 将此应用列为免费下载。自动规划等功能是否收费、账号是否有赠送额度，请查看应用内提示。网页版权益可能不同。",
+    "steps": [
+      "从官网找到对应客户端，或点下方商店链接查看中国区应用。",
+      "确认开发者和下载价格。使用「自动规划」前先查看消耗说明。"
+    ],
+    "url": "https://chatglm.cn/",
+    "tags": "AgentMore GLM ChatGLM",
+    "action": "去官网",
+    "sourceLabel": "查看应用商店",
+    "source": "https://apps.apple.com/cn/app/id6450893458"
+  },
+  {
+    "id": "openclaw",
+    "name": "OpenClaw",
+    "category": "通用助手",
+    "market": "海外",
+    "kind": "开源免费",
+    "intro": "跨设备个人 AI 助手",
+    "benefit": "MIT 许可，可在本机运行",
+    "cycle": "自行部署",
+    "limits": "软件可自行安装。在线模型、云服务器和第三方服务可能收费，本地模型也需要自己的计算资源。连接聊天工具前请检查授权范围。",
+    "steps": [
+      "打开项目主页，阅读官方入门指南。",
+      "选择本地模型或核对所用模型的费用，按需连接消息渠道。"
+    ],
+    "url": "https://openclaw.ai/",
+    "tags": "龙虾 小龙虾 自托管",
+    "source": "https://github.com/openclaw/openclaw"
+  },
+  {
+    "id": "hermesagent",
+    "name": "Hermes Agent",
+    "category": "通用助手",
+    "market": "海外",
+    "kind": "开源免费",
+    "intro": "Nous Research 个人助手",
+    "benefit": "MIT 许可，支持自行托管",
+    "cycle": "自行部署",
+    "limits": "软件可自行安装。在线模型、云服务器和第三方服务可能收费，本地模型也需要自己的计算资源。官方代管服务另有套餐。",
+    "steps": [
+      "打开项目仓库，阅读安装和系统要求。",
+      "选择合适的模型提供方，先在测试目录使用。"
+    ],
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "tags": "爱马仕 自托管",
+    "source": "https://hermesagent.com/"
+  },
+  {
+    "id": "dify",
+    "name": "Dify",
+    "category": "智能体搭建",
+    "market": "海外",
+    "kind": "开源免费",
+    "intro": "智能体与工作流搭建平台",
+    "benefit": "社区版支持自行部署",
+    "cycle": "自行部署",
+    "limits": "个人可部署社区版。Dify 许可证对多租户服务等场景另有限制，商业使用请先查条款。模型调用与服务器费用另计。",
+    "steps": [
+      "在项目主页阅读部署说明，先检查电脑或服务器配置。",
+      "按需配置模型与知识库，测试工作流前核对模型费用。"
+    ],
+    "url": "https://github.com/langgenius/dify",
+    "tags": "知识库 自动化 自托管",
+    "source": "https://github.com/langgenius/dify/blob/main/LICENSE"
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "category": "编程开发",
+    "market": "海外",
+    "kind": "开源免费",
+    "intro": "开源编程智能体",
+    "benefit": "免费安装编辑器插件或命令行版",
+    "cycle": "自行安装",
+    "limits": "软件可自行安装。在线模型、云服务器和第三方服务可能收费，本地模型也需要自己的计算资源。模型的用量与授权单独核算。",
+    "steps": [
+      "从项目主页进入编辑器扩展或桌面端下载入口。",
+      "选择自己的模型，核对费用后，在测试项目中使用。"
+    ],
+    "url": "https://github.com/cline/cline",
+    "tags": "VS Code 插件 CLI"
+  },
+  {
+    "id": "claudecode",
+    "name": "Claude Code",
+    "category": "编程开发",
+    "market": "海外",
+    "kind": "资格申请",
+    "intro": "开源贡献者支持计划",
+    "benefit": "符合条件可申请 6 个月 Ultra",
+    "cycle": "需要审核",
+    "limits": "Anthropic 为符合条件的开源维护者和贡献者提供 Claude Ultra 申请渠道。需提交项目和贡献证明，获批后按套餐使用 Claude Code。普通 Claude 免费账号不自动获得该权益。",
+    "steps": [
+      "阅读 Claude for Open Source 的资格条件，确认自己的贡献记录。",
+      "在官网申请，等待审核。以获批通知中的期限和权益为准。"
+    ],
+    "url": "https://claude.com/contact-sales/claude-for-oss",
+    "action": "去申请",
+    "tags": "Claude Code Anthropic 开源贡献者"
+  },
+  {
+    "id": "traecampus",
+    "name": "TRAE 高校计划",
+    "category": "编程开发",
+    "market": "国内",
+    "kind": "学生优惠",
+    "intro": "国内版学生认证活动",
+    "benefit": "学生认证可领 2,000 积分",
+    "cycle": "限时活动",
+    "limits": "面向中国内地高校在读大学生，新老用户均可参加。活动信息来自 TRAE 社区汇总，积分发放后 90 天有效。请先确认账号中仍有活动入口。",
+    "steps": [
+      "登录 TRAE 国内版，进入「管理账号」。",
+      "选择「学生认证」，核对活动时间和额度，按提示完成认证。"
+    ],
+    "url": "https://www.trae.cn/",
+    "product": "trae",
+    "ends": "2026-12-31",
+    "sourceLabel": "查看社区活动说明",
+    "tags": "校园 大学生 教育",
+    "amountText": "2,000",
+    "source": "https://forum.trae.cn/t/topic/180097"
+  },
+  {
+    "id": "traeteam",
+    "name": "TRAE Agent Team",
+    "category": "编程开发",
+    "market": "国内",
+    "kind": "限时活动",
+    "intro": "中国版会员体验活动",
+    "benefit": "会员限时体验多智能体协作",
+    "cycle": "限时活动",
+    "limits": "仅限 TRAE 中国版会员。免费体验该功能的时段为 12 月 14 日至 12 月 20 日 23:59（北京时间）。社区投稿活动另有截止日期，参与投稿并不保证获奖。",
+    "steps": [
+      "阅读活动帖的「上新福利」，确认账号的会员状态。",
+      "进入 TRAE 中国版查看 Agent Team 提示，核对使用条件后再启动任务。"
+    ],
+    "url": "https://forum.trae.cn/t/topic/612674",
+    "product": "trae",
+    "ends": "2026-12-20",
+    "action": "看活动",
+    "sourceLabel": "查看活动说明"
   }
 ];
