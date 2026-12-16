@@ -10,6 +10,7 @@ on:
       - 'lib/**'
       - 'refresh.mjs'
       - 'catalog.test.mjs'
+      - 'planet.test.mjs'
       - 'package*.json'
 
 permissions: {}
@@ -40,12 +41,12 @@ jobs:
           node refresh.mjs
           node --test
           git diff --check
-      - name: Save only the two verified reports
+      - name: Save verified reports and numeric quota history
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- docs/status-v2.json docs/status.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新福利额度与核对状态' -- docs/status-v2.json docs/status.json
+          git add -- docs/status-v2.json docs/status.json docs/quota-history.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新福利额度与核对状态' -- docs/status-v2.json docs/status.json docs/quota-history.json
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

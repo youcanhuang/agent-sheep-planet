@@ -1,0 +1,184 @@
+/* 与首页的像素图标配套。功能入口和筛选区分开，窄屏保留文本标签。 */
+.actions{gap:14px}
+#setup{color:var(--text)}
+#alertFlag{width:7px;height:7px;background:#fa6639;position:absolute;right:0;top:17%;border-radius:50%}
+.station,.packTools,.station button,.packTools button,.meta>span:not(.checkLine),.dealOptions,.conditionTags,.options,.matchFields,.sheepTitle,.appSample{display:flex;align-items:center}
+.station{
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+  margin:13px 0 0;padding:6px;gap:5px;font-weight:600
+}
+.station button{padding:7px 18px;min-height:38px;border-radius:9px;font-size:14px}
+.station img,.sheepTitle img{image-rendering:pixelated}
+.station [data-tool=daily]{margin-right:auto}
+.station [data-tool=daily] svg,.station [data-tool=compare] svg{color:var(--accent)}
+.station [data-tool=finder]{background:var(--soft);color:var(--accent)}
+#dayBrief{font-size:13px;font-weight:450;color:var(--muted);padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}
+.station button:hover,.packTools button:hover,.options button:hover,.goalList button:hover{background:var(--soft);color:var(--accent)}
+.station b:empty,.packTools b:empty{display:none}
+.bag{display:inline-block;width:28px;height:28px;background:url(assets/bag.svg) center/contain no-repeat;vertical-align:middle;margin-right:7px}
+.packTools{gap:18px;margin-top:9px;font-size:14px;color:var(--text)}
+.packTools button{padding:5px;border-radius:6px}
+.packTools b{color:var(--accent)}
+.savedSwitch:not([hidden])~main .overview,.savedSwitch:not([hidden])~main .station{display:none}
+.savedSwitch:not([hidden])~main .hero{border-radius:16px}
+.meta>span:not(.checkLine){gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.meta [data-compare]{color:var(--accent);white-space:nowrap;min-height:28px}
+.meta .checkLine{flex:1}
+.logged{margin-left:6px;color:var(--accent);font-weight:600;white-space:nowrap}
+#compareDock{position:fixed;right:max(18px,calc((100vw - 1180px)/2));bottom:max(20px,env(safe-area-inset-bottom));padding:11px 16px;
+  border:2px solid var(--paper);background:var(--ink);color:var(--paper);border-radius:13px;box-shadow:0 6px 20px #08193838;font-size:14px;z-index:2}
+#compareDock span{background:var(--paper);color:var(--ink);font-weight:700;padding:1px 6px;border-radius:5px}
+body:has(#compareDock:not([hidden])) footer{padding-bottom:90px}
+body:has(#compareDock:not([hidden])) #toast{bottom:86px}
+.installLink{color:var(--accent)}
+footer .installLink{margin-left:auto}
+footer .installLink+button{margin-left:0}
+dialog:has(#comparison){width:min(840px,96%)}
+dialog:has(#suggestions){width:min(558px,94%)}
+#panel .wide{width:100%;margin-top:16px;color:white}
+#panel .introText{margin:7px 0 12px}
+#panel .footnote{font-size:13px;color:var(--muted);margin:9px 0;line-height:1.65}
+.sheepTitle{gap:10px;margin-bottom:8px}
+.sheepTitle img{width:38px}
+.sheepTitle h2{font-size:21px}
+.mini{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.mini .logo,#comparison .logo{width:36px;height:36px;border-radius:9px}
+.mini [data-open]{flex:1;display:grid;justify-content:stretch;gap:3px;text-align:left}
+.mini [data-open] span{font-size:13px;color:var(--text);line-height:1.65}
+.mini>button:last-child:not([data-open]){flex-shrink:0;color:var(--accent);font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0;margin:14px 0;background:var(--faint);border-radius:13px}
+.metrics>div{text-align:center;color:var(--text);font-size:12px}
+.metrics>div+div{border-left:1px solid var(--line)}
+.metrics b{display:block;font-size:23px;color:var(--accent);font-variant-numeric:tabular-nums}
+.metrics div:nth-child(2) b{color:#bb510a}
+.metrics div:nth-child(3) b{color:#107055}
+.metrics div:nth-child(4) b{color:#b43d41}
+[data-theme=dark] .metrics div:nth-child(2) b{color:#ffbd75}
+[data-theme=dark] .metrics div:nth-child(3) b{color:#80e9bc}
+[data-theme=dark] .metrics div:nth-child(4) b{color:#ffa7ae}
+@media(max-width:370px){.metrics>div{font-size:11px}}
+.demoSteps button{font-size:14px;padding:0 10px}
+.demoSteps button:last-child{color:var(--accent);min-height:40px}
+.firstSteps>.demoSteps{gap:7px;flex-wrap:wrap}
+#quotaTrail{margin:16px 0;border-block:1px solid var(--line);padding:10px 0}
+#quotaTrail p{font-size:14px;color:var(--text)}
+#quotaTrail summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);padding:3px 0}
+.historySummary{margin-top:7px;font-weight:600}
+.historyList{list-style:none;padding:0;max-height:198px;overflow:auto;margin:10px 0;background:var(--faint);border-radius:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.historyList li{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:7px 10px;align-items:center;line-height:1.45}
+.historyList li+li{border-top:1px solid var(--line);margin:0}
+.historyList b{text-align:right}
+.historyList span{font-size:12px;min-width:36px;text-align:right;color:var(--accent)}
+.conditionTags,.options,.dealOptions{gap:7px;flex-wrap:wrap;margin-top:12px}
+.conditionTags span{background:var(--faint);color:var(--text);padding:5px 8px;border-radius:6px;font-size:12px}
+.options button,.goalList button,.dealOptions button{min-height:38px;border:1px solid var(--line);padding:6px 12px;font-size:14px;border-radius:9px;color:var(--text)}
+.options [aria-pressed=true],.goalList [aria-pressed=true],.dealOptions [aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+.dealOptions button{flex:1;color:var(--accent)}
+.goalList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.goalList button{padding-inline:2px}
+.matchFields{gap:12px}
+#panel .matchFields label{flex:1;font-size:13px;margin:16px 0 10px;color:var(--text)}
+#panel .checkField{display:flex;align-items:center;margin:4px 0 12px;font-size:14px;color:var(--text)}
+.checkField input{margin:0;width:16px;height:16px;accent-color:var(--blue)}
+#comparison{font-size:14px}
+#comparison select{width:100%;min-width:0}
+#comparison table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px;overflow-wrap:anywhere}
+#comparison td,#comparison th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;white-space:normal}
+#comparison th{background:var(--faint)}
+#comparison th:first-child{width:85px;color:var(--text)}
+#comparison .logo{margin-bottom:7px}
+#comparison button{color:var(--accent);font-size:13px;display:block}
+#comparison thead button{margin-top:4px}
+#comparison .checkLine{display:inline}
+#comparison label{min-width:0;grid-template-columns:minmax(0,1fr)}
+#comparison [role=status]{color:var(--accent);margin:10px 0}
+.firstSteps{margin:18px 0}
+.firstSteps>div{display:flex;gap:13px;align-items:center;padding-block:9px}
+.firstSteps p{font-size:14px;color:var(--text)}
+.firstSteps strong{display:block;margin-bottom:4px;color:var(--ink);font-size:15px}
+.illustration{position:relative;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--soft);width:74px;height:65px;color:var(--accent);border:1px solid var(--line)}
+.illustration:before{content:"";width:48px;height:34px;border-radius:3px;background:var(--paper);border:2px solid var(--accent);border-top-width:8px}
+.illustration b{position:absolute;top:28px;left:21px;font-size:12px}
+.illustration i{position:absolute;right:5px;bottom:5px;font:700 17px/24px sans-serif;width:24px;text-align:center;background:#ffd65e;color:#112a58;border-radius:6px}
+.appSample{gap:14px;font-size:18px;font-weight:650;margin:18px 0}
+.appSample img{width:62px;border-radius:16px}
+.festive{display:none}
+[data-scene=spring] .spring,[data-scene=winter] .winter,[data-scene=newyear] .newyear{display:block}
+[data-scene=winter] .hero::before{filter:hue-rotate(90deg) saturate(.45) brightness(1.18)}
+
+[data-scene=spring] .hero,[data-scene=spring] #skillHub .hero{--sky:#ffad83;--haze:#fff1d8;--cloud:#fff7e6}
+[data-scene=spring][data-theme=dark] :is(#dealsHub,#skillHub) .hero{--sky:#963956;--haze:#341f48;--cloud:#f38e72}
+[data-scene=newyear] :is(#dealsHub,#skillHub) .hero{--sky:#7868df;--haze:#e8efff}
+[data-scene=newyear][data-theme=dark] :is(#dealsHub,#skillHub) .hero{--sky:#5535a3;--haze:#121f4a}
+:is([data-scene=spring],[data-scene=newyear]) .hero :is(.coins,[href="#moon"],[href="#codeGem"]){display:none}
+[data-scene=winter][data-theme=dark] .hero::before{filter:hue-rotate(92deg) saturate(.45) brightness(.72)}
+@media(max-width:700px){
+  .spring{transform:translateX(-16px)}
+  .spring use:first-child{transform:translateX(17px)}
+  .newyear use:last-child{transform:translateX(-22px)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .newyear{animation:twinkle 3s ease-in-out infinite}
+}
+@media(max-width:1030px){
+  .actions{gap:8px}
+  nav{margin-left:24px;gap:16px}
+  .meta>span:not(.checkLine){gap:7px;font-size:12px}
+  .meta .checkLine{font-size:11px}
+}
+@media(max-width:903px){
+  #guide span,nav .icon{display:none}
+  .station button{padding-inline:12px}
+}
+@media(max-width:760px){
+  .station{margin-top:8px;padding:4px;justify-content:space-between;gap:2px}
+  .station button{padding:5px;min-height:34px;font-size:13px;flex:1;gap:4px;white-space:nowrap}
+  .station [data-tool=daily]{margin:0}
+  #dayBrief{display:none}
+  .station img{width:24px;height:auto}
+  .station svg{width:16px}
+  .collections{margin:5px 0}
+  footer .installLink,footer .installLink+button{margin:4px 10px}
+  .goalList{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .meta .checkLine{font-size:12px}
+  #comparison th:first-child{width:52px}
+  #comparison table,#comparison button{font-size:12px}
+  #comparison th,#comparison td{padding:7px 4px}
+  dialog:has(#comparison) #panel{padding:20px 10px}
+  #comparison .logo{width:29px;height:29px}
+}
+@media(max-width:700px){
+  .actions{gap:5px}
+  .actions .square{width:30px}
+  .packTools{justify-content:center;gap:15px;margin-top:3px;font-size:13px}
+  .savedSwitch h1{font-size:14px}
+  .bag{width:22px;height:22px;margin-right:4px}
+  .mini{gap:8px}
+  .mini .logo{width:30px;height:30px}
+  .mini [data-open] span{font-size:12px}
+  #compareDock{bottom:14px;right:12px;font-size:13px;padding:9px 12px}
+  .meta>span:not(.checkLine){gap:10px}
+  .historyList li{padding-inline:6px;font-size:12px}
+  .sheepTitle h2{font-size:18px}
+}
+@media(max-width:635px){
+  nav{margin-left:0;gap:5px}
+  #guide span{display:inline}
+  .actions{gap:10px}
+}
+@media(min-width:374px) and (max-width:520px){nav .icon{display:block}}
+@media(max-width:430px){
+  .actions{gap:7px}
+  .station button{font-size:12px;gap:3px}
+  .station [data-tool=finder]{flex:1.25}
+}
+@media(max-width:370px){
+  .station button{padding-inline:2px}
+  .station svg{display:none}
+  .actions{gap:5px}
+  .savedSwitch a{padding-inline:4px}
+  .meta>span:not(.checkLine){font-size:12px;gap:6px}
+  .meta .checkLine{font-size:11px}
+  #panel .matchFields select{font-size:13px;padding-inline:4px}
+}

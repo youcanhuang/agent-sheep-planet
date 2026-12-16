@@ -47,7 +47,9 @@ function displayReport(report,notice){
     const id=popup.dataset.deal;
     const y=popup.scrollTop;
     const item=allDeals().find(d=>d.id===id);
+    const expanded=$('#quotaTrail')?.open;
     if(item)details(item);else popup.close();
+    if(expanded&&$('#quotaTrail'))$('#quotaTrail').open=true;
     popup.scrollTop=y;
   }
 }
@@ -62,6 +64,7 @@ async function sync(manual=false){
   const button=$('#sync');button.disabled=true;
   const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),10000);
   const incoming=loadCatalog(controller.signal);
+  const historyTask=Planet.loadHistory(controller.signal);
   try{
     const r=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
     if(!r.ok)throw Error();
@@ -75,7 +78,7 @@ async function sync(manual=false){
     await incoming;
     displayReport(current,'未能同步，显示存档');
     if(manual)toast('连接失败，已保留上次记录');
-  }finally{clearTimeout(deadline);fetching=false;button.disabled=false}
+  }finally{await historyTask;clearTimeout(deadline);fetching=false;button.disabled=false}
 }
 function startUpdates(){
   useCatalog(read('catalog',null));

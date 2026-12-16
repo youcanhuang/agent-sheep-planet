@@ -1,0 +1,16 @@
+{
+  "name":"羊毛星球 · AI 福利与技能库",
+  "short_name":"羊毛星球",
+  "description":"发现免费额度，比较领取条件，跟踪收藏的福利。",
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "lang":"zh-CN",
+  "background_color":"#f3f7fe",
+  "theme_color":"#235eea",
+  "icons":[
+    {"src":"assets/planet-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"assets/planet-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

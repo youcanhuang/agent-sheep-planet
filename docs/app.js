@@ -57,10 +57,10 @@ function setTheme(dark) {
   $('#theme').title=dark?'切换浅色模式':'切换深色模式';
   $('#theme').setAttribute('aria-label',$('#theme').title);
 }
-setTheme(read('dark',false));
+Companion.init();
 $('#theme').onclick=()=>{
   const dark=document.documentElement.dataset.theme!=='dark';
-  setTheme(dark);persist('dark',dark);
+  Companion.setMode(dark?'dark':'light');
 };
 function setView(list){
   results.classList.toggle('list',list);
@@ -143,8 +143,8 @@ function card(d){
     ${saveButton(d)}
     <div class="benefit"><strong>${d.benefit}</strong></div>
     <div class="labels"><span class="grade g${grade(d)}">${grade(d)} 级</span>${badge(d)}<span class="${d.ends?'deadline':''}">${d.withdrawn?'已下架':timeLabel(d)}</span></div>
-    <p class="terms">${terms(d).join(' · ')}</p>
-    <div class="meta">${checkLine(d)}<button data-action="details">查看详情</button></div>
+    <p class="terms">${terms(d).join(' · ')}${Planet.claimed.has(d.id)?'<span class="logged">已领</span>':''}</p>
+    <div class="meta">${checkLine(d)}<span>${isActive(d)?Planet.compareButton(d):''}<button data-action="details">查看详情</button></span></div>
     <div class="bottom"><div class="links">${shareControls(d)}</div>${claim(d)}</div>
   </article>`;
 }
@@ -160,7 +160,7 @@ function overview(live){
   $('#hideNotice').onclick=()=>{persist('dismiss',today()+due.map(d=>d.id).join());$('#notice').hidden=true};
 }
 function statView(label){
-  if(state.saved)history.replaceState(null,'','#all');
+  if(state.saved){history.replaceState(null,'','#all');showHub()}
   state.saved=false;
   Object.assign(state,defaultFilters);query.value='';
   if(label==='已核对')state.status='已核对';
@@ -190,6 +190,7 @@ function render(){
   const live=allDeals().filter(isActive);
   picks=dailySelection(live);
   overview(live);
+  Planet.update();
   const filtered=allDeals().filter(d=>match(d,words));
   const byGrade=d=>['S','A','B'].indexOf(grade(d));
   const recommended=(a,b)=>rank(a)-rank(b)||Number(b.check==='matched')-Number(a.check==='matched')||byGrade(a)-byGrade(b);
@@ -269,7 +270,8 @@ function details(d){
     <div class="benefit">${badge(d)}<strong>${d.benefit}</strong></div>
     ${d.ends?'<p class="dateInfo">'+(days(d)<0?'已结束，以下为历史记录':'截止日期 '+d.ends+'（北京时间）')+'</p>':''}
     ${d.withdrawn?'<p class="warn">来源已撤下或变更条款，以下仅为历史信息。</p>':days(d)<0?'':checkNotice(d)}
-    <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).join(' · ')}</p><p>${d.limits}</p>
+    <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).slice(0,2).join(' · ')}</p><p>${d.limits}</p>
+    ${Planet.detailsExtra(d)}
     <h3>${d.kind==='开源免费'||d.kind==='免费安装'?'使用步骤':'领取步骤'}</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
     <div class="source"><a target="_blank" href="${d.source||d.url}" rel="noopener noreferrer">${d.sourceLabel||'查看官方规则'}${icon('ExternalLink')}</a>${checkLine(d)}</div>
     <p class="added">收录于 ${ctime(d.added)}（北京时间）</p>
@@ -278,7 +280,7 @@ function details(d){
   popup.dataset.deal=d.id;
 }
 $('#guide').onclick=()=>skillMode()?skillHelp():openDialog(`<h2 id="detailTitle">领取指南</h2>
-  <h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
+  ${Companion.tutorial}<h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
   <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
   <h3>先看适用条件</h3><p>选择上方专区，再次点击可取消。热门羊毛为编辑精选。即将结束只显示 30 天内截止的活动。点击卡片查看限制、步骤和官方规则。地区指产品或版本的归属，实际可用范围以官网为准。</p>
   <h3>到官网领取</h3><p>点击「去领取」会在新窗口打开官方页面。部分福利登录后自动生效。免费安装仅指下载应用。开源工具接入的模型可能另计费。试用前请确认是否需要绑卡、是否会自动续费。部分学生折扣仍需付费。</p>
@@ -296,12 +298,13 @@ document.addEventListener('click',e=>{
     if(control.dataset.action==='report')return feedback(d);
     return details(d);
   }
-  const info=!e.target.closest('a,.save') && e.target.closest('article')?.querySelector('[data-info]');
+  const info=!e.target.closest('a,.save,[data-compare]') && e.target.closest('article')?.querySelector('[data-info]');
   if(info){details(allDeals().find(d=>d.id===info.dataset.info));return}
   const b=e.target.closest('.save');
   if(!b)return;
   const id=b.dataset.id, d=allDeals().find(d=>d.id===id);
   if(saved.has(id))saved.delete(id);else saved.add(id);
+  Planet.noteSaved(id);
   const stored=persist('saved',[...saved]);
   const inModal=popup.open;
   if(inModal)b.outerHTML=saveButton(d);
@@ -324,5 +327,6 @@ function refreshDate(){
 }
 setInterval(refreshDate,30000);
 document.addEventListener('visibilitychange',refreshDate);
+Planet.init();
 initSkills();
 startUpdates();

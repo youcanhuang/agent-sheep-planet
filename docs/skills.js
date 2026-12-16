@@ -38,6 +38,7 @@ function showHub(){
   const skills=skillMode(),favorites=location.hash==='#saved-skills'||location.hash==='#saved';
   $('#dealsHub').hidden=skills;$('#skillHub').hidden=!skills;
   $('.savedSwitch').hidden=!favorites;
+  $('.packTools').hidden=!favorites;
   const links=$('.savedSwitch').querySelectorAll('a');
   updateSavedCounts();
   for(const link of links)link.classList.toggle('active',link.hash===location.hash);

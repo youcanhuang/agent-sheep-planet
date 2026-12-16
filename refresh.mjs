@@ -1,6 +1,7 @@
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {check} from './lib/check.mjs';
 import {sources} from './lib/rules.mjs';
+import {recordQuotas} from './lib/quota-history.mjs';
 import assert from 'node:assert/strict';
 
 // 旧版网盘文件需要原有 21 项且次序不变。
@@ -32,6 +33,11 @@ const pending=report.rows.filter(x=>x.state!=='matched');
 console.log('matched',report.rows.length-pending.length,'pending',pending.map(x=>x.id+':'+x.state).join(', '));
 console.log('changed',report.rows.filter((x,i)=>x.amount!==previous.rows[i].amount).map(x=>x.id).join(', '));
 if(report.rows.every(x=>x.state==='network'))throw Error('All connections failed. Check the network before publishing.');
+const logFile=new URL('./docs/quota-history.json',import.meta.url);
+const log=recordQuotas(JSON.parse(await readFile(logFile,'utf8')),report);
+const tempLog=new URL(logFile.href+'.tmp');
+await writeFile(tempLog,JSON.stringify(log)+'\n');
+await rename(tempLog,logFile);
 const compat={...report,rows:report.rows.slice(0,21)};
 for(const [target,data] of [[file,report],[legacy,compat]]){
   const tmp=new URL(target.href+'.tmp');
