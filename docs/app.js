@@ -6,10 +6,7 @@ const types = {'全部福利':'LayoutGrid','通用助手':'Bot','编程开发':'
 const tags = {'免费额度':'green','免费试用':'orange','学生优惠':'purple','开源免费':'sky','免费安装':'slate','资格申请':'purple','限时活动':'orange'};
 const defaultFilters = {category:'全部福利',collection:'',market:'不限',kind:'不限',cycle:'不限',status:'不限',grade:'不限'};
 const state = {...defaultFilters, saved:location.hash==='#saved'};
-const collections = {
-  '今日精选':'SunMedium','最新羊毛':'RefreshCw','热门羊毛':'Flame','新人专享':'Gift','每日可领':'CalendarDays',
-  '学生专享':'GraduationCap','即将结束':'Timer','开源免费':'CodeXml'
-};
+const collections = ['今日精选','最新羊毛','热门羊毛','新人专享','每日可领','学生专享','即将结束','开源免费'];
 const featured=['kimi','antigravity','manus','opencode','trae','claudecode','genspark','openclaw','gemini','codex','githubcopilot','deepseek'];
 const rank=d=>featured.includes(d.id)?featured.indexOf(d.id):featured.length;
 function today(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)}
@@ -77,7 +74,7 @@ $('#listView').onclick=()=>{setView(true);persist('list',true)};
 function option(field,value,mark='') {
   return `<button data-field="${field}" data-value="${value}">${mark}${value}</button>`;
 }
-$('.collections').innerHTML=Object.entries(collections).map(([label,i])=>option('collection',label,icon(i))).join('');
+$('.collections').innerHTML=collections.map(label=>option('collection',label)).join('');
 const categoryRow=$('#categoryRow');
 function categoriesOpen(open){
   categoryRow.classList.toggle('expanded',open);
@@ -209,7 +206,6 @@ function render(){
 
   const ending=$('[data-value="即将结束"]');
   ending.hidden=!live.some(d=>inCollection(d,'即将结束'))&&state.collection!=='即将结束';
-  $('#query').placeholder=innerWidth<560?'搜索工具、额度或福利…':'搜索工具名称、免费额度或关键词…';
   results.innerHTML=filtered.map(card).join('');
   updateSavedCounts();
   for(const [tab,selected] of [['#allTab',!state.saved&&!skillMode()],['#skillsTab',location.hash==='#skills'],['#savedTab',state.saved||location.hash==='#saved-skills']]){

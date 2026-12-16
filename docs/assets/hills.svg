@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" shape-rendering="crispEdges">
+  <defs>
+    <g id="tree">
+      <path fill="#317671" d="M5 2h5v2h2v3h2v8h-2v2H8v5H6v-5H2v-2H0V7h2V4h3z"/>
+      <path fill="#22a572" d="M4 2h6v2h2v3h1v7h-2v1H3v-1H1V7h1V4h2z"/>
+      <path fill="#56cf65" d="M4 1h6v2h2v6h-2v2H7v2H2v-2H1V7h1V4h2z"/>
+      <path fill="#bdf46c" d="M5 1h5v2H6v2H4v3H2V4h2V2h1zM7 6h2v2H7z"/>
+      <path fill="#975841" d="M6 15h2v7H6zM5 15h1v2H5zM8 14h1v2H8z"/>
+    </g>
+    <g id="bush">
+      <path fill="#1b9e76" d="M0 9V4h2V2h4V0h6v2h2v2h3V3h5v2h2v4z"/>
+      <path fill="#76dd66" d="M0 6V4h2V2h3V0h7v2h2v2h-4v2H8V5H4v2H2V6zM16 6V4h1V3h4v2h-3v1z"/>
+      <path fill="#bdfa78" d="M2 4V2h3V0h7v2H6v2z"/>
+    </g>
+    <g id="flower">
+      <path fill="#219760" d="M2 4h1v4H2V7H0V6h2zM3 5h2v1H3z"/>
+      <path fill="currentColor" d="M2 0h1v1h1v1h1v1H4v1H3v1H2V4H1V3H0V2h1V1h1z"/>
+      <path fill="#ffb329" d="M2 2h1v1H2z"/>
+    </g>
+    <pattern id="grass" width="29" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#34bc69" d="M3 4h1v1h2V4h1v2H4V5H3zM14 1h2v1h-2zM23 7h3v1h-3z"/>
+      <path fill="#aaf574" d="M18 5h1v1h2V5h1v2h-4zM8 0h2v1H8z"/>
+    </pattern>
+  </defs>
+  <!-- 远山、草坡和小径 -->
+  <path fill="#9cdcea" d="M0 90V72h20v-4h14v-4h13v-4h8v-2h9v3h6v2h9v3h7v3h12v-2h9v-4h9v-2h12v3h13v3h22v-2h11v-3h9v-3h8v-4h13v3h6v3h11v4h39v25z"/>
+  <path fill="#68c9de" d="M0 90V76h24v-4h17v-2h13v-3h16v2h9v3h9v3h31v-3h22v-2h27v-3h12v-2h13v-3h12v3h9v3h16v3h30v19z"/>
+  <path fill="#5acb92" d="M0 90V76h37v-3h20v-2h12v-3h12v-2h17v2h9v2h6v3h8v2h8v2h42v-2h12v-3h11v-2h15v1h15v1h36v18z"/>
+  <path fill="#9fe778" d="M35 77h12v-3h12v-3h10v-3h12v-2h17v2H85v2H72v2h-8v3H51v2z"/>
+  <path fill="#48ba89" d="M95 69h9v1h8v2h7v2h6v2h10v2h14v4H95z"/>
+  <use href="#tree" x="236" y="43"/><use href="#tree" transform="translate(248 49) scale(.72)"/>
+  <path fill="#5acd62" d="M0 90V73h32v-2h17v2h9v2h10v2h10v1h14v2h21v2h31v-2h19v-2h12v-3h11v-2h10v-3h11v-3h11v-2h12v-2h30v27z"/>
+  <path fill="#bcf675" d="M0 74v-2h31v-2h19v2h10v2h9v2h11v2h14v2h18v2H86v-1H71v-2H59v-3H44v-2zM128 84v-3h17v-2h18v-2h12v-3h11v-2h10v-3h11v-3h11v-2h12v-2h30v3h-27v2h-11v2h-12v3h-9v2h-8v2h-6v2h-12v2h-9v2h-15v2z"/>
+  <path fill="#88e767" d="M0 90V83h34v-2h17v-2h16v1h17v1h12v2h18v-1h27v-1h17v1h15v1h26v-2h9v-2h11v-2h21v-1h20v14z"/>
+  <path fill="#ffe39b" d="M193 76h13v1h-9v1h-3v2h12v1h9v2h4v3h-6v2h-7v2h-21v-2h8v-2h12v-3h-8v-1h-8v-2h-4v-2h4v-1h4z"/>
+  <use href="#bush" x="234" y="70"/><use href="#bush" x="219" y="74"/>
+  <use href="#bush" x="77" y="75"/><use href="#bush" x="62" y="77"/>
+  <path fill="#51cd61" d="M0 90V80h18v-2h15v-1h8v2h19v2h13v2h19v-1h9v-2h18v2h12v2h16v1h18v2h10v3zM214 90v-4h8v-4h11v-2h10v-3h17v13z"/>
+  <path fill="url(#grass)" d="M0 82h120v2h30v3h28v3H0zM214 86h14v-5h32v9h-46z"/>
+  <g color="white">
+    <use href="#flower" x="55" y="78"/><use href="#flower" x="101" y="79"/>
+    <use href="#flower" x="126" y="83"/><use href="#flower" x="231" y="80"/>
+    <use href="#flower" x="248" y="73"/>
+  </g>
+  <g color="#ff9188"><use href="#flower" x="92" y="82"/><use href="#flower" x="240" y="81"/></g>
+  <g color="#ffe04f"><use href="#flower" x="112" y="77"/><use href="#flower" x="221" y="82"/><use href="#flower" x="255" y="76"/></g>
+</svg>

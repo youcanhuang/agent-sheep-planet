@@ -7,16 +7,63 @@
 <title>羊毛星球 · AI 福利与 Skills 技能库</title>
 <link rel="icon" href="assets/sheep.png">
 <script>try {if(localStorage.getItem('wool-planet-v1:dark')==='true') document.documentElement.dataset.theme='dark'} catch {}</script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 <script src="deals.js?v=2" defer></script>
 <script src="sync.js?v=4" defer></script>
 <script src="catalog.js?v=4" defer></script>
 <script src="share.js?v=6" defer></script>
-<script src="skills.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="skills.js?v=7" defer></script>
+<script src="app.js?v=7" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-Compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-CodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-Bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol id="i-BriefcaseBusiness" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-Palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-Workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol id="i-SlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-List" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-Gift" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></symbol><symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-BookMarked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-SearchX" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="i-BadgePercent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></symbol><symbol id="i-GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-Ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol><symbol id="i-LayoutList" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/></symbol><symbol id="i-Cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="i-SunMedium" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/></symbol><symbol id="i-Flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol></defs></svg>
+<!-- 两个频道共用的像素场景。沿用原图中的小羊，单独移动，不拉伸背景。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="wool">
+      <path d="M137 11h3v1h3v1h1v1h1v1h4v1h1v1h1v1h1v2h1v1h1v3h1v1h1v1h1v1h1v2h2v-1h3v1h3v1h5v-1h5v-1h2v-1h2v-1h2v-1h2v-1h10v1h-1v1h-1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-3v1h-3v1h-2v1h-1v3h-1v1h-1v1h-3v3h1v1h-2v3h-1v3h1v1h1v2h-1v1h-1v1h-2v2h-1v1h-1v1h-2v1h-3v3h-1v1h-1v1h-4v-1h-3v-1h-3v1h-3v-1h-1v1h-3v1h-4v2h-1v1h-2v1h-3v-1h-1v-1h-1v-2h1v-1h1v-1h1v-2h-3v1h-3v-1h-3v-1h-2v-1h-2v-1h-1v-1h-2v2h-1v1h-1v1h-3v-1h-1v-1h-1v-2h1v-1h1v-1h1v-1h5v-4h-2v-1h-1v-3h-3v-1h-1v-1h-1v-1h-1v-3h-1v-3h-1v-1h-2v-1h-1v-3h1v-1h1v-2h2v-1h-1v-1h1v-2h1v-2h1v-3h1v-2h1v-1h1v-1h2v-1h2v-1h1v-1h1v-1h3v-1h6v1h3z"/>
+    </clipPath>
+    <g id="sheepFlight">
+      <image href="assets/meadow.png" width="240" height="90" clip-path="url(#wool)" style="image-rendering:pixelated"/>
+    </g>
+    <path id="cloud" d="M0 12V9h6V7h3V4h4V2h4V0h9v2h3v3h3v2h7v2h5v3zM46 10h4v2h-4z"/>
+    <path id="spark" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/>
+    <g id="sky">
+      <g fill="var(--cloud)" opacity="var(--cloud-opacity,1)">
+        <use href="#cloud" x="26" y="12"/>
+        <use href="#cloud" transform="translate(95 5) scale(.65)"/>
+        <use href="#cloud" transform="translate(216 16) scale(1.2)"/>
+        <use href="#cloud" transform="translate(60 39) scale(.7)"/>
+        <use href="#cloud" transform="translate(167 29) scale(.62)"/>
+      </g>
+      <g fill="white">
+        <use href="#spark" x="84" y="17"/><use href="#spark" x="214" y="34"/>
+        <path d="M74 9h1v1h-1zM130 7h2v2h-2zM169 18h2v2h-2zM227 53h1v1h-1zM103 43h2v2h-2zM202 7h1v1h-1zM82 60h2v2h-2z"/>
+      </g>
+    </g>
+    <g id="glints" fill="#ffbc10">
+      <use href="#spark" x="112" y="24"/><use href="#spark" x="194" y="45"/>
+      <use href="#spark" x="173" y="6"/><use href="#spark" x="100" y="57"/>
+    </g>
+    <g id="moon" opacity="var(--moon,0)">
+      <path fill="#fff0a5" d="M229 5h5v1h-3v2h-1v5h2v2h5v-1h2v-2h1v4h-2v2h-2v1h-7v-1h-2v-2h-2V9h1V7h3z"/>
+      <path fill="white" d="M50 9h1v1h-1zM66 31h2v2h-2zM89 48h1v1h-1zM97 22h1v1h-1zM215 11h2v2h-2zM191 32h2v2h-2zM248 39h2v2h-2zM185 52h1v1h-1zM119 9h1v1h-1z"/>
+    </g>
+    <g id="coin">
+      <path fill="#c65a0c" d="M4 0h7v1h2v2h1v8h-1v2h-2v2H4v-1H2v-2H1v-2H0V4h1V2h3z"/>
+      <path fill="#ff9f06" d="M4 1h7v1h1v2h1v6h-1v2h-2v2H4v-1H2v-3H1V4h1V3h2z"/>
+      <path fill="#ffdf31" d="M4 1h5v1h2v2h1v6h-2v2H8v1H4v-1H2v-2H1V5h1V3h2z"/>
+      <path fill="#ef8508" d="M6 3h3v6H8v2H5V5h1z"/>
+      <path fill="#fffba2" d="M4 1h5v1H4v2H3v3H1V4h1V3h2zM5 5h1v5H5zM8 11h2v1H8z"/>
+    </g>
+    <g id="codeGem">
+      <path fill="#392880" d="M2 0h16v2h2v12h-2v2H2v-2H0V2h2z"/>
+      <path fill="#9374ff" d="M2 1h16v2h1v9h-2v1H3v-1H1V3h1z"/>
+      <path fill="#ded8ff" d="M3 1h14v1H3z"/>
+      <path fill="white" d="M6 4h2v2H6v3h2v2H6V9H4V6h2zM12 4h2v2h2v3h-2v2h-2V9h2V6h-2z"/>
+    </g>
+  </defs>
+</svg>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#all"><img src="assets/sheep.png" width="44" height="36" alt="">羊毛星球</a>
@@ -32,15 +79,22 @@
     </div>
   </div>
 </header>
-<div class="wrap savedSwitch" hidden><a href="#saved">收藏的福利</a><a href="#saved-skills">收藏的技能</a></div>
+<div class="wrap savedSwitch" hidden><h1>我的收藏</h1><a href="#saved">收藏的福利</a><a href="#saved-skills">收藏的技能</a></div>
 <main class="wrap" id="skillHub" hidden>
   <section class="hero">
-    <div class="landscape"></div>
+    <svg class="landscape" viewBox="0 0 260 90" aria-hidden="true">
+      <use href="#sky"/>
+      <use href="#moon"/>
+      <use href="#glints" class="glints"/>
+      <use href="#codeGem" transform="translate(84 36) rotate(-12)"/>
+      <use href="#codeGem" class="edge" transform="translate(209 43) rotate(12) scale(.82)"/>
+      <use href="#sheepFlight" class="fly"/>
+    </svg>
     <div class="copy">
       <h1>Skills 技能库</h1>
-      <p>为 AI 助手选技能，先看示例再安装</p>
+      <p>先看使用示例，再为 AI 助手选技能</p>
       <form role="search" id="skillSearch"><i data-i="Search"></i>
-        <input id="sq" type="search" maxlength="100" aria-label="搜索技能" placeholder="搜索技能、用途或 GitHub 仓库…">
+        <input id="sq" type="search" maxlength="100" aria-label="搜索技能" placeholder="搜索技能、用途或仓库…">
         <button type="button" id="sqClear" aria-label="清空技能搜索" hidden><i data-i="X"></i></button>
         <button class="primary">搜索</button>
       </form>
@@ -48,13 +102,15 @@
   </section>
   <div class="overview"><div id="skillStats">正在读取技能目录…</div><button id="skillHelp"><i data-i="BookOpen"></i>如何使用</button></div>
   <div class="skillRanks" role="group" aria-label="技能榜单"></div>
-  <div id="skillCategories" role="group" aria-label="技能分类"></div>
-  <div class="skillFilters">
-    <select id="agent" aria-label="适用助手"><option>全部助手</option><option>Codex</option><option>Claude Code</option><option>GitHub Copilot</option><option>Gemini CLI</option></select>
-    <select id="skillRepo" aria-label="按仓库筛选"><option value="">全部仓库</option></select>
-    <select id="skillTier" aria-label="按仓库星级筛选"><option value="">全部星级</option><option value="S">S 级</option><option value="A">A 级</option><option value="B">B 级</option></select>
-    <label><input type="checkbox" id="installable"> 可复制安装命令</label>
-    <button id="skillReset">重置筛选</button>
+  <div class="browse">
+    <div id="skillCategories" role="group" aria-label="技能分类"></div>
+    <div class="skillFilters">
+      <select id="agent" aria-label="适用助手"><option>全部助手</option><option>Codex</option><option>Claude Code</option><option>GitHub Copilot</option><option>Gemini CLI</option></select>
+      <select id="skillRepo" aria-label="按仓库筛选"><option value="">全部仓库</option></select>
+      <select id="skillTier" aria-label="按仓库星级筛选"><option value="">全部星级</option><option value="S">S 级</option><option value="A">A 级</option><option value="B">B 级</option></select>
+      <label><input type="checkbox" id="installable"> 可复制安装命令</label>
+      <button id="skillReset">重置筛选</button>
+    </div>
   </div>
   <div id="skillNote" role="status"></div>
   <section id="skillGrid" aria-label="技能列表"></section>
@@ -62,13 +118,23 @@
 </main>
 <main class="wrap" id="dealsHub">
   <section class="hero">
-    <div class="landscape"></div>
+    <svg class="landscape" viewBox="0 0 260 90" aria-hidden="true">
+      <use href="#sky"/>
+      <use href="#moon"/>
+      <use href="#glints" class="glints"/>
+      <g class="coins">
+        <use href="#coin" transform="translate(84 41) rotate(-22)"/>
+        <use href="#coin" transform="translate(202 11) rotate(26) scale(.92)"/>
+        <use href="#coin" class="edge" transform="translate(216 45) rotate(12) scale(1.1)"/>
+      </g>
+      <use href="#sheepFlight" class="fly"/>
+    </svg>
     <div class="copy">
       <h1>每天发现<br>值得领的 AI 福利<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb508" d="M12 5h4v7h3v3h6v4h-6v3h-3v7h-4v-7H9v-3H3v-4h6v-3h3zM25 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffe64b" d="M12 12h4v3h3v4h-3v3h-4v-3H9v-4h3z"/></svg></h1>
-      <p><span>精选 AI 工具、免费额度、云资源与软件限免，另有 Skills 技能库</span><span>免费额度 · 云资源 · 软件限免</span></p>
+      <p><span>精选 AI 工具、免费额度、云资源和限免软件</span><span>免费额度 · 云资源 · 软件限免</span></p>
       <form role="search" id="search">
         <i data-i="Search"></i>
-        <input id="query" type="search" aria-label="搜索福利" autocomplete="off" placeholder="搜索 Agent、工具或福利…" maxlength="120">
+        <input id="query" type="search" aria-label="搜索福利" autocomplete="off" placeholder="搜索工具、额度或福利…" maxlength="120">
         <kbd>/</kbd>
         <button id="clear" type="button" aria-label="清空搜索" hidden><i data-i="X"></i></button>
         <button type="submit" class="primary">搜索</button>
@@ -81,21 +147,23 @@
   <p id="catalogWarning" hidden></p>
   <div id="notice" hidden></div>
   <div class="collections" role="group" aria-label="福利专区"></div>
-  <div class="toolbar">
-    <div id="categoryRow" class="categories" role="group" aria-label="按用途分类"></div>
-    <div class="tools">
-      <button id="categoryToggle" aria-expanded="false" aria-controls="categoryRow"><i data-i="LayoutGrid"></i><span>全部福利</span><i data-i="ChevronDown"></i></button>
-      <button id="filterToggle" aria-expanded="false" aria-controls="filters"><i data-i="SlidersHorizontal"></i>筛选<span id="filterCount" hidden></span><i data-i="ChevronDown"></i></button>
-      <span class="sep"></span>
-      <div class="switch">
-        <button id="gridView" aria-label="网格视图" title="网格视图"><i data-i="LayoutGrid"></i></button>
-        <button id="listView" aria-label="列表视图" title="列表视图"><i data-i="List"></i></button>
+  <div class="browse">
+    <div class="toolbar">
+      <div id="categoryRow" class="categories" role="group" aria-label="按用途分类"></div>
+      <div class="tools">
+        <button id="categoryToggle" aria-expanded="false" aria-controls="categoryRow"><i data-i="LayoutGrid"></i><span>全部福利</span><i data-i="ChevronDown"></i></button>
+        <button id="filterToggle" aria-expanded="false" aria-controls="filters"><i data-i="SlidersHorizontal"></i>筛选<span id="filterCount" hidden></span><i data-i="ChevronDown"></i></button>
+        <span class="sep"></span>
+        <div class="switch">
+          <button id="gridView" aria-label="网格视图" title="网格视图"><i data-i="LayoutGrid"></i></button>
+          <button id="listView" aria-label="列表视图" title="列表视图"><i data-i="List"></i></button>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="quick">
-    <div id="shortcuts" role="group" aria-label="快捷筛选"></div>
-    <select aria-label="福利排序" id="order"><option>推荐排序</option><option>最新收录</option><option>即将截止</option><option>价值优先</option></select>
+    <div class="quick">
+      <div id="shortcuts" role="group" aria-label="快捷筛选"></div>
+      <select aria-label="福利排序" id="order"><option>推荐排序</option><option>最新收录</option><option>即将截止</option><option>价值优先</option></select>
+    </div>
   </div>
   <section id="filters" aria-label="更多筛选" hidden></section>
   <div id="summary" hidden><strong aria-live="polite"></strong><button id="reset">重置筛选</button></div>

@@ -151,7 +151,7 @@ async function loadSkills(){
 function initSkills(){
   const existing=read('skillSaved',[]);
   if(Array.isArray(existing))for(const id of existing)if(/^skill-[a-z0-9-]+$/.test(id))skillSaved.add(id);
-  $('.skillRanks').innerHTML=rankNames.map((r,i)=>`<button data-rank="${r}">${icon(['Compass','Flame','ArrowUpRight','CalendarDays','SunMedium'][i])}${r}</button>`).join('');
+  $('.skillRanks').innerHTML=rankNames.map(r=>`<button data-rank="${r}">${r}</button>`).join('');
   $('#skillCategories').innerHTML=Object.entries(skillTopics).map(([k,v])=>`<button data-topic-filter="${k}">${icon(v)}${k}</button>`).join('');
   $('#sq').oninput=renderSkills;
   $('#sqClear').onclick=()=>{$('#sq').value='';renderSkills();$('#sq').focus()};

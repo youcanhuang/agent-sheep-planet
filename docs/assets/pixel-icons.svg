@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 16" shape-rendering="crispEdges">
+  <!-- 精选星星 -->
+  <path fill="#b96211" d="M7 0h2v2h1v2h1v1h5v3h-2v2h-2v2h1v4h-3v-1H9v-1H7v1H6v1H3v-4h1v-2H2V8H0V5h5V4h1V2h1z"/>
+  <path fill="#ffce2a" d="M7 2h2v2h1v2h5v1h-2v2h-2v3h1v2h-2v-1H9v-1H7v1H6v1H4v-2h1V9H3V7H1V6h5V4h1z"/>
+  <path fill="#fff8a9" d="M7 3h1v2H7v2H3V6h3V5h1z"/>
+  <!-- 最新收录 -->
+  <g transform="translate(16)">
+    <path fill="#264f9e" d="M0 7h2V5h2V3h3V2h4V1h4v4h-1v4h-1v3h-2v2H9v2H7v-4H5v-1H4V9H3V8H0z"/>
+    <path fill="#5ba9ff" d="M2 7h2V6h2V4h2V3h2v4H8v2H6v1H5V8H4V7zM8 11h2V9h2V7h1v2h-1v2h-1v2H9v1H8z"/>
+    <path fill="#eaf8ff" d="M6 8h1V6h2V4h1V3h2V2h2v2h-1v2h-1v1h-2v2H8v1H6z"/>
+    <path fill="#247aea" d="M9 5h2v2H9z"/><path fill="#ff920f" d="M2 10h1v1h2v2H4v1H2v1H0v-2h1v-2h1z"/>
+    <path fill="#ffdf4e" d="M2 12h2v1H2v1H1v-1h1z"/>
+  </g>
+  <!-- 热门 -->
+  <g transform="translate(32)">
+    <path fill="#c63621" d="M6 0h2v1h2v2h1v2h1V4h1v2h1v2h1v5h-2v2h-2v1H5v-1H3v-2H1V9h1V7h1V5h1v1h1V4h1z"/>
+    <path fill="#ff6240" d="M7 1h1v1h1v2h1v3h2V6h1v3h1v3h-2v2H4v-2H2v-2h1V8h2V7h1V5h1z"/>
+    <path fill="#ffdb49" d="M8 6h1v3h2v2h1v2h-2v2H6v-1H5v-4h2V8h1z"/>
+  </g>
+  <!-- 礼物 -->
+  <g transform="translate(48)">
+    <path fill="#c9473e" d="M2 1h4v1h1v1h2V2h1V1h4v4h2v5h-1v5H1v-5H0V5h2z"/>
+    <path fill="#ffdb56" d="M3 2h2v1h1v1H3zM10 3h1V2h2v2h-3zM1 6h14v3H1zM2 10h12v4H2z"/>
+    <path fill="#ff7362" d="M2 10h4v4H2zM10 10h4v4h-4zM1 6h5v2H1zM10 6h5v2h-5z"/>
+    <path fill="#fff9bf" d="M7 6h1v8H7z"/>
+  </g>
+  <!-- 日历 -->
+  <g transform="translate(64)">
+    <path fill="#176859" d="M1 2h3V0h2v2h4V0h2v2h3v13H1z"/>
+    <path fill="#43ce99" d="M2 3h2v1h2V3h4v1h2V3h2v3H2z"/>
+    <path fill="#ddfff4" d="M2 6h12v8H2z"/>
+    <path fill="#159877" d="M4 9h2v1h1V9h1V8h1V7h2v2h-1v1H9v1H8v1H6v-1H5v-1H4z"/>
+  </g>
+  <!-- 毕业帽 -->
+  <g transform="translate(80)">
+    <path fill="#523788" d="M0 5h2V4h2V3h2V2h4v1h2v1h2v1h2v8h-2V8h-1v5h-2v1H5v-1H3V8H2V7H0z"/>
+    <path fill="#a684ff" d="M2 5h2V4h2V3h4v1h2v1h2v1h-2v1h-2v1H6V7H4V6H2zM4 9h2v1h4V9h2v3h-2v1H6v-1H4z"/>
+    <path fill="#ffbe27" d="M14 8h1v3h1v2h-2z"/>
+  </g>
+  <!-- 沙漏 -->
+  <g transform="translate(96)">
+    <path fill="#ad5423" d="M2 0h12v3h-1v3h-2v1h-1v2h1v1h2v3h1v3H2v-3h1v-3h2V9h1V7H5V6H3V3H2z"/>
+    <path fill="#fff5cc" d="M4 3h8v2h-2v1H9v4h1v1h2v2H4v-2h2v-1h1V6H6V5H4z"/>
+    <path fill="#ffad32" d="M3 1h10v1H3zM3 14h10v1H3zM5 4h6v1H9v1H7V5H5zM5 12h2v-1h2v1h2v1H5z"/>
+  </g>
+  <!-- 代码 -->
+  <g transform="translate(112)">
+    <path fill="#215098" d="M0 2h16v12H0z"/><path fill="#6498ff" d="M1 3h14v10H1z"/>
+    <path fill="#fff" d="M5 5h1v2H4v2h2v2H4v-1H3V9H2V7h1V6h1V5zM10 5h2v1h1v1h1v2h-1v1h-1v1h-2V9h2V7h-2z"/>
+  </g>
+  <!-- 增长 -->
+  <g transform="translate(128)">
+    <path fill="#107765" d="M1 9h2V7h2V5h2V4H5V2h10v10h-2v-2h-2V9h-1v2H8v2H6v2H4v-2H2v-2H1z"/>
+    <path fill="#46dcb3" d="M3 9h1V8h2V6h2V5h1V4H8V3h6v6h-1V8h-2V7h-1v1H9v2H7v2H5v1H4v-2H3z"/>
+  </g>
+  <!-- 幼苗 -->
+  <g transform="translate(144)">
+    <path fill="#267553" d="M1 4h5v1h1v1h1V4h1V3h2V2h5v5h-1v1h-2v1H9v5h3v1H4v-1h3v-3H4v-1H2V9H1z"/>
+    <path fill="#7adb62" d="M2 5h3v1h2v3H4V8H2zM9 5h2V4h1V3h3v3h-2v1H9z"/>
+  </g>
+</svg>
