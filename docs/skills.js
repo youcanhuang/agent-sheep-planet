@@ -147,7 +147,7 @@ async function loadSkills(){
     $('#skillStats').innerHTML='暂时无法更新技能目录 <button id="skillRetry">重新加载</button>';
     $('#skillRetry').onclick=loadSkills;
     if(skillReady){for(const d of skillItems){d.command='';d.stale=true;d.growth=null}renderSkills()}
-  }
+  }finally{Assistant.refreshSkills()}
 }
 function initSkills(){
   const existing=read('skillSaved',[]);

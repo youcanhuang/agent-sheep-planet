@@ -175,14 +175,24 @@ const Planet = (()=>{
       (entries.join('')||'<p class="note">目前没有新动态。收藏福利后，可以在这里查看提醒。</p>')+
       '<p class="footnote">打开本站时更新，不发送系统通知。'+logState+'</p>');
   }
+  const earlier=[];
+  const marked=d=>Toolkit.marked(d,claimed.get(d.id),today());
+  function dailyStreak(){
+    const days=new Set();
+    const ids=new Set(allDeals().filter(d=>d.cycle===Toolkit.cycles[0]).map(d=>d.id));
+    for(const [id,at] of [...earlier,...claimed]){
+      if(ids.has(id))days.add(ctime(at).slice(0,10));
+    }
+    return Toolkit.streak(days,today());
+  }
   function markButton(d){
-    const time=claimed.get(d.id);
+    const time=marked(d);
     if(!isActive(d)&&!time)return '';
     return '<button data-claimed="'+d.id+'" aria-pressed="'+!!time+'">'+(time?'取消已领':'标记已领')+'</button>';
   }
   function journal(){
     const list=[...claimed].sort((a,b)=>b[1]-a[1]);
-    openDialog(title('领取记录','手动记录，只保存在当前浏览器。请到官网完成实际领取。')+
+    openDialog(title('领取记录','每项显示上次标记时间。仅保存在当前浏览器，请到官网完成实际领取。')+
       '<div id="journal">'+(list.map(([id,at])=>{
         const d=find(id);
         return d?mini(d,ctime(at)+' 标记'+(isActive(d)?'':' · 已结束或下架'),markButton(d)):
@@ -190,12 +200,22 @@ const Planet = (()=>{
       }).join('')||'<p class="note">还没有记录。打开福利详情，点击「标记已领」即可记录。</p>')+'</div>');
   }
   function toggleClaim(id){
-    if(claimed.has(id))claimed.delete(id);
-    else if(isActive(find(id)))claimed.set(id,Date.now());
-    const stored=persist('claims',[...claimed]);
+    const d=find(id);
+    if(!d)return;
+    if(marked(d)){
+      claimed.delete(id);
+      const prior=earlier.findLastIndex(row=>row[0]===id);
+      if(prior>=0)claimed.set(id,earlier.splice(prior,1)[0][1]);
+    }else if(isActive(d)){
+      if(claimed.has(id))earlier.push([id,claimed.get(id)]);
+      claimed.set(id,Date.now());
+    }
+    const stored=persist('claims',[...claimed])&&persist('earlierClaims',earlier);
     render();
     if($('#journal'))journal();
-    else if(popup.open){
+    else if($('#taskRows')){
+      $('#taskRows [data-claimed="'+id+'"]')?.focus({preventScroll:true});
+    }else if(popup.open){
       const b=$('#panel [data-claimed]');
       if(b)b.outerHTML=markButton(find(id));
       $('#panel [data-claimed]')?.focus({preventScroll:true});
@@ -218,9 +238,15 @@ const Planet = (()=>{
     $('#alertFlag').title=n+' 项收藏有动态';
     if(popup.open&&$('#digest'))daily();
     if(popup.open&&$('#suggestions'))matches();
+    Assistant.update();
   }
   function init(){
     restore(claimed,'claims');restore(savedSince,'savedSince');
+    const previous=read('earlierClaims',[]);
+    if(Array.isArray(previous))for(const row of previous){
+      if(Array.isArray(row)&&row.length===2&&typeof row[0]==='string'&&Number.isSafeInteger(row[1])&&
+        row[1]>0&&row[1]<claimed.get(row[0]))earlier.push(row);
+    }
     acceptLog(read('quotaLog',null));
     document.addEventListener('click',event=>{
       const b=event.target.closest('[data-open],[data-tool],[data-goal],[data-compare],[data-claimed]');
@@ -233,5 +259,5 @@ const Planet = (()=>{
       else ({daily,finder,compare,alerts,journal})[data.tool]?.();
     });
   }
-  return {init,update,loadHistory,noteSaved,detailsExtra,compareButton,claimed};
+  return {init,update,loadHistory,noteSaved,detailsExtra,compareButton,claimed,marked,markButton,dailyStreak};
 })();

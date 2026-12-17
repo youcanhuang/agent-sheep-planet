@@ -143,7 +143,7 @@ function card(d){
     ${saveButton(d)}
     <div class="benefit"><strong>${d.benefit}</strong></div>
     <div class="labels"><span class="grade g${grade(d)}">${grade(d)} 级</span>${badge(d)}<span class="${d.ends?'deadline':''}">${d.withdrawn?'已下架':timeLabel(d)}</span></div>
-    <p class="terms">${terms(d).join(' · ')}${Planet.claimed.has(d.id)?'<span class="logged">已领</span>':''}</p>
+    <p class="terms">${terms(d).join(' · ')}${Planet.marked(d)?'<span class="logged">已领</span>':''}</p>
     <div class="meta">${checkLine(d)}<span>${isActive(d)?Planet.compareButton(d):''}<button data-action="details">查看详情</button></span></div>
     <div class="bottom"><div class="links">${shareControls(d)}</div>${claim(d)}</div>
   </article>`;
@@ -192,6 +192,9 @@ function render(){
   overview(live);
   Planet.update();
   const filtered=allDeals().filter(d=>match(d,words));
+  const topic=Toolkit.lookup(query.value);
+  $('#altHint').hidden=state.saved||!topic;
+  if(topic)$('#altHint').textContent='查看 '+topic.name+' 的免费平替 →';
   const byGrade=d=>['S','A','B'].indexOf(grade(d));
   const recommended=(a,b)=>rank(a)-rank(b)||Number(b.check==='matched')-Number(a.check==='matched')||byGrade(a)-byGrade(b);
   const compare={
@@ -245,6 +248,9 @@ query.oninput=render;
 $('#clear').onclick=()=>{query.value='';render();query.focus()};
 $('#search').onsubmit=e=>{
   e.preventDefault();render();query.blur();
+  if(!state.saved&&(!results.children.length||/平替|替代/.test(query.value))&&Toolkit.lookup(query.value)){
+    Assistant.alternatives(query.value);return;
+  }
   if(innerWidth<760||$('.toolbar').getBoundingClientRect().top<0) $('.toolbar').scrollIntoView({block:'start'});
   else toast('找到 '+results.children.length+' 项福利');
 };
@@ -328,5 +334,6 @@ function refreshDate(){
 setInterval(refreshDate,30000);
 document.addEventListener('visibilitychange',refreshDate);
 Planet.init();
+Assistant.init();
 initSkills();
 startUpdates();
