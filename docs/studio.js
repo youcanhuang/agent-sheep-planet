@@ -40,7 +40,46 @@ const Studio=(()=>{
       $('.panelBack').focus({preventScroll:true});
     }
   }
-  const lessonFor=t=>byLesson(plan.lesson||scenes[t.scenes.includes(scene)?scene:t.scenes[0]][2]);
+  const selected=new Set();
+  const focusTag=t=>[...selected].reverse().find(s=>s===t.ability||s===t.feature)||
+    [t.ability,t.feature].find(s=>Explore.compact(s)===plan.tagKey);
+  const lessonFor=t=>byLesson(focusTag(t)?Explore.lessonForTag(focusTag(t),t):
+    plan.lesson||(scene>=0&&t.scenes.includes(scene)?scenes[scene][2]:t.lesson));
+  const tagButton=(label,style='')=>`<button class="tagChoice ${style}" data-tool-tag="${label}" aria-pressed="${selected.has(label)}">${label}</button>`;
+  let expanded=false;
+  function renderTags(items,count){
+    const [[name,features],...rest]=Explore.groupTags(items);
+    const row=([label,choices])=>`<div class="tagRow" role="group" aria-label="${label}"><strong>${label}</strong><div>${choices.map(x=>tagButton(x)).join('')}</div></div>`;
+    const popular=features.filter(x=>items.filter(t=>t.ability===x||t.feature===x).length>1);
+    const visible=expanded?features:features.filter(x=>popular.includes(x)||selected.has(x));
+    $('#tagChoices').innerHTML=row([name,visible])+rest.map(row).join('');
+    $('#tagChoices .tagRow div').insertAdjacentHTML('beforeend',`<button id="allFeatures" aria-expanded="${expanded}">${expanded?'收起':'全部功能与特点'}${icon('ChevronDown')}</button>`);
+    $('#tagDone').textContent='查看 '+count+' 款工具';
+    $('#activeTags').hidden=!selected.size;
+    $('#activeTags').innerHTML=[...selected].map(x=>`<button data-tool-tag="${x}" aria-label="移除标签 ${x}">${x}${icon('X')}</button>`).join('');
+    $('#tagToggle').classList.toggle('active',selected.size>0);
+  }
+  function togglePanel(open){
+    $('#tagPanel').hidden=!open;
+    $('#tagToggle').setAttribute('aria-expanded',open);
+  }
+  function changeTag(label,button){
+    const fromPanel=button.closest('#tagPanel');
+    if(selected.has(label))selected.delete(label);
+    else{
+      const exclusive=Explore.groupTags(Explore.live()).find(([,options,single])=>single&&options.includes(label));
+      exclusive?.[1].forEach(value=>selected.delete(value));
+      selected.add(label);
+    }
+    render();
+    if(fromPanel){
+      $('#tagChoices [data-tool-tag="'+label+'"]')?.focus({preventScroll:true});
+    }else{
+      togglePanel(false);
+      $('#tagToggle').focus({preventScroll:true});
+      $('.catalogBar').scrollIntoView({block:'start'});
+    }
+  }
   const toolsFor=l=>l.tools.split(' ').map(byTool).filter(Boolean);
   const dayIndex=()=>Math.floor(Date.parse(today())/86400000);
   function show(){
@@ -61,28 +100,32 @@ const Studio=(()=>{
   }
   function toolCard(t){
     const {d}=t;
-    const fee=d.kind==='免费安装'?'仅下载免费':d.kind==='开源免费'?'开源项目':d.check==='matched'?d.kind:'费用待核对';
+    const fee=Explore.fee(d);
     const label=t.scenes.includes(scene)?scene:t.scenes.includes(plan.scene)?plan.scene:t.scenes[0];
     return `<article class="toolCard" data-card="${t.id}">
       <div class="product">${logo(d)}<div class="identity"><h2><button data-product="${t.id}">${d.name}</button></h2>
       <p>${scenes[label][0]} · ${d.market}版</p></div></div>${saveButton(d)}
-      <p class="toolUse">${t.use}</p>
-      <div class="toolTags"><span>${difficulty[t.level]}</span><span class="${fee==='免费额度'?'free':''}">${fee}</span></div>
+      <p class="toolUse">${t.outcome}</p>
+      <div class="toolTags" role="group" aria-label="点击标签筛选同类工具">${tagButton(t.ability,'ability')}${tagButton(t.feature,'feature')}${tagButton(difficulty[t.level])}${tagButton(fee,fee==='免费额度'?'free':'')}</div>
       <div class="bottom"><button data-product="${t.id}">${icon('LayoutList')}使用示例</button><button data-lesson="${lessonFor(t).id}">${icon('BookOpen')}场景教程</button>${claim(d,'去官网')}</div>
     </article>`;
   }
   function resources(list){
     const box=$('#relatedResults');
     box.replaceChildren();box.hidden=true;
-    if(!plan.raw)return;
-    const matches=values=>values.some(v=>Explore.compact(v).includes(plan.key||plan.raw));
+    // 选标签后让筛选栏留在原位，相关课程和模板紧跟已选条件。
+    if(selected.size)$('#activeTags').after(box);
+    else $('.catalogBar').before(box);
+    const tagged=list[0]&&focusTag(list[0]);
+    if((!plan.raw&&!tagged)||(selected.size&&!list.length))return;
+    const matches=values=>plan.raw&&values.some(v=>Explore.compact(v).includes(plan.key||plan.raw));
     const ids=list.map(t=>t.id);
     const lessonsFound=lessons.filter(l=>l.id===plan.lesson||matches([l.title,l.type])||(!plan.lesson&&ids.length<=4&&l.tools.split(' ').some(id=>ids.includes(id))));
-    const l=byLesson(plan.lesson)||lessonsFound[0];
+    const l=tagged?lessonFor(list[0]):byLesson(plan.lesson)||lessonsFound[0];
     const skill=skillItems.find(s=>matches([s.name,s.slug]))||
       skillItems.find(s=>s.slug===(plan.raw.includes('封面')?'baoyu-cover-image':l?.skill));
     const active=allDeals().filter(isActive);
-    const offer=list[0]?.d||(!plan.market&&!plan.free&&group===groups[0]&&active.find(d=>matches([d.name,d.benefit])));
+    const offer=list[0]?.d||(!plan.market&&!plan.free&&!plan.cost&&!selected.size&&group===groups[0]&&active.find(d=>matches([d.name,d.benefit])));
     const item=(action,id,key,title,i)=>`<button data-${action}="${id}">${icon(i)}<span><small>${key}</small><b>${esc(title)}</b></span></button>`;
     const rows=[];
     if(l){
@@ -101,7 +144,9 @@ const Studio=(()=>{
     if($('#exploreHub').hidden)return;
     const q=$('#toolQuery').value;
     plan=Explore.intent(q);
-    const list=Explore.select(Explore.live(),scene,group,q,today());
+    const items=Explore.live();
+    const list=Explore.select(items,scene,group,q,today(),[...selected]);
+    renderTags(items,list.length);
     const lesson=lessons[dayIndex()%lessons.length];
     $('#dailyPractice').innerHTML=`<button data-lesson="${lesson.id}"><b>每日一练</b><strong>${lesson.title}</strong><span>${lesson.minutes} 分钟　→</span></button>`;
     for(const b of document.querySelectorAll('[data-use]'))b.setAttribute('aria-pressed',+b.dataset.use===scene);
@@ -110,7 +155,7 @@ const Studio=(()=>{
     $('#toolClear').hidden=!q;
     $('#toolSearch kbd').hidden=!!q;
     $('#exploreHub').classList.toggle('searching',!!plan.raw);
-    $('#clearTools').hidden=!(q||scene!==-1||group!==groups[0]);
+    $('#clearTools').hidden=!(q||selected.size||scene!==-1||group!==groups[0]);
     $('#toolCount').textContent=(scene<0?'':scenes[scene][0]+' · ')+list.length+' 款工具';
     $('#filterNote').textContent=group==='国内版'?'按产品版本分类，实际可用地区以官网为准。':group==='有免费额度'||plan.free?'仅显示免费额度已核对的工具。':'';
     resources(list);
@@ -124,7 +169,10 @@ const Studio=(()=>{
     const related=lessons.filter(x=>x.id!==l.id&&x.tools.split(' ').includes(t.id)).slice(0,2);
     const skill=skillItems.find(s=>s.slug===l.skill);
     openStudy(t.id,'工具详情',`<div class="product">${logo(d)}<div class="identity"><h2 id="detailTitle">${d.name}</h2><p>${difficulty[t.level]} · ${d.market}版</p></div></div>
-      <h3>适合做什么</h3><p>${t.use}。</p><p>适合${t.scenes.map(i=>scenes[i][0]).join('、')}等场景。</p>
+      <h3>能帮你做什么</h3><p>${t.outcome}。</p>
+      <dl class="toolFacts"><dt>主要功能</dt><dd>${t.use}</dd><dt>使用特点</dt><dd>${t.feature}</dd>
+      ${t.access.length?'<dt>使用方式</dt><dd>'+t.access.join('、')+'</dd>':''}
+      <dt>适用场景</dt><dd>${t.scenes.map(i=>scenes[i][0]).join('、')}</dd></dl>
       <h3>第一次试试这个</h3><div class="exampleBox">${t.example}<button id="trySample">复制示例</button></div>
       <h3>相关练习</h3><div class="resourceLinks">${[l,...related].map(x=>`<button data-lesson="${x.id}">${x.title}</button>`).join('')}
       <button data-template="${l.id}">${l.type}模板</button>${skill?`<button data-study-skill="${skill.slug}">技能 · ${esc(skill.name)}</button>`:''}</div>
@@ -140,7 +188,7 @@ const Studio=(()=>{
     $('#schoolHub .hero p').innerHTML=templates?'<span>填入你的素材，预览完整提示词，再复制到合适的工具。</span><span>填内容，预览，再复制。</span>':'<span>从提问到自动化，每次练习完成一件小作品。</span><span>跟着示例，动手做一遍。</span>';
     for(const a of document.querySelectorAll('#schoolHub .launch a'))a.classList.toggle('selected',a.hash===location.hash);
     $('#schoolBody').innerHTML=`<div class="sectionLine"><h2>${templates?'按任务选模板':'学习路线'}</h2>
-      <label class="classSearch">${icon('Search')}<input type="search" id="classQuery" aria-label="搜索${templates?'模板':'课程'}" placeholder="搜索主题或工具" maxlength="80"></label></div>
+      <label class="classSearch">${icon('Search')}<input type="search" id="classQuery" aria-label="搜索${templates?'模板':'课程'}" placeholder="搜索主题、标签或工具" maxlength="80"></label></div>
       ${templates?'':'<div class="studyPath" role="group" aria-label="学习阶段">'+['全部课程',...levels].map((x,i)=>`<button data-level="${i}">${i?'<b>0'+i+'</b> ':''}${x}</button>`).join('')+'</div>'}
       <div id="courseGrid"></div>`;
     $('#classQuery').oninput=classes;
@@ -149,11 +197,12 @@ const Studio=(()=>{
   function classes(){
     const templates=location.hash==='#templates';
     const q=Explore.intent($('#classQuery').value);
+    const tagged=Explore.tagLessons($('#classQuery').value);
     for(const b of document.querySelectorAll('[data-level]'))b.setAttribute('aria-pressed',+b.dataset.level===level);
     const cards=lessons.map(l=>{
       const names=toolsFor(l).map(t=>t.d.name);
       if(level&&level!==l.level)return '';
-      if(q.raw&&q.lesson!==l.id&&![...names,l.title,l.sample,l.type,l.prompt,levels[l.level-1]].some(text=>Explore.compact(text).includes(q.key||q.raw)))return '';
+      if(q.raw&&!tagged.has(l.id)&&q.lesson!==l.id&&![...names,l.title,l.sample,l.type,l.prompt,levels[l.level-1]].some(text=>Explore.compact(text).includes(q.key||q.raw)))return '';
       return `<button class="courseCard level${l.level}" data-${templates?'template':'lesson'}="${l.id}">
         <span class="courseMeta"><span>${templates?l.type:'0'+l.level+'　'+levels[l.level-1]}</span>${templates?Object.keys(l.fields).length+' 项可填':l.minutes+' 分钟'}</span>
         <strong>${l.title}</strong><span class="courseSample">${templates?'填写 '+Object.keys(l.fields).join('、'):'示例 · '+l.sample}</span>
@@ -235,13 +284,22 @@ const Studio=(()=>{
       }
     });
     const input=$('#toolQuery');
-    const reset=()=>{input.value='';scene=-1;group=groups[0];$('#toolGroups').scrollLeft=0;render()};
+    $('#tagToggle').onclick=()=>togglePanel($('#tagPanel').hidden);
+    $('#tagDone').onclick=()=>{
+      togglePanel(false);
+      $('#tagToggle').focus({preventScroll:true});
+      $('.catalogBar').scrollIntoView({block:'start'});
+    };
+    $('#exploreHub').addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!$('#tagPanel').hidden){togglePanel(false);$('#tagToggle').focus()}
+    });
+    const reset=()=>{selected.clear();expanded=false;togglePanel(false);input.value='';scene=-1;group=groups[0];$('#toolGroups').scrollLeft=0;render()};
     $('#exploreTop').onclick=()=>window.scrollTo(0,0);
     $('#allTab').addEventListener('click',reset);
     $('.brand').addEventListener('click',reset);
     $('#clearTools').onclick=reset;
     $('#clearScene').onclick=()=>{scene=-1;render()};
-    $('#toolClear').onclick=()=>{reset();input.focus()};
+    $('#toolClear').onclick=()=>{input.value='';render();input.focus()};
     input.oninput=()=>{scene=-1;group=groups[0];$('#toolGroups').scrollLeft=0;render()};
     $('#toolSearch').onsubmit=e=>{
       e.preventDefault();input.blur();
@@ -256,6 +314,14 @@ const Studio=(()=>{
         return;
       }
       const x=b.dataset;
+      if(x.toolTag)return changeTag(x.toolTag,b);
+      if(b.id==='allFeatures'){
+        expanded=!expanded;
+        renderTags(Explore.live(),document.querySelectorAll('.toolCard').length);
+        $('#allFeatures').focus({preventScroll:true});
+        if(!expanded)$('#tagPanel').scrollIntoView({block:'nearest'});
+        return;
+      }
       const previous=trail.at(-1);
       if(b.closest('#panel')&&$('.panelBack')&&previous&&((x.lesson===previous.key&&previous.label==='教程')||
         (x.template===previous.key&&previous.label==='模板')||(x.product===previous.key&&previous.label==='工具详情'))){

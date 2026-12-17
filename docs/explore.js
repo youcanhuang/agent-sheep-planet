@@ -8,6 +8,61 @@ const Explore=(()=>{
     ['自动化','Workflow','flow'],['电商运营','Gift','shop'],['搜索调研','Search','sources']
   ];
   // 名称、适用任务、示例和难度为编辑整理。难度指完成本例需要的准备工作。
+  // 只描述目录中有依据的用法。功能、特点、能完成的事、对应练习、已确认的使用入口。
+  // 费用由实时福利状态决定，不在这里写死。未标注的入口表示尚未整理。
+  const profiles={
+    deepseekchat:['文案写作','长文提炼','把零散工作记录整理成一份周报','weekly','网页端 手机端'],
+    jimeng:['图片生成','视频生成','从一句描述做出海报背景和短片素材','poster',''],
+    metaso:['联网搜索','来源追溯','找到原文和日期，方便核实引用','sources','网页端 手机端'],
+    jianying:['视频剪辑','字幕配乐','给手机拍的短片剪掉空白、配上字幕','video','手机端 桌面端'],
+    canvacn:['海报设计','模板排版','套用现成版式，做出图文封面或演示稿','poster','网页端 手机端'],
+    aippt:['PPT 制作','主题转大纲','输入汇报主题，先拿到一份逐页初稿','slides','网页端'],
+    doubao:['文案写作','对话改写','把旅行笔记改成自然的短视频开场白','social','手机端'],
+    trae:['AI 编程','对话建站','用日常语言描述需求，边看网页边修改','code','桌面端'],
+    ima:['知识库','文档问答','把几份资料放在一起，直接提问找答案','knowledge','手机端'],
+    feishu:['自动化','到期提醒','从选题表里找出今天要交的稿件','flow',''],
+    qwen:['文档阅读','长文提炼','读论文时快速找出研究方法和局限','study','网页端'],
+    klingcn:['视频生成','图生视频','让自己拍的风景照变成动态短镜头','video','手机端'],
+    workbuddy:['文档整理','多文件汇总','把同事分开写的周报合成一份汇报','weekly','桌面端'],
+    qianwen:['文案写作','模拟面试','用真实经历改简历，提前练习面试追问','resume','手机端'],
+    yuanbao:['联网搜索','会议纪要','从会议记录里找出待办和截止日期','sources','手机端'],
+    comate:['AI 编程','代码补全','读懂陌生函数，再补上遗漏的处理步骤','code','编辑器插件'],
+    qoder:['AI 编程','任务拆解','把模糊的功能想法拆成具体开发步骤','code','桌面端'],
+    tencentcloud:['知识库','问答助手','让访客直接询问活动时间和报名条件','knowledge','网页端'],
+    bailian:['智能体','模型对比','用同一份资料比较不同模型的回答','knowledge','网页端'],
+    kimi:['文档整理','多文件汇总','对照多份材料，列出共识和待查问题','sources','桌面端'],
+    openai:['文案写作','图片生成','把草稿改成新手能读懂的图文指南','ask','网页端'],
+    claude:['文案写作','长文审校','找出商品文案中缺少依据的承诺','shop','网页端'],
+    perplexity:['联网搜索','来源追溯','对照原始资料，看清两种说法的分歧','sources','网页端'],
+    notebooklm:['知识库','文档问答','围绕自己的课件出题，检查复习盲点','study','网页端'],
+    gamma:['PPT 制作','大纲转页面','把文字大纲排成可展示的演示页面','slides','网页端'],
+    notion:['文档整理','会议纪要','把会议笔记分成已定事项和后续行动','weekly',''],
+    runway:['视频生成','图像动效','先试看镜头里的光影和物体怎么动','video','网页端'],
+    suno:['音乐生成','风格定制','按短片的节奏和情绪创作一段配乐','sound','网页端'],
+    elevenlabs:['语音合成','文字转语音','先试听旁白，调整语速和停顿','sound','网页端'],
+    make:['自动化','可视化编排','连起日常任务，减少重复筛选和转录','flow','网页端'],
+    n8n:['自动化','数据筛选','把筛选待办的步骤做成可重复的流程','flow','网页端'],
+    dify:['知识库','可视化编排','让助手依据文档回答常见问题','knowledge','自托管'],
+    manus:['智能体','任务拆解','把调研目标拆成一份资料收集清单','sources','网页端'],
+    chatglm:['文案写作','多角色协作','从作者和校对员两个角度检查通知','ask','手机端'],
+    gemini:['资料调研','深度研究','理清研究方向，列出每个问题所需证据','sources','网页端'],
+    genspark:['资料调研','PPT 制作','把调研结果做成带出处的汇报对照表','slides','网页端'],
+    githubcopilot:['AI 编程','代码补全','写函数时顺手补齐容易漏掉的测试','code','编辑器插件'],
+    codex:['AI 编程','项目分析','改代码前先弄清数据存在哪里','code','桌面端 编辑器插件'],
+    kiro:['AI 编程','需求文档','把功能想法写成可以逐条验收的清单','code','桌面端'],
+    antigravity:['AI 编程','网页检查','列出手机网页需要检查的尺寸和布局','code',''],
+    opencode:['AI 编程','错误排查','找出表单为什么会接受空白内容','code','桌面端 命令行'],
+    junie:['AI 编程','项目分析','加功能前先列出受影响的文件和测试','code',''],
+    minimax:['AI 编程','任务拆解','把一个小项目拆成能逐步练习的任务','code','手机端'],
+    deepseek:['智能体','本地文件','整理文件前先弄清每份资料的用途','flow','桌面端'],
+    openclaw:['智能体','跨设备','把分散的日程整理成当天的行动清单','flow','自托管'],
+    hermesagent:['智能体','重复任务','把每天整理待办的步骤交给个人助手','flow','自托管'],
+    cline:['AI 编程','错误排查','看懂每条修复建议，再决定是否采用','code','桌面端 编辑器插件 命令行']
+  };
+  const profile=id=>{
+    const [ability,feature,outcome,lesson,access]=profiles[id];
+    return {ability,feature,outcome,lesson,access:access?access.split(' '):[]};
+  };
   const tools=[
     ['deepseekchat','0 3 7 10 5','写周报、润色文案，提炼长文重点','把三条工作记录整理为进展、问题和下一步。'],
     ['jimeng','1 2 7 10','用文字构思海报背景和短视频镜头','画一张雨后街角的竖版背景，左上角给标题留白。'],
@@ -56,9 +111,34 @@ const Explore=(()=>{
     ['openclaw','8 9','规划跨设备的个人助手任务','只用虚构日程起草当天摘要，先不连接个人账号。',2],
     ['hermesagent','8 9','搭建个人任务助手，测试重复流程','根据虚构任务清单生成一份每日摘要，不连接外部服务。',2],
     ['cline','4','在编辑器中逐步审阅代码修改建议','只分析一段报错原因，逐条解释修复建议。',2]
-  ].map(([id,keys,use,example,level=0])=>({id,scenes:keys.split(' ').map(Number),use,example,level}));
+  ].map(([id,keys,use,example,level=0])=>({id,...profile(id),scenes:keys.split(' ').map(Number),use,example,level}));
   const aliases=['写文案 写文章 写周报 润色','画画 绘画 生图 做海报 做封面','剪视频 剪辑 做视频 短视频','做PPT 幻灯片 表格 办公','写代码 做网页 建站 编程','读论文 复习 阅读','配音 配乐 作曲','小红书 抖音 自媒体','知识库 助手','工作流 提醒','商品 淘宝','查资料 找资料 搜索'];
   const difficulty=['新手友好','需简单配置','进阶使用'];
+  const fee=d=>d.check!=='matched'?'费用待核对':d.kind==='免费安装'?'仅下载免费':d.kind==='开源免费'?'开源项目':d.kind;
+  const tags=t=>[t.ability,t.feature,difficulty[t.level],fee(t.d),t.d.market+'版',...t.access];
+  const groupTags=items=>[
+    ['功能与特点',[...new Set(items.flatMap(t=>[t.ability,t.feature]))]],
+    ['产品版本',['国内版','海外版'],true],['费用',[...new Set(items.map(t=>fee(t.d)))],true],
+    ['上手难度',difficulty,true],['使用方式',[...new Set(items.flatMap(t=>t.access))]]
+  ];
+  function tagLessons(search){
+    const {tagKey}=intent(search);
+    const result=new Set();
+    for(const t of tools){
+      for(const tag of [t.ability,t.feature]){
+        if(compact(tag)===tagKey)result.add(lessonForTag(tag,t));
+      }
+    }
+    return result;
+  }
+  const lessonForTag=(tag,t)=>{
+    if(['视频生成','视频剪辑','图生视频','图像动效','字幕配乐'].includes(tag))return 'video';
+    if(['图片生成','海报设计','模板排版'].includes(tag))return 'poster';
+    if(tag==='PPT 制作')return 'slides';
+    if(tag==='联网搜索'||tag==='来源追溯')return 'sources';
+    if(tag==='知识库')return 'knowledge';
+    return t.lesson;
+  };
   const groups=['全部工具','今日精选','新手必备','常用推荐','最新收录','国内版','有免费额度','小众精选','编辑推荐'];
   const lists={'常用推荐':'deepseekchat doubao jianying openai claude canvacn metaso qianwen trae jimeng','小众精选':'ima make dify workbuddy qwen n8n notebooklm comate','编辑推荐':'metaso feishu jimeng deepseekchat notebooklm trae suno gamma'};
   const live=()=>{const map=new Map(allDeals().filter(isActive).map(d=>[d.id,d]));return tools.filter(t=>map.has(t.id)).map(t=>({...t,d:map.get(t.id)}))};
@@ -86,13 +166,15 @@ const Explore=(()=>{
       .replace(/(的)?(提示词模板|提示词|模板|教程|工具|软件|技能|福利|怎么用|有哪些|推荐|一下|吗|呢)+$/,'');
     const task=tasks.find(([, ,pattern])=>pattern.test(stripped));
     const market=/国内|国产/.test(raw)?'国内':/海外|国外/.test(raw)?'海外':'';
-    const free=raw.includes('免费')&&!/平替|替代/.test(raw);
-    const key=stripped.replace(/国内版?|国产|海外版?|国外|免费(额度|的)?/g,'').replace(/^的|的$/g,'');
-    return {raw,key,free,market,lesson:task?.[0],scene:task?.[1],preferred:task?task[3].split(' '):[]};
+    const cost=['仅下载免费','免费安装','免费试用','开源免费'].find(word=>raw.includes(word));
+    const free=!cost&&raw.includes('免费')&&!/平替|替代/.test(raw);
+    const key=stripped.replace(cost||'','').replace(/国内版?|国产|海外版?|国外|免费(额度|的)?/g,'').replace(/^的|的$/g,'');
+    const tagKey=key.replace(/^(制作|生成)字幕$/,'字幕配乐').replace(/^ai写作$/,'文案写作');
+    return {raw,key,tagKey,free,market,cost:({'免费安装':'仅下载免费','开源免费':'开源项目'})[cost]||cost,lesson:task?.[0],scene:task?.[1],preferred:task?task[3].split(' '):[]};
   }
   function matchTools(items,scene,search){
     const plan=intent(search);
-    const {raw,key,market,free,preferred}=plan;
+    const {raw,key,tagKey,market,free,preferred}=plan;
     if(!raw)return items.filter(t=>scene<0||t.scenes.includes(scene));
     const words=search.normalize('NFKC').trim().toLowerCase().split(/\s+/);
     const names=items.filter(t=>{
@@ -100,24 +182,28 @@ const Explore=(()=>{
       return name.length>=2&&raw.includes(name);
     });
     const named=names.filter(t=>!names.some(other=>other!==t&&compact(other.d.name).length>compact(t.d.name).length&&compact(other.d.name).includes(compact(t.d.name))));
+    const exactTag=tagKey&&items.some(t=>tags(t).some(s=>compact(s)===tagKey));
     const score=t=>{
       if(scene>=0&&!t.scenes.includes(scene)||market&&market!==t.d.market)return 0;
       if(free&&!(t.d.kind==='免费额度'&&t.d.check==='matched'))return 0;
+      if(plan.cost&&fee(t.d)!==plan.cost)return 0;
       if(named.length)return named.includes(t)?100:0;
+      if(exactTag)return tags(t).some(s=>compact(s)===tagKey)?95:0;
+      if(key&&compact(t.outcome)===key)return 90;
       const idx=preferred.indexOf(t.id);
       if(idx>=0)return 80-idx;
       const title=compact(t.d.name);
-      const text=compact([t.d.name,t.d.intro,t.use,t.example,t.d.tags,...t.scenes.map(i=>scenes[i][0]+(plan.lesson?'':' '+aliases[i]))].join(' '));
+      const text=compact([t.d.name,t.d.intro,t.use,t.example,t.d.tags,t.outcome,...tags(t),...t.scenes.map(i=>scenes[i][0]+(plan.lesson?'':' '+aliases[i]))].join(' '));
       if(key&&title.includes(key))return 70;
       if(text.includes(raw)||words.every(w=>text.includes(w)))return 60;
       if(key&&text.includes(key))return 50;
       if(plan.lesson&&!['slides','resume','weekly','ask','poster','video'].includes(plan.lesson)&&t.scenes.includes(plan.scene))return 30;
-      return !key&&(market||free)?10:0;
+      return !key&&(market||free||plan.cost)?10:0;
     };
     return items.map(t=>[t,score(t)]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]).map(([t])=>t);
   }
-  function select(items,scene,group,search,day){
-    let list=matchTools(items,scene,search);
+  function select(items,scene,group,search,day,selected=[]){
+    const list=matchTools(items,scene,search).filter(t=>selected.every(tag=>tags(t).includes(tag)));
     if(group==='今日精选'&&list.length){
       const start=Math.floor(Date.parse(day)/86400000)%list.length;
       return list.slice(start).concat(list.slice(0,start)).slice(0,6);
@@ -128,5 +214,5 @@ const Explore=(()=>{
     if(group==='最新收录')return list.sort((a,b)=>b.d.added-a.d.added);
     return lists[group]?list.filter(t=>lists[group].split(' ').includes(t.id)):list;
   }
-  return {scenes,tools,difficulty,groups,live,select,intent,compact};
+  return {scenes,tools,difficulty,groups,live,select,intent,compact,fee,tags,groupTags,lessonForTag,tagLessons};
 })();

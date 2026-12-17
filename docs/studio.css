@@ -23,8 +23,6 @@
 #toolGroups button[aria-pressed=true],.studyPath button[aria-pressed=true]{background:var(--blue);color:white}
 .toolSummary{display:flex;align-items:center;gap:16px;min-height:37px;font-size:13px;color:var(--muted)}
 #toolGrid,#courseGrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.toolTags span{padding:3px 8px;border-radius:6px;font-size:12px;background:var(--faint);color:var(--text)}
-.toolTags span:first-child{background:var(--soft);color:var(--accent)}
 .emptyTools{text-align:center;padding:36px 0;grid-column:1/-1}
 .emptyTools :is(button,a){margin:14px 10px}
 .resourceLinks{flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -153,10 +151,7 @@ dialog:has(.lesson){width:min(640px,94%)}
 .toolCard .logo{width:46px;height:46px}
 .toolCard .save{width:40px;height:40px;right:11px;top:12px}
 .toolUse{font-size:15px;color:var(--text);margin:14px 0 10px}
-.toolTags{gap:7px;margin-bottom:14px}
-.toolTags span{padding:2px 8px}
-.toolTags span.free{background:#e4f8ef;color:#13704e}
-[data-theme=dark] .toolTags span.free{background:#183f3c;color:#7de1bb}
+.toolTags{margin-bottom:14px}
 .toolCard .bottom{justify-content:start;gap:16px;color:var(--text);font-size:14px;padding-top:10px}
 .toolCard .bottom button{min-height:38px;gap:5px}
 .toolCard .bottom button:hover{color:var(--accent)}
@@ -311,4 +306,50 @@ dialog:has(#kitGuide){--blue:#087f73;--accent:#06685f;--soft:#dff6ef}
   #panel[data-view] :is(.resourceLinks button,.exampleBox button,.assistLink){min-height:42px}
   .toolCard .bottom button,.toolCard .bottom .claim{min-height:40px}
   #toolGroups{mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);padding-right:18px}
+}
+/* 4.1 标签统一用浅底按钮，选中后采用与推荐栏目相同的蓝底。 */
+#tagToggle,.tagChoice,#activeTags button{border-radius:7px;white-space:nowrap}
+#tagToggle{flex:none;gap:6px;font-size:14px;min-height:38px;padding:0 11px;border:1px solid var(--line);background:var(--paper);color:var(--text);font-weight:550}
+#tagToggle .icon{width:16px}
+#tagToggle:is(:hover,.active,[aria-expanded=true]){border-color:var(--accent);color:var(--accent);background:var(--soft)}
+#tagPanel{border-radius:14px;background:var(--paper);border:1px solid var(--line);padding:14px 18px;margin:0 0 15px;scroll-margin:12px}
+.tagRow{display:grid;grid-template-columns:85px 1fr;align-items:baseline;gap:8px;font-size:14px;padding-block:5px}
+.tagRow>div,#activeTags{display:flex;flex-wrap:wrap;gap:6px}
+.tagChoice{color:var(--text);background:var(--faint);min-height:32px;padding:4px 10px;font-size:13px}
+.tagChoice:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--accent)}
+#allFeatures{color:var(--accent);font-size:13px;min-height:32px;padding-inline:6px}
+#allFeatures .icon,#activeTags .icon{width:14px;height:14px}
+#allFeatures[aria-expanded=true] .icon{transform:rotate(180deg)}
+.tagFooter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);margin-top:8px}
+.tagFooter small{font-size:13px;color:var(--muted)}
+#tagDone{flex:none;font-size:14px;padding:8px 14px}
+#activeTags{margin-bottom:14px;align-items:center}
+#activeTags button{min-height:32px;padding:4px 9px;background:var(--soft);color:var(--accent);font-size:13px;gap:5px}
+#activeTags button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.toolTags{flex-wrap:wrap;gap:6px}
+.toolTags .tagChoice{font-size:12px;padding:3px 7px;min-height:26px;border-radius:6px}
+.toolTags .ability{background:var(--soft);color:var(--accent)}
+.toolTags .feature{color:#6546a5;background:#f1edff}
+.toolTags .free{background:#e4f8ef;color:#13704e}
+[data-theme=dark] .toolTags .free{background:#183f3c;color:#7de1bb}
+[data-theme=dark] .toolTags .feature{background:#362f56;color:#dcc4ff}
+#exploreHub .tagChoice[aria-pressed=true]{background:var(--blue);color:white}
+.toolFacts{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px;background:var(--faint);padding:14px;border-radius:10px;margin-top:12px}
+.toolFacts dt{color:var(--muted)}
+.toolFacts dd{margin:0}
+@media(max-width:760px){
+  .catalogBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
+  .catalogBar .toolSummary{grid-column:1/-1}
+  #tagToggle{font-size:13px;gap:4px;padding-inline:9px}
+  #tagToggle .icon{width:15px}
+  #tagPanel{padding:10px 12px;margin-top:6px}
+  .tagRow{display:block;padding-block:6px}
+  .tagRow strong{display:block;font-size:13px;margin-bottom:5px}
+  .tagRow .tagChoice,#allFeatures{min-height:36px}
+  .tagFooter small{font-size:12px}
+  .toolTags .tagChoice{min-height:30px}
+}
+@media(max-width:370px){
+  .toolTags{gap:4px}
+  .toolTags .tagChoice{padding-inline:5px}
 }
