@@ -72,3 +72,67 @@
   .progressBox div{font-size:12px}
   .progressBox img{width:32px;height:auto}
 }
+
+/* 新手速查表保持两个表头，窄屏也可以纵向浏览。 */
+.localMark{font-size:19px;background:#155ddd;color:white;font-weight:750}
+.localMark.ima{background:#22263b;font:700 14px Georgia,serif}
+.localMark.aippt{background:#de492d}
+.localMark.metaso{background:#2552bc}
+.localMark.feishu{background:#08778b}
+.localMark.canvacn{background:#7040c4;font:italic 700 23px Georgia,serif}
+dialog:has(#kitGuide){width:min(610px,95%);max-height:94dvh}
+dialog:has(#kitGuide) #panel{padding:19px 24px 14px}
+#kitGuide h2{font-size:21px}
+.guideControls,.guideControls>div,.guideTable th>div,.starter>div{display:flex;align-items:center}
+.guideControls,.starter>div{justify-content:space-between;gap:6px}
+.guideControls{margin:12px 0 9px}
+.guideControls>div{background:var(--faint);padding:3px;border-radius:10px;gap:3px}
+.guideControls button{padding:7px 14px;font-size:14px;color:var(--text);border-radius:8px}
+.guideControls button[aria-pressed=true]{background:var(--paper);color:var(--accent);font-weight:650;box-shadow:0 1px 4px #1e438327}
+#kitArea{font-size:14px;height:37px;cursor:pointer}
+.guideTip{color:var(--text);font-size:13px;line-height:1.65;margin:8px 0}
+.guideTable{border-radius:12px;border:1px solid var(--line);border-spacing:0;width:100%;overflow:hidden;table-layout:fixed}
+.guideTable thead th{font-size:14px;font-weight:650;background:var(--soft);padding:7px 0}
+.guideTable th:first-child{width:36%;border-right:1px solid var(--line)}
+.guideTable tbody :is(th,td){border-top:1px solid var(--line);padding:0;background:var(--paper)}
+.guideTable tbody th{background:var(--faint);font-weight:600;text-align:left;font-size:14px}
+.guideTable th>div{gap:9px;padding-left:14px}
+.guideTable b{display:grid;place-items:center;background:var(--blue);border-radius:50%;color:#fff;font-size:12px;width:20px;height:20px;flex-shrink:0}
+.guideTable small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:1px}
+.guideTable td>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px}
+.guideTable button{display:flex;flex-direction:column;padding:4px 0;gap:3px;font-size:12px;line-height:1.25;color:var(--ink);border-radius:8px;overflow-wrap:anywhere}
+.guideTable button:is(:hover,:focus-visible){background:var(--soft);color:var(--accent)}
+.guideTable .logo{width:33px;height:33px;border-radius:9px;font-size:17px}
+.guideTable .ima{font-size:13px}
+.guideTable .canvacn{font-size:23px}
+.starter strong{color:var(--ink)}
+.starter>div{margin-top:5px}
+@media(max-width:540px){
+  dialog:has(#kitGuide) #panel{padding:14px 12px}
+  dialog:has(#kitGuide) .close{right:10px;top:12px}
+  #kitGuide h2{font-size:19px}
+  .guideControls{margin-block:9px 6px}
+  .guideControls button{font-size:13px;padding:6px 11px}
+  #kitArea{padding:5px 7px;font-size:13px}
+  .guideTable thead th{font-size:13px;padding:6px 0}
+  .guideTable tbody th{font-size:13px}
+  .guideTable th>div{padding-left:7px;gap:5px}
+  .guideTable b{width:17px;height:17px;font-size:11px}
+  .guideTable small{font-size:11px}
+  .guideTable td>div{padding:2px 1px}
+  .guideTable button{padding:4px 0;font-size:11px;letter-spacing:-.2px}
+  .guideTable .logo{width:30px;height:30px}
+  .guideTip{font-size:12px}
+  #shortcuts .icon{display:none}
+  #shortcuts button{padding-inline:6px}
+}
+@media(max-width:380px){
+  .guideTable small{display:none}
+  .guideTable th:first-child{width:34%}
+  .guideTable th>div{padding-left:4px;gap:4px}
+  .guideTable tbody th{font-size:12px}
+  .guideTable button{font-size:10.5px}
+  .guideControls button{padding-inline:7px}
+  #shortcuts button,#order{font-size:12px;padding-inline:4px}
+  #shortcuts{gap:1px}
+}

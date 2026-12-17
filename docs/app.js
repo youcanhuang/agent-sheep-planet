@@ -7,8 +7,8 @@ const tags = {'免费额度':'green','免费试用':'orange','学生优惠':'pur
 const defaultFilters = {category:'全部福利',collection:'',market:'不限',kind:'不限',cycle:'不限',status:'不限',grade:'不限'};
 const state = {...defaultFilters, saved:location.hash==='#saved'};
 const collections = ['今日精选','最新羊毛','热门羊毛','新人专享','每日可领','学生专享','即将结束','开源免费'];
-const featured=['kimi','antigravity','manus','opencode','trae','claudecode','genspark','openclaw','gemini','codex','githubcopilot','deepseek'];
-const rank=d=>featured.includes(d.id)?featured.indexOf(d.id):featured.length;
+const featured=['deepseekchat','jimeng','metaso','aippt','canvacn','doubao','jianying','kimi','antigravity','manus','opencode','trae','claudecode','genspark','openclaw','gemini','codex','githubcopilot','deepseek'];
+const rank=d=>(d.market==='国内'?0:100)+(d.check==='matched'?0:30)+(featured.includes(d.id)?featured.indexOf(d.id):featured.length);
 function today(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)}
 function days(d){return d.ends?(Date.parse(d.ends)-Date.parse(today()))/86400000:Infinity}
 function timeLabel(d){
@@ -89,8 +89,8 @@ filters.innerHTML=[
   ['grade','福利评级',['不限','S 级','A 级','B 级']],
   ['cycle','刷新周期',['不限','每日刷新','每周刷新','每月刷新','其他']]
 ].map(([field,label,values])=>`<div role="group" aria-label="${label}"><span>${label}</span>${values.map(v=>option(field,v)).join('')}</div>`).join('');
-$('#shortcuts').innerHTML='<button id="any">全部</button>'+option('status','已核对',icon('Check'))+option('status','待核对')+option('grade','S 级');
-$('#any').onclick=()=>{state.status=state.grade='不限';render()};
+$('#shortcuts').innerHTML='<button id="any">全部</button>'+option('market','国内')+option('status','已核对',icon('Check'))+option('status','待核对')+option('grade','S 级');
+$('#any').onclick=()=>{state.market=state.status=state.grade='不限';render()};
 const order=$('#order');
 order.onchange=()=>{
   if(state.collection==='最新羊毛'&&order.value!=='最新收录')state.collection='';
@@ -115,8 +115,9 @@ function toggleFilters(open) {
 $('#filterToggle').onclick=()=>toggleFilters(filters.hidden);
 function badge(d){return `<span class="tag ${tags[d.kind]}">${d.kind}</span>`}
 function logo(d){
+  if(d.mark)return '<span aria-hidden="true" class="logo localMark '+d.id+'">'+d.mark+'</span>';
   if(d.external)return '<span class="logo generated '+(d.student?'student':'model')+'">'+icon(types[d.category]||'Cloud')+'</span>';
-  return `<span class="logo ${d.id}"><img src="assets/${d.id}.svg" alt=""></span>`}
+  return `<span class="logo ${d.id}"><img src="assets/${d.icon||d.id}.svg" alt=""></span>`}
 function saveButton(d){
   const active=saved.has(d.id),label=(active?'取消收藏':'收藏')+d.name;
   return `<button class="save square" data-id="${d.id}" aria-label="${label}" title="${label}" aria-pressed="${active}">${icon('Bookmark')}</button>`;
@@ -204,7 +205,7 @@ function render(){
     '推荐排序':recommended
   };
   filtered.sort(compare[order.value]);
-  $('#any').setAttribute('aria-pressed',state.grade==='不限'&&state.status==='不限');
+  $('#any').setAttribute('aria-pressed',state.market==='不限'&&state.grade==='不限'&&state.status==='不限');
   $('#categoryToggle span').textContent=state.category;
   $('#categoryToggle').classList.toggle('active',state.category!==defaultFilters.category);
 
@@ -276,6 +277,7 @@ function details(d){
     <div class="benefit">${badge(d)}<strong>${d.benefit}</strong></div>
     ${d.ends?'<p class="dateInfo">'+(days(d)<0?'已结束，以下为历史记录':'截止日期 '+d.ends+'（北京时间）')+'</p>':''}
     ${d.withdrawn?'<p class="warn">来源已撤下或变更条款，以下仅为历史信息。</p>':days(d)<0?'':checkNotice(d)}
+    ${d.appStore?'<p>网页版如需额外验证，苹果用户也可<a class="assistLink" target="_blank" rel="noopener noreferrer" href="'+d.appStore+'">打开国区应用商店 ↗</a>。应用内含付费项目。</p>':''}
     <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).slice(0,2).join(' · ')}</p><p>${d.limits}</p>
     ${Planet.detailsExtra(d)}
     <h3>${d.kind==='开源免费'||d.kind==='免费安装'?'使用步骤':'领取步骤'}</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>

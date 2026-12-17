@@ -59,9 +59,19 @@ const Insights = (() => {
     '开发者':['githubcopilot','codex','opencode','dify','n8n','bailian'],
     '内容创作者':['runway','elevenlabs','openai','suno','claude'],
     '职场办公':['workbuddy','notion','gamma','kimi','qwen']};
+  const localGoals={
+    '做短视频':['jianying','jimeng','klingcn'],
+    '做设计':['jimeng','canvacn','klingcn'],
+    '写代码':['trae','comate','qoder'],
+    '学习研究':['qwen','metaso','deepseekchat','ima','yuanbao'],
+    '搭建智能体':['tencentcloud','bailian'],
+    '做自媒体':['deepseekchat','jimeng','canvacn','jianying','doubao'],
+    '办公提效':['workbuddy','aippt','feishu','deepseekchat','ima']
+  };
   function recommend(items,{goal,role,market,checked}){
-    const preferred=roles[role], ids=goals[goal];
-    if(!Array.isArray(ids)||!Array.isArray(preferred))return [];
+    const preferred=roles[role];
+    if(!Array.isArray(goals[goal])||!Array.isArray(preferred))return [];
+    const ids=[...new Set([...localGoals[goal],...goals[goal]])];
     const student=role==='在校学生';
     return items.flatMap(d=>{
       if((checked&&d.check!=='matched')||(market!=='不限'&&market!==d.market))return [];
@@ -72,7 +82,8 @@ const Insights = (() => {
         (goal==='学习研究'&&/学习|课程|教育|培训/.test(d.intro+' '+d.benefit)));
       if(rank<0&&!education)return [];
       const affinity=preferred.includes(d.id);
-      const score=(rank<0?1:ids.length-rank)+(affinity?6:0)+(student&&needs?8:0)+(d.check==='matched'?20:0);
+      const score=(rank<0?1:ids.length-rank)+(affinity?6:0)+(student&&needs?8:0)+(d.check==='matched'?20:0)+
+        (market==='不限'&&d.market==='国内'?45:0);
       return [{d,score,why:student&&needs?'学生专享':affinity?'适合'+role:goal}];
     }).sort((a,b)=>b.score-a.score).slice(0,6);
   }
@@ -89,5 +100,5 @@ const Insights = (() => {
     }catch{}
     return 'meadow';
   }
-  return {units,validate,timelines,changes,conditions,goals,roles,recommend,scene};
+  return {units,validate,timelines,changes,conditions,goals,localGoals,roles,recommend,scene};
 })();

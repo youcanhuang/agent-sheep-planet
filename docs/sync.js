@@ -36,7 +36,7 @@ function displayReport(report,notice){
     }
   }
   refreshExtras();
-  review+=extras.filter(d=>isActive(d)&&d.check!=='matched').length;
+  review+=[...extras,...Mainland.products].filter(d=>isActive(d)&&d.check!=='matched').length;
   const message=notice+' · '+ctime(report.at).slice(5)+' 检查';
   $('#freshness').textContent=message;
   $('#reviewStat').textContent=review?'待核对 '+review+' 项':'全部匹配';
@@ -48,7 +48,10 @@ function displayReport(report,notice){
     const y=popup.scrollTop;
     const item=allDeals().find(d=>d.id===id);
     const expanded=$('#quotaTrail')?.open;
+    const back=$('#backHelper'),example=$('#panel .starter');
     if(item)details(item);else popup.close();
+    if(item&&back)$('.close').after(back);
+    if(item&&example)$('#panel .benefit').after(example);
     if(expanded&&$('#quotaTrail'))$('#quotaTrail').open=true;
     popup.scrollTop=y;
   }

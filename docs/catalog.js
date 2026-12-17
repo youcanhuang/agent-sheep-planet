@@ -1,12 +1,12 @@
 'use strict';
 const site='https://youcanhuang.github.io/agent-sheep-planet/';
 const extras=[];
-const allDeals=()=>[...deals,...extras];
+const allDeals=()=>[...deals,...Mainland.products,...extras];
 const isActive=d=>!d.withdrawn&&days(d)>=0;
 const isNew=d=>ctime(d.added).slice(0,10)===today();
 const ageLimit=36*3600000;
 const dateStamp=t=>ctime(t).slice(5);
-let catalogAt=0,catalogWarning='';
+let catalogAt=0,catalogWarning='',mainlandReport;
 function validCatalog(data){
   if(!Number.isSafeInteger(data?.at)||data.at<=0||data.at>Date.now()+600000||
     !Array.isArray(data.rows)||!data.rows.length||data.rows.length>3000)return false;
@@ -36,11 +36,14 @@ function expand(r){
     tags:student?'GitHub 学生包 '+key:'OpenRouter API 免费模型 '+key};
 }
 function refreshExtras(){
+  Mainland.refresh(mainlandReport,Date.now());
   for(const d of extras)d.check=d.pending?'network':Date.now()-d.checked>ageLimit?'stale':'matched';
 }
 function useCatalog(data){
   if(!validCatalog(data)||data.at<catalogAt)return false;
   catalogAt=data.at;
+  mainlandReport=Array.isArray(data.mainland?.rows)&&data.mainland.rows.length===Mainland.products.length&&
+    data.mainland.rows.every(r=>r&&typeof r.id==='string')?data.mainland:undefined;
   extras.splice(0,extras.length,...data.rows.map(expand));
   catalogWarning=['models','education'].some(k=>data.status?.[k]!=='ok')?'部分来源待复查':'';
   refreshExtras();
@@ -71,19 +74,18 @@ const requirements={
   suno:'免费模型 · 非商用',elevenlabs:'免费版 · 非商用',trae:'国内版个人用户',workbuddy:'体验版账号'
 };
 function terms(d){
-  const audience=requirements[d.id]||(d.student?'GitHub 学生认证':d.external?'OpenRouter 账号':
+  const audience=d.audience||requirements[d.id]||(d.student?'GitHub 学生认证':d.external?'OpenRouter 账号':
     d.kind==='免费安装'?'国区 iPhone 用户':d.kind==='开源免费'?'自行安装或部署':d.kind==='免费试用'?'符合试用条件的账号':'免费版用户');
   const cost=d.id==='edu-notion'?'教育版权益':d.id==='edu-github-copilot'?'学生版权益':d.id==='lovable'?'付费五折':d.id==='traeteam'?'会员内限免':d.id==='claudecode'?'获批后免费':
     d.kind==='开源免费'||d.kind==='免费安装'?'安装免费，服务另计':d.kind==='免费试用'?'试用期免费':
     d.student?'指定权益免费':d.external?'文本单价为零':'额度内免费';
-  return [audience,cost,d.id==='githubcopilot'?'无需绑卡':d.id==='opencode'?'仅限免费模型':'绑卡要求待确认'];
+  return [audience,d.cost||cost,d.id==='githubcopilot'?'无需绑卡':d.id==='opencode'?'仅限免费模型':'绑卡要求待确认'];
 }
 function dailySelection(live){
   const pool=live.filter(d=>d.check==='matched'&&grade(d)!=='B');
   const date=Math.floor(Date.parse(today())/86400000);
   const selected=[];
-  for(const items of [pool.filter(d=>grade(d)==='S'),pool.filter(d=>!d.student&&!d.external),pool]){
-    const end=selected.length===0?2:5;
+  for(const [items,end] of [[pool.filter(d=>d.market==='国内'),3],[pool.filter(d=>grade(d)==='S'),4],[pool.filter(d=>!d.student&&!d.external),5],[pool,5]]){
     for(let i=0;i<items.length&&selected.length<end;i++){
       const d=items[(date+i)%items.length];
       if(!selected.includes(d))selected.push(d);
