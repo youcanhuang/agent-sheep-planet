@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "at": 1797504263858,
+  "at": 1797505728480,
   "rows": [
     {
       "id": "manus",
@@ -18,73 +18,73 @@
       "id": "githubcopilot",
       "amount": 2000,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "claude",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "qoder",
       "amount": 300,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "lovable",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "codex",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "workbuddy",
       "amount": 500,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "runway",
       "amount": 125,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "tencentcloud",
       "amount": 15000,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "kiro",
       "amount": 50,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "notion",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "n8n",
       "amount": 1000,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "perplexity",
       "amount": null,
-      "state": "network",
-      "confirmed": 1797502818564
+      "state": "matched",
+      "confirmed": 1797505728480
     },
     {
       "id": "suno",
@@ -96,25 +96,25 @@
       "id": "bailian",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "openai",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "make",
       "amount": 1000,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "elevenlabs",
       "amount": 10000,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     },
     {
       "id": "qwen",
@@ -126,7 +126,7 @@
       "id": "grok",
       "amount": null,
       "state": "matched",
-      "confirmed": 1797504263858
+      "confirmed": 1797505728480
     }
   ]
 }
