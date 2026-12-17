@@ -5,7 +5,7 @@ function updateSavedCounts(){
   $('#count').textContent=saved.size+skillSaved.size;
   $('#savedTab').hash=skillSaved.size&&!saved.size?'saved-skills':'saved';
   const links=$('.savedSwitch').querySelectorAll('a');
-  links[0].textContent='福利收藏 '+saved.size;links[1].textContent='技能收藏 '+skillSaved.size;
+  links[0].textContent='工具与福利 '+saved.size;links[1].textContent='技能收藏 '+skillSaved.size;
 }
 const skillMode=()=>['#skills','#saved-skills'].includes(location.hash);
 const skillTopics={'全部技能':'LayoutGrid','编程开发':'CodeXml','设计创作':'Palette','自媒体运营':'Flame','办公效率':'BriefcaseBusiness','自动化':'Workflow','搜索研究':'Search','技能开发':'Bot'};
@@ -36,13 +36,14 @@ function toSkill(row,stats,now){
 }
 function showHub(){
   const skills=skillMode(),favorites=location.hash==='#saved-skills'||location.hash==='#saved';
-  $('#dealsHub').hidden=skills;$('#skillHub').hidden=!skills;
+  $('#skillHub').hidden=!skills;
+  Studio.show();
   $('.savedSwitch').hidden=!favorites;
   $('.packTools').hidden=!favorites;
   const links=$('.savedSwitch').querySelectorAll('a');
   updateSavedCounts();
   for(const link of links)link.classList.toggle('active',link.hash===location.hash);
-  $('#guide span').textContent=skills?'技能指南':'领取指南';
+  if(skills)$('#guide span').textContent='技能指南';
   $('#guide').setAttribute('aria-label',$('#guide span').textContent);
   if(skills){resetSkills();if(skillTime&&Date.now()-skillTime>3600000)loadSkills()}
 }

@@ -52,7 +52,7 @@ const Planet = (()=>{
     const group=(label,items,draw)=>items.length?'<section><h3>'+label+'</h3>'+items.map(draw).join('')+'</section>':'';
     const metric=(label,n)=>'<div><b>'+n+'</b><span>'+label+'</span></div>';
     const changed=({d,p})=>mini(d,formatChange(d,p)+' · '+ctime(p.at).slice(11));
-    openDialog(title('今日羊毛快报',today()+' · 北京时间')+
+    openDialog(title('今日福利快报',today()+' · 北京时间')+
       '<div id="digest"><div class="metrics">'+metric('今日新增',news.length)+metric('7 天内截止',due.length)+
       metric('额度提升',log?up.length:'—')+metric('额度减少',log?down.length:'—')+'</div>'+
       group('今日新增',news,d=>mini(d,d.benefit))+
@@ -89,7 +89,7 @@ const Planet = (()=>{
       '<div class="dealOptions">'+markButton(d)+(isActive(d)?compareButton(d):'')+'</div>';
   }
   function finder(){
-    openDialog('<div class="sheepTitle"><img src="assets/sheep.png" alt="">'+title('小羊帮你找福利')+'</div>'+
+    openDialog('<div class="sheepTitle"><img src="assets/sheep.png" alt="">'+title('小羊帮你选工具')+'</div>'+
       '<p class="introText">选一个目标，再按身份和地区缩小范围。只在本机匹配。</p>'+
       '<div class="goalList">'+Object.keys(Insights.goals).map(g=>'<button data-goal="'+g+'">'+g+'</button>').join('')+'</div>'+
       '<div class="matchFields"><label>你的身份<select id="persona">'+options(Object.keys(Insights.roles),preferences.role)+
@@ -104,7 +104,7 @@ const Planet = (()=>{
   function matches(){
     document.querySelectorAll('[data-goal]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.goal===preferences.goal));
     const items=Insights.recommend(allDeals().filter(isActive),preferences);
-    $('#suggestions').innerHTML='<h3>推荐福利 · '+items.length+'</h3>'+
+    $('#suggestions').innerHTML='<h3>推荐工具与资源 · '+items.length+'</h3>'+
       (items.map(({d,why})=>mini(d,why+' · '+d.intro+'<br>'+d.benefit+(d.check==='matched'?'':' · 待核对'),compareButton(d))).join('')||
       '<p>暂时没有符合条件的福利。可以换个目标或放宽筛选条件。</p>')+
       (compareIds.size?'<button class="primary wide" data-tool="compare">查看对比（'+compareIds.size+'）</button>':'');
@@ -233,7 +233,7 @@ const Planet = (()=>{
     $('#alertFlag').hidden=!n;
     $('#claimCount').textContent=claimed.size;
     $('#compareCount').textContent=compareIds.size?' '+compareIds.size:'';
-    $('#compareDock').hidden=!compareIds.size||skillMode();
+    $('#compareDock').hidden=!compareIds.size||$('#dealsHub').hidden;
     $('#compareDock span').textContent=compareIds.size+' / 3';
     $('#alertFlag').title=n+' 项收藏有动态';
     if(popup.open&&$('#digest'))daily();

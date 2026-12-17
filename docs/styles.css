@@ -25,7 +25,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 .brand img,.landscape{image-rendering:pixelated}
 .brand:hover{color:var(--ink)}
 nav{gap:36px;height:100%;margin-left:64px}
-nav a{font-size:15px;position:relative;color:var(--text);font-weight:550;height:100%}
+nav :is(a,button){font-size:15px;position:relative;color:var(--text);font-weight:550;height:100%}
 nav a[aria-current]{color:var(--accent);font-weight:650}
 nav a[aria-current]:after{content:'';position:absolute;height:3px;background:currentColor;bottom:-1px;left:2px;right:2px;border-radius:4px 4px 0 0}
 #count,#filterCount{font-size:12px;min-width:20px;padding:0 6px;line-height:20px;background:var(--faint);color:var(--muted);border-radius:9px;text-align:center}
@@ -68,19 +68,19 @@ nav a[aria-current] #count,#filterCount{background:var(--soft);color:var(--accen
 h1{font-size:clamp(32px,3.1vw,43px);line-height:1.25;letter-spacing:-1px;font-weight:800}
 h1 br{display:none}h1 svg{width:32px;height:32px;margin-left:12px;vertical-align:middle}
 .hero p{font-size:16px;margin-top:10px;color:#405d85;font-weight:450}
-#search,#skillSearch{
+#search,#skillSearch,#toolSearch{
   display:flex;align-items:center;gap:12px;width:min(48%,510px);height:56px;margin-top:24px;
   background:white;border-radius:14px;padding:7px 7px 7px 17px;color:#637eab;
   box-shadow:0 2px 0 #91b2e34d,0 6px 18px #2057aa12,0 0 0 1px #91b9ec66
 }
-#search:focus-within,#skillSearch:focus-within{box-shadow:0 0 0 3px #518afe,0 6px 18px #235fc12b}
-#search>.icon,#skillSearch>.icon{width:21px;height:21px}
+#search:focus-within,:is(#skillSearch,#toolSearch):focus-within{box-shadow:0 0 0 3px #518afe,0 6px 18px #235fc12b}
+#search>.icon,:is(#skillSearch,#toolSearch)>.icon{width:21px;height:21px}
 .hero p span+span{display:none}
 input[type=search]{outline:none;flex:1;height:100%;color:#18294b;font-size:15px}
 input::placeholder{color:#65799a}
 input::-webkit-search-cancel-button{display:none}
 kbd{font-size:14px;font-family:inherit;line-height:22px;text-align:center;border:1px solid #e1e7ef;border-radius:5px;background:#f8fafc;width:23px;color:#91a0b5}
-#clear,#sqClear{width:24px}
+#clear,#sqClear,#toolClear{width:24px}
 .primary,.modalActions .claim{background:var(--blue);color:white;border-radius:10px;font-weight:600;padding:0 25px;height:42px}
 .primary:hover,.claim:hover,.modalActions .claim:hover{background:#124ddb;color:#fff}
 .primary,.modalActions .claim{box-shadow:inset 0 -3px 0 #113caa66}
@@ -191,12 +191,12 @@ li+li{margin-top:4px}
 }
 @media(max-width:760px){
   .bar{height:62px}.brand{font-size:19px;gap:4px}.brand img{width:36px;height:auto}
-  nav{margin-left:22px;gap:18px}nav a{font-size:14px;gap:5px}nav .icon,#guide span,.actions .sep{display:none}.actions{gap:12px}
+  nav{margin-left:22px;gap:18px}nav :is(a,button){font-size:14px;gap:5px}nav .icon,#guide span,.actions .sep{display:none}.actions{gap:12px}
   .wrap{width:93%}.hero{margin-top:14px;border-radius:16px 16px 0 0}
   .hero p{font-size:13px;margin-top:6px}.copy{padding:24px 0 24px 4%}h1 svg{width:23px}
-  #search,#skillSearch{margin-top:16px;height:46px;padding:5px 5px 5px 13px;gap:7px}
+  #search,#skillSearch,#toolSearch{margin-top:16px;height:46px;padding:5px 5px 5px 13px;gap:7px}
   input[type=search]{font-size:16px}input[type=search]::placeholder{font-size:13px}
-  #search .primary,#skillSearch .primary{height:36px;padding:0 18px;font-size:14px}
+  #search .primary,:is(#skillSearch,#toolSearch) .primary{height:36px;padding:0 18px;font-size:14px}
   .toolbar{margin:16px 0 14px;gap:8px}
   .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.categories button{padding:0 3px;height:36px;font-size:14px}
   .tools{gap:10px;width:100%;justify-content:space-between}.tools .sep{display:none}#filterToggle{height:35px}.switch button{height:27px}
@@ -215,13 +215,13 @@ li+li{margin-top:4px}
   .landscape [href="#moon"]{transform:translate(-157px,1px)}
   .hero p span:first-child{display:none}.hero p span+span{display:block}
   .hero p{font-size:12px;line-height:1.5;max-width:60%}
-  #search,#skillSearch{width:100%;border-radius:11px;margin-top:12px}
+  #search,#skillSearch,#toolSearch{width:100%;border-radius:11px;margin-top:12px}
   article{padding:18px 19px 14px}.tag{font-size:12px;padding:0 8px}.benefit{gap:9px;margin:17px 0}.benefit strong{font-size:15px}.identity h2{font-size:18px}.identity p{font-size:13px}.logo{width:46px;height:46px}.product{gap:12px}
   .list .logo{width:32px;height:32px;border-radius:8px}.list .identity p{display:none}.list .identity h2{font-size:16px}.list .tag{font-size:11px;padding:0 5px}.list .benefit strong{font-size:13px}
   #panel{padding:24px 20px}#panel .benefit strong{font-size:14px}
 }
 @media(max-width:520px){
-  .bar{flex-wrap:wrap;height:auto}.brand,.actions{height:54px}nav{margin:0;order:3;width:100%;height:40px;gap:24px}nav .icon{display:block;width:16px}nav a{font-size:14px}
+  .bar{flex-wrap:wrap;height:auto}.brand,.actions{height:54px}nav{margin:0;order:3;width:100%;height:40px;gap:24px}nav .icon{display:block;width:16px}nav :is(a,button){font-size:14px}
   #guide span{display:inline}.actions{gap:17px;font-size:13px}.actions .sep{display:block}.hero{margin-top:10px}
   #filters>div{display:grid;grid-template-columns:repeat(4,1fr)}#filters span{grid-column:1/-1;font-size:13px}#filters button{padding:0 3px}
 }
@@ -264,8 +264,8 @@ li+li{margin-top:4px}
   content:"";width:24px;height:24px;flex:none;image-rendering:pixelated;
   background:url(assets/pixel-icons.svg) calc(var(--tile,0) * 100% / 9) center/1000% 100% no-repeat
 }
-[data-value="最新羊毛"],[data-rank="最新收录"]{--tile:1}
-[data-value="热门羊毛"],[data-rank="热门技能"]{--tile:2}
+[data-value="最新福利"],[data-rank="最新收录"]{--tile:1}
+[data-value="热门福利"],[data-rank="热门技能"]{--tile:2}
 [data-value="新人专享"]{--tile:3}
 [data-value="每日可领"]{--tile:4}
 [data-value="学生专享"]{--tile:5}
@@ -330,7 +330,7 @@ li+li{margin-top:4px}
   #reviewStat{font-size:11px;padding:1px 4px}
 }
 
-/* 福利广场 2.0 */
+/* 福利中心 */
 .overview,#stats,#notice,.collections,.quick,#shortcuts,.labels,.meta,.links,.tabs{display:flex;align-items:center}
 .overview{background:var(--paper);border:1px solid var(--line);border-radius:0 0 18px 18px;padding:13px 22px;gap:16px;justify-content:space-between}
 #stats{flex:1;max-width:795px}
@@ -470,7 +470,7 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
 .savedSwitch:not([hidden])~main .copy{padding-block:18px}
 .savedSwitch:not([hidden])~main .landscape,.savedSwitch:not([hidden])~main .hero::before{bottom:50%;transform:translateY(50%)}
 .savedSwitch:not([hidden])~main .hero :is(h1,p){display:none}
-.savedSwitch:not([hidden])~main :is(#search,#skillSearch){margin-top:0}
+.savedSwitch:not([hidden])~main :is(#search,#skillSearch,#toolSearch){margin-top:0}
 @media(max-width:700px){
   .savedSwitch{justify-content:center;font-size:13px;margin-top:12px;gap:4px}
   .savedSwitch h1{font-size:16px;margin-right:auto}
@@ -532,7 +532,7 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
   #skillHub .overview{display:flex;padding:12px 18px}
 }
 @media(max-width:860px){
-  nav{margin-left:22px;gap:16px}nav a{font-size:14px}
+  nav{margin-left:22px;gap:16px}nav :is(a,button){font-size:14px}
   #guide span,.actions .sep{display:none}
   .skillRanks{gap:10px;justify-content:space-between}
 }
@@ -554,7 +554,7 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
   #skillNote{font-size:12px;margin:10px 0}
 }
 @media(max-width:635px){
-  .bar{flex-wrap:wrap;height:auto}.brand,.actions{height:54px}nav{margin:0;order:3;width:100%;height:40px;gap:6px;justify-content:space-between}nav a{font-size:13px;gap:4px}
+  .bar{flex-wrap:wrap;height:auto}.brand,.actions{height:54px}nav{margin:0;order:3;width:100%;height:40px;gap:6px;justify-content:space-between}nav :is(a,button){font-size:13px;gap:4px}
   #guide span,.actions .sep{display:block}.actions{gap:14px;font-size:13px}
   #skillStats span:last-child{font-size:11px}
 }

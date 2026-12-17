@@ -4,15 +4,15 @@ function caution(d){
     (d.ends?' · 截止 '+d.ends:'')+'。以官方页面为准。';
 }
 function brief(d){
-  return [d.name+'｜'+d.benefit,terms(d).join(' · '),caution(d),d.url,'更多福利见羊毛星球 '+site].join('\n');
+  return [d.name+'｜'+d.benefit,terms(d).join(' · '),caution(d),d.url,'更多福利见小羊星球 '+site].join('\n');
 }
 function post(d){
   if(d.skill)return [d.name+'｜这个 AI 技能怎么用','',d.intro,'适用助手 · '+d.agent,'',
     '可以试试这句话',d.prompt,'','仓库 '+d.repo+' · '+d.stars.toLocaleString('en-US')+' Star',
     '许可 · '+d.license,'安装前请查看源文件、依赖和权限。',d.url,site+'#skills','',
-    '#羊毛星球 #AI技能 #'+d.category+' #GitHub'].join('\n');
+    '#小羊星球 #AI技能 #'+d.category+' #GitHub'].join('\n');
   const title=(d.check==='matched'?'':'待核对｜')+d.name+'｜'+(d.student?'学生福利领取指南':d.kind+'怎么用');
-  const tags=['羊毛星球',d.category,d.kind,d.student?'学生党':d.external?'免费模型':'AI工具'];
+  const tags=['小羊星球',d.category,d.kind,d.student?'学生党':d.external?'免费模型':'AI工具'];
   return [title,'',d.intro+'，这次整理的是'+d.name+'。',d.benefit,'',
     '适合谁？'+terms(d)[0]+'。'+terms(d).slice(1).join('，')+'。',d.limits,'',
     '操作步骤',...d.steps.map((s,i)=>(i+1)+'. '+s),'',caution(d),'官方入口 '+d.url,'',
@@ -36,7 +36,7 @@ function sharing(d){
   <section id="writing"><textarea aria-label="小红书文案" rows="12" maxlength="2500"></textarea>
     <p>在本机生成。可直接编辑，复制后自行发布。</p>
     <button class="primary" id="copyPost">复制文案</button></section>
-  <section id="posterPane" hidden><p role="status">正在生成海报…</p><img alt="羊毛星球分享海报" hidden><a id="download" class="primary" hidden>下载海报</a></section>`);
+  <section id="posterPane" hidden><p role="status">正在生成海报…</p><img alt="小羊星球分享海报" hidden><a id="download" class="primary" hidden>下载海报</a></section>`);
   const area=$('#writing textarea');area.value=post(d);
   $('#copyPost').onclick=e=>copyText(area.value,e.currentTarget);
   const pane=$('#posterPane');
@@ -50,8 +50,8 @@ function sharing(d){
     const img=pane.querySelector('img'),link=pane.querySelector('a'),status=pane.querySelector('p');
     if(!img.hidden)return;
     try{
-      img.src=link.href=await poster(d);link.download='羊毛星球-'+d.id+'.png';
-      img.hidden=link.hidden=status.hidden=false;status.textContent='扫码打开羊毛星球。手机可长按图片保存。';
+      img.src=link.href=await poster(d);link.download='小羊星球-'+d.id+'.png';
+      img.hidden=link.hidden=status.hidden=false;status.textContent='扫码打开小羊星球。手机可长按图片保存。';
     }catch{status.textContent='图片未加载，请重新打开或使用在线版。'}
   };
 }
@@ -77,7 +77,7 @@ async function poster(d){
   c.fillStyle='#e5f4ff';c.fillRect(0,0,1080,1440);
   c.imageSmoothingEnabled=false;
   c.drawImage(scene,1080-scene.width*394/scene.height,0,scene.width*394/scene.height,394);
-  line('羊毛星球',75,110,56,'#102249',850);line(d.skill?'探索实用的 AI 技能':'每天发现值得领的 AI 福利',75,174,30);
+  line('小羊星球',75,110,56,'#102249',850);line('发现好工具，解锁新技能。',75,174,30);
   c.fillStyle='white';c.beginPath();c.roundRect(36,364,1008,1040,40);c.fill();
   line((d.skill?d.tier:grade(d))+' 级   /   '+d.kind+'   /   '+d.category,86,465,34,'#2461ee',650);
   const last=wrap(d.name,570,58);
@@ -104,7 +104,7 @@ async function poster(d){
   line(d.skill?d.repo+' · '+d.stars.toLocaleString('en-US')+' 仓库 Star · '+d.date:caution(d),86,1065,28,'#546781');
   c.fillStyle='#e5ecf6';c.fillRect(86,1120,908,3);
   c.drawImage(qr,748,1138,246,246);
-  line('扫码打开羊毛星球',86,1240,42,'#102249',750);
+  line('扫码打开小羊星球',86,1240,42,'#102249',750);
   line(d.skill?'进入技能库，搜索「'+d.name+'」':'搜索「'+d.name+'」查看领取步骤',86,1310,30,'#40587a',500,642);
   return canvas.toDataURL('image/png');
 }

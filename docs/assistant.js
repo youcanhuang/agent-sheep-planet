@@ -76,7 +76,7 @@ const Assistant=(()=>{
   let kitPage=0,area='cn',selectedKit=0;
   function kits(){
     openDialog(`<div id="kitGuide">
-      ${heading('AI 工具怎么选')}
+      ${heading(kitPage?'AI 学院':'工具箱')}
       <div class="guideControls">
         <div role="group" aria-label="工具组合视图">
           <button data-guide="0" aria-pressed="${kitPage===0}">分类速查</button>
@@ -89,6 +89,7 @@ const Assistant=(()=>{
     drawGuide();
   }
   function drawGuide(){
+    $('#kitGuide #detailTitle').textContent=kitPage?'AI 学院':'工具箱';
     select('guide',kitPage);
     const target=$('#guideContent');
     if(kitPage){
@@ -159,7 +160,7 @@ const Assistant=(()=>{
     for(const d of items)skillSaved.add(d.id);
     const stored=persist('saved',[...saved])&&persist('skillSaved',[...skillSaved]);
     render();renderSkills();
-    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的收藏」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
+    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的背包」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
   }
   function inspect(b){
     const back=$('#kitGuide')?kits:$('#taskRows')?tasks:alternatives;
@@ -182,9 +183,13 @@ const Assistant=(()=>{
       if(!b)return;
       const data=b.dataset;
       if(data.helper==='tasks'){cycle=0;tasks()}
-      else if(data.helper==='kits'){kitPage=0;area='cn';kits()}
+      else if(data.helper==='kits'||data.helper==='academy'){
+        kitPage=data.helper==='academy'?1:0;
+        if(data.lessonKit!==undefined)selectedKit=+data.lessonKit;
+        area='cn';kits();
+      }
       else if(data.guide!==undefined){kitPage=+data.guide;drawGuide();popup.scrollTop=0}
-      else if(data.helper==='alternatives')alternatives(query.value);
+      else if(data.helper==='alternatives')alternatives($('#exploreHub').hidden?query.value:$('#toolQuery').value);
       else if(data.period!==undefined){cycle=+data.period;update()}
       else if(data.alternative!==undefined&&b.closest('#panel .choices')){
         $('#altQuery').value=Toolkit.topics[+data.alternative].name;suggest();

@@ -107,9 +107,9 @@ dialog:has(#suggestions){width:min(558px,94%)}
 [data-scene=winter] .hero::before{filter:hue-rotate(90deg) saturate(.45) brightness(1.18)}
 
 [data-scene=spring] .hero,[data-scene=spring] #skillHub .hero{--sky:#ffad83;--haze:#fff1d8;--cloud:#fff7e6}
-[data-scene=spring][data-theme=dark] :is(#dealsHub,#skillHub) .hero{--sky:#963956;--haze:#341f48;--cloud:#f38e72}
-[data-scene=newyear] :is(#dealsHub,#skillHub) .hero{--sky:#7868df;--haze:#e8efff}
-[data-scene=newyear][data-theme=dark] :is(#dealsHub,#skillHub) .hero{--sky:#5535a3;--haze:#121f4a}
+[data-scene=spring][data-theme=dark] :is(#dealsHub,#skillHub,#exploreHub,#schoolHub) .hero{--sky:#963956;--haze:#341f48;--cloud:#f38e72}
+[data-scene=newyear] :is(#dealsHub,#skillHub,#exploreHub,#schoolHub) .hero{--sky:#7868df;--haze:#e8efff}
+[data-scene=newyear][data-theme=dark] :is(#dealsHub,#skillHub,#exploreHub,#schoolHub) .hero{--sky:#5535a3;--haze:#121f4a}
 :is([data-scene=spring],[data-scene=newyear]) .hero :is(.coins,[href="#moon"],[href="#codeGem"]){display:none}
 [data-scene=winter][data-theme=dark] .hero::before{filter:hue-rotate(92deg) saturate(.45) brightness(.72)}
 @media(max-width:700px){
@@ -167,7 +167,27 @@ dialog:has(#suggestions){width:min(558px,94%)}
   #guide span{display:inline}
   .actions{gap:10px}
 }
-@media(min-width:374px) and (max-width:520px){nav .icon{display:block}}
+.benefitsTitle{font-size:16px;white-space:nowrap}
+.bar nav>*{white-space:nowrap}
+@media(max-width:1100px){
+  .bar nav{gap:16px;margin-left:22px}
+  .bar nav .icon{display:none}
+}
+@media(max-width:1020px){
+  #dealsHub .overview{display:flex;flex-wrap:wrap;gap:8px}
+  #dealsHub .updateLine{width:100%;margin:0}
+  .benefitsTitle{font-size:14px;margin-left:8px}
+}
+@media(max-width:760px){
+  .bar{height:auto;flex-wrap:wrap}
+  .bar .brand,.bar .actions{height:54px}
+  .bar nav{order:3;width:100%;height:40px;justify-content:space-between;gap:4px;margin:0}
+}
+@media(max-width:600px){
+  #dealsHub .overview{gap:4px}
+  #dealsHub #stats button{flex-direction:column;gap:0}
+  .benefitsTitle{font-size:13px;margin-left:4px}
+}
 @media(max-width:430px){
   .actions{gap:7px}
   .station button{font-size:12px;gap:3px}

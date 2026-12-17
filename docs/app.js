@@ -6,7 +6,7 @@ const types = {'全部福利':'LayoutGrid','通用助手':'Bot','编程开发':'
 const tags = {'免费额度':'green','免费试用':'orange','学生优惠':'purple','开源免费':'sky','免费安装':'slate','资格申请':'purple','限时活动':'orange'};
 const defaultFilters = {category:'全部福利',collection:'',market:'不限',kind:'不限',cycle:'不限',status:'不限',grade:'不限'};
 const state = {...defaultFilters, saved:location.hash==='#saved'};
-const collections = ['今日精选','最新羊毛','热门羊毛','新人专享','每日可领','学生专享','即将结束','开源免费'];
+const collections = ['今日精选','最新福利','热门福利','新人专享','每日可领','学生专享','即将结束','开源免费'];
 const featured=['deepseekchat','jimeng','metaso','aippt','canvacn','doubao','jianying','kimi','antigravity','manus','opencode','trae','claudecode','genspark','openclaw','gemini','codex','githubcopilot','deepseek'];
 const rank=d=>(d.market==='国内'?0:100)+(d.check==='matched'?0:30)+(featured.includes(d.id)?featured.indexOf(d.id):featured.length);
 function today(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)}
@@ -23,7 +23,7 @@ function inCollection(d,group){
     case '今日精选':return picks.includes(d);
     case '今日新增':return isNew(d);
     case '7 天内截止':return days(d)>=0&&days(d)<=7;
-    case '热门羊毛':return featured.includes(d.id);
+    case '热门福利':return featured.includes(d.id);
     case '新人专享':return d.newUser||['runway','bailian'].includes(d.id);
     case '每日可领':return d.cycle==='每日刷新';
     case '学生专享':return d.kind==='学生优惠';
@@ -93,7 +93,7 @@ $('#shortcuts').innerHTML='<button id="any">全部</button>'+option('market','�
 $('#any').onclick=()=>{state.market=state.status=state.grade='不限';render()};
 const order=$('#order');
 order.onchange=()=>{
-  if(state.collection==='最新羊毛'&&order.value!=='最新收录')state.collection='';
+  if(state.collection==='最新福利'&&order.value!=='最新收录')state.collection='';
   render();
 };
 const filterOptions = document.querySelectorAll('button[data-field]');
@@ -102,7 +102,7 @@ filterOptions.forEach(b=>b.onclick=()=>{
   if(field==='category'&&value===defaultFilters.category){state.collection='';order.value='推荐排序'}
   if(field==='collection'){
     state.collection=state.collection===value?'':value;
-    order.value=({'最新羊毛':'最新收录','即将结束':'即将截止'})[state.collection]||'推荐排序';
+    order.value=({'最新福利':'最新收录','即将结束':'即将截止'})[state.collection]||'推荐排序';
   }else if(b.closest('#shortcuts')&&state[field]===value)state[field]='不限';
   else state[field]=value;
   categoriesOpen(false);
@@ -161,7 +161,7 @@ function overview(live){
   $('#hideNotice').onclick=()=>{persist('dismiss',today()+due.map(d=>d.id).join());$('#notice').hidden=true};
 }
 function statView(label){
-  if(state.saved){history.replaceState(null,'','#all');showHub()}
+  if(location.hash!=='#benefits'){history.replaceState(null,'','#benefits');showHub()}
   state.saved=false;
   Object.assign(state,defaultFilters);query.value='';
   if(label==='已核对')state.status='已核对';
@@ -213,23 +213,21 @@ function render(){
   ending.hidden=!live.some(d=>inCollection(d,'即将结束'))&&state.collection!=='即将结束';
   results.innerHTML=filtered.map(card).join('');
   updateSavedCounts();
-  for(const [tab,selected] of [['#allTab',!state.saved&&!skillMode()],['#skillsTab',location.hash==='#skills'],['#savedTab',state.saved||location.hash==='#saved-skills']]){
-    if(selected)$(tab).setAttribute('aria-current','page');else $(tab).removeAttribute('aria-current');
-  }
+  Studio.render();
   filterOptions.forEach(b=>b.setAttribute('aria-pressed',state[b.dataset.field]===b.dataset.value));
   const advanced=['market','kind','cycle','status','grade'].filter(key=>state[key]!=='不限');
   $('#filterCount').textContent=advanced.length;
   $('#filterCount').hidden=!advanced.length;
   $('#filterToggle').classList.toggle('active',!!advanced.length);
-  $('#clear').hidden=!query.value;$('kbd').hidden=!!query.value;
+  $('#clear').hidden=!query.value;$('#search kbd').hidden=!!query.value;
   const changed=state.collection||words.length||advanced.length||state.category!==defaultFilters.category;
   $('#summary').hidden=!state.saved&&!changed;
-  $('#summary strong').textContent=(state.saved?'我的收藏':state.collection||'筛选结果')+' · '+filtered.length+' 项福利'+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
+  $('#summary strong').textContent=(state.saved?'我的背包':state.collection||'筛选结果')+' · '+filtered.length+(state.saved?' 项收藏':' 项福利')+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
   $('#reset').hidden=!changed;
   const emptySaved=state.saved&&!saved.size;
   $('#empty').hidden=filtered.length>0;
   $('#empty').innerHTML=emptySaved?
-    `${icon('Bookmark')}<h2>还没有收藏福利</h2><p>点卡片右上角的书签，就能在这里找到它。</p><a href="#all" class="primary">去福利广场</a>`:
+    `${icon('Bookmark')}<h2>还没有收藏工具或福利</h2><p>点卡片右上角的书签，就能在这里找到它。</p><a href="#all" class="primary">去探索广场</a>`:
     `${icon('SearchX')}<h2>没有找到匹配的福利</h2><p>试试更短的关键词，或清除当前筛选。</p><button class="primary">清除筛选</button>`;
   if(!emptySaved)$('#empty button').onclick=reset;
 }
@@ -238,6 +236,7 @@ function reset(){
   categoriesOpen(false);query.value='';$('.categories').scrollLeft=0;render();
 }
 function navigate(){
+  if(popup.open)popup.close();
   state.saved=location.hash==='#saved';
   showHub();
   toggleFilters(false);reset();window.scrollTo(0,0);
@@ -257,7 +256,8 @@ $('#search').onsubmit=e=>{
 };
 document.addEventListener('keydown',e=>{
   if(popup.open||e.metaKey||e.ctrlKey||e.altKey)return;
-  const input=skillMode()?$('#sq'):query;
+  const input=skillMode()?$('#sq'):!$('#exploreHub').hidden?$('#toolQuery'):!$('#schoolHub').hidden?$('#classQuery'):query;
+  if(!input||e.target.closest('textarea'))return;
   if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();input.select()}
   if(e.key==='Escape'&&document.activeElement!==query){toggleFilters(false);categoriesOpen(false)}
 });
@@ -278,6 +278,7 @@ function details(d){
     ${d.ends?'<p class="dateInfo">'+(days(d)<0?'已结束，以下为历史记录':'截止日期 '+d.ends+'（北京时间）')+'</p>':''}
     ${d.withdrawn?'<p class="warn">来源已撤下或变更条款，以下仅为历史信息。</p>':days(d)<0?'':checkNotice(d)}
     ${d.appStore?'<p>网页版如需额外验证，苹果用户也可<a class="assistLink" target="_blank" rel="noopener noreferrer" href="'+d.appStore+'">打开国区应用商店 ↗</a>。应用内含付费项目。</p>':''}
+    ${state.saved&&Explore.tools.some(t=>t.id===d.id)&&isActive(d)?`<button class="assistLink" data-product="${d.id}">查看工具示例与场景教程 →</button>`:''}
     <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).slice(0,2).join(' · ')}</p><p>${d.limits}</p>
     ${Planet.detailsExtra(d)}
     <h3>${d.kind==='开源免费'||d.kind==='免费安装'?'使用步骤':'领取步骤'}</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
@@ -287,10 +288,14 @@ function details(d){
     <div class="modalActions">${saveButton(d)}${claim(d,'前往官网')}</div>`);
   popup.dataset.deal=d.id;
 }
-$('#guide').onclick=()=>skillMode()?skillHelp():openDialog(`<h2 id="detailTitle">领取指南</h2>
+$('#guide').onclick=()=>skillMode()?skillHelp():$('#dealsHub').hidden?openDialog(`<h2 id="detailTitle">从这里开始</h2>
+  <h3>想找到合适的工具？</h3><p>在探索广场选一个场景，点「使用示例」看第一步怎么做。常用推荐和难度由编辑整理。国内版按产品版本分类，实际可用范围以官网为准。</p>
+  <h3>想跟着做一遍？</h3><p>AI 学院按五个阶段安排练习。先看成品示例，打开模板，填入自己的材料，再复制给所选工具。提示词就是你给 AI 的任务说明。</p>
+  <h3>想看免费范围？</h3><p>福利中心可以对比领取条件和额度。免费安装只代表下载免费。点书签把工具、福利或技能存到本机的「我的背包」。</p>
+  <div class="resourceLinks"><button data-tool="finder">按用途选工具</button><button data-lesson="ask">开始第一课</button><button data-template="weekly">试用周报模板</button></div>`):openDialog(`<h2 id="detailTitle">领取指南</h2>
   ${Companion.tutorial}<h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
   <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
-  <h3>先看适用条件</h3><p>选择上方专区，再次点击可取消。热门羊毛为编辑精选。即将结束只显示 30 天内截止的活动。点击卡片查看限制、步骤和官方规则。地区指产品或版本的归属，实际可用范围以官网为准。</p>
+  <h3>先看适用条件</h3><p>选择上方专区，再次点击可取消。热门福利为编辑精选。即将结束只显示 30 天内截止的活动。点击卡片查看限制、步骤和官方规则。地区指产品或版本的归属，实际可用范围以官网为准。</p>
   <h3>到官网领取</h3><p>点击「去领取」会在新窗口打开官方页面。部分福利登录后自动生效。免费安装仅指下载应用。开源工具接入的模型可能另计费。试用前请确认是否需要绑卡、是否会自动续费。部分学生折扣仍需付费。</p>
   <h3>在这台设备上收藏</h3><p>点击书签可收藏或取消。收藏保存在当前浏览器，清理网站数据、更换浏览器或移动本地文件后可能无法读取。</p>
   <div class="note">云端计划每小时检查一次官网。打开页面时同步最新结果，停留在前台时每 5 分钟同步一次。刷新页面不会重新检查官网。只更新明确的额度，待核对项保留历史信息。不代领、不收款，也不需要你的账号密码。</div>`);
@@ -314,7 +319,9 @@ document.addEventListener('click',e=>{
   if(saved.has(id))saved.delete(id);else saved.add(id);
   Planet.noteSaved(id);
   const stored=persist('saved',[...saved]);
-  const inModal=popup.open;
+  const inModal=popup.open, inExplore=!!b.closest('#toolGrid');
+  const homeButton=$('#toolGrid [data-id="'+id+'"]');
+  if(homeButton)homeButton.outerHTML=saveButton(d);
   if(inModal)b.outerHTML=saveButton(d);
   if(state.saved&&!saved.has(id))render();
   else {
@@ -322,10 +329,10 @@ document.addEventListener('click',e=>{
     const gridButton=results.querySelector('[data-id="'+id+'"]');
     if(gridButton)gridButton.outerHTML=saveButton(d);
   }
-  const replacement=(inModal?popup:results).querySelector('[data-id="'+id+'"]');
+  const replacement=(inModal?popup:inExplore?$('#toolGrid'):results).querySelector('[data-id="'+id+'"]');
   if(replacement)replacement.focus({preventScroll:true});
   else $('#savedTab').focus({preventScroll:true});
-  if(!stored||!inModal)toast(!stored?'浏览器未允许保存，本次仅临时生效':saved.has(id)?'已加入我的收藏':'已取消收藏');
+  if(!stored||!inModal)toast(!stored?'浏览器未允许保存，本次仅临时生效':saved.has(id)?'已加入我的背包':'已取消收藏');
 });
 let currentDay=today();
 function refreshDate(){
@@ -337,5 +344,6 @@ setInterval(refreshDate,30000);
 document.addEventListener('visibilitychange',refreshDate);
 Planet.init();
 Assistant.init();
+Studio.init();
 initSkills();
 startUpdates();
