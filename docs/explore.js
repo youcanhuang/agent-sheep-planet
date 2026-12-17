@@ -62,9 +62,62 @@ const Explore=(()=>{
   const groups=['全部工具','今日精选','新手必备','常用推荐','最新收录','国内版','有免费额度','小众精选','编辑推荐'];
   const lists={'常用推荐':'deepseekchat doubao jianying openai claude canvacn metaso qianwen trae jimeng','小众精选':'ima make dify workbuddy qwen n8n notebooklm comate','编辑推荐':'metaso feishu jimeng deepseekchat notebooklm trae suno gamma'};
   const live=()=>{const map=new Map(allDeals().filter(isActive).map(d=>[d.id,d]));return tools.filter(t=>map.has(t.id)).map(t=>({...t,d:map.get(t.id)}))};
+  // 按目标匹配课程，工具名、场景与收费条件仍独立过滤，避免搜索一个品牌却推荐整类工具。
+  const tasks=[
+    ['poster',1,/小红书.{0,5}封面|封面|海报|插画|画画|画图|生图|配图|绘画|图片设计|文生图/,'jimeng canvacn klingcn runway'],
+    ['video',2,/剪.{0,3}视频|视频剪辑|分镜|加字幕|短片|视频|抖音/,'jianying klingcn jimeng runway'],
+    ['slides',3,/ppt|powerpoint|幻灯片|演示文稿|演示稿/,'aippt canvacn gamma genspark'],
+    ['resume',0,/简历|求职|面试/,'qianwen deepseekchat claude'],
+    ['social',7,/小红书|自媒体|种草笔记|图文笔记|xhs/,'deepseekchat canvacn jimeng doubao'],
+    ['weekly',0,/周报|工作总结|工作汇报|日报|月报/,'deepseekchat workbuddy notion doubao'],
+    ['sound',6,/音乐|音频|配乐|配音|作曲|旁白|歌曲/,'suno elevenlabs jianying'],
+    ['study',5,/复习|阅读|论文|读文献|读书笔记|读pdf/,'qwen ima notebooklm'],
+    ['shop',10,/商品|电商|详情页|淘宝|卖点/,'metaso deepseekchat claude'],
+    ['knowledge',8,/知识库|智能体|问答助手/,'ima notebooklm dify tencentcloud'],
+    ['flow',9,/自动化|流程自动|工作流|到期提醒|任务提醒/,'feishu make n8n'],
+    ['code',4,/代码|网页|网站|写程序|编程|建站|待办页/,'trae comate qoder githubcopilot'],
+    ['sources',11,/查资料|找资料|搜索调研|查出处|核实|找来源/,'metaso yuanbao perplexity'],
+    ['ask',0,/日常生活|提问|周末计划|安排行程/,'deepseekchat doubao']
+  ];
+  const compact=s=>s.normalize('NFKC').toLowerCase().replace(/[\s，。！？、？!?,]+/g,'');
+  function intent(search){
+    const raw=compact(search);
+    const stripped=raw.replace(/^(请问|请|能不能|可以|想要|我要|我想|帮我|给我|推荐|找个|找一个|适合|如何|怎么|用什么|用ai|一个|一份|一篇|一张)+/,'')
+      .replace(/(的)?(提示词模板|提示词|模板|教程|工具|软件|技能|福利|怎么用|有哪些|推荐|一下|吗|呢)+$/,'');
+    const task=tasks.find(([, ,pattern])=>pattern.test(stripped));
+    const market=/国内|国产/.test(raw)?'国内':/海外|国外/.test(raw)?'海外':'';
+    const free=raw.includes('免费')&&!/平替|替代/.test(raw);
+    const key=stripped.replace(/国内版?|国产|海外版?|国外|免费(额度|的)?/g,'').replace(/^的|的$/g,'');
+    return {raw,key,free,market,lesson:task?.[0],scene:task?.[1],preferred:task?task[3].split(' '):[]};
+  }
+  function matchTools(items,scene,search){
+    const plan=intent(search);
+    const {raw,key,market,free,preferred}=plan;
+    if(!raw)return items.filter(t=>scene<0||t.scenes.includes(scene));
+    const words=search.normalize('NFKC').trim().toLowerCase().split(/\s+/);
+    const names=items.filter(t=>{
+      const name=compact(t.d.name).replace(/国内版$/,'');
+      return name.length>=2&&raw.includes(name);
+    });
+    const named=names.filter(t=>!names.some(other=>other!==t&&compact(other.d.name).length>compact(t.d.name).length&&compact(other.d.name).includes(compact(t.d.name))));
+    const score=t=>{
+      if(scene>=0&&!t.scenes.includes(scene)||market&&market!==t.d.market)return 0;
+      if(free&&!(t.d.kind==='免费额度'&&t.d.check==='matched'))return 0;
+      if(named.length)return named.includes(t)?100:0;
+      const idx=preferred.indexOf(t.id);
+      if(idx>=0)return 80-idx;
+      const title=compact(t.d.name);
+      const text=compact([t.d.name,t.d.intro,t.use,t.example,t.d.tags,...t.scenes.map(i=>scenes[i][0]+(plan.lesson?'':' '+aliases[i]))].join(' '));
+      if(key&&title.includes(key))return 70;
+      if(text.includes(raw)||words.every(w=>text.includes(w)))return 60;
+      if(key&&text.includes(key))return 50;
+      if(plan.lesson&&!['slides','resume','weekly','ask','poster','video'].includes(plan.lesson)&&t.scenes.includes(plan.scene))return 30;
+      return !key&&(market||free)?10:0;
+    };
+    return items.map(t=>[t,score(t)]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]).map(([t])=>t);
+  }
   function select(items,scene,group,search,day){
-    const words=search.toLowerCase().trim().split(/\s+/);
-    let list=items.filter(t=>(scene<0||t.scenes.includes(scene))&&words.every(w=>[t.d.name,t.d.intro,t.use,t.example,t.d.tags,...t.scenes.map(i=>scenes[i][0]+' '+aliases[i])].join(' ').toLowerCase().includes(w)));
+    let list=matchTools(items,scene,search);
     if(group==='今日精选'&&list.length){
       const start=Math.floor(Date.parse(day)/86400000)%list.length;
       return list.slice(start).concat(list.slice(0,start)).slice(0,6);
@@ -75,5 +128,5 @@ const Explore=(()=>{
     if(group==='最新收录')return list.sort((a,b)=>b.d.added-a.d.added);
     return lists[group]?list.filter(t=>lists[group].split(' ').includes(t.id)):list;
   }
-  return {scenes,tools,difficulty,groups,live,select};
+  return {scenes,tools,difficulty,groups,live,select,intent,compact};
 })();

@@ -3,6 +3,7 @@ const skillSaved=new Set();
 const checkedDocs=new Set(['frontend-design','internal-comms','receiving-code-review','requesting-code-review','test-driven-development','verification-before-completion','writing-plans']);
 function updateSavedCounts(){
   $('#count').textContent=saved.size+skillSaved.size;
+  $('#count').hidden=!(saved.size+skillSaved.size);
   $('#savedTab').hash=skillSaved.size&&!saved.size?'saved-skills':'saved';
   const links=$('.savedSwitch').querySelectorAll('a');
   links[0].textContent='工具与福利 '+saved.size;links[1].textContent='技能收藏 '+skillSaved.size;
@@ -148,7 +149,7 @@ async function loadSkills(){
     $('#skillStats').innerHTML='暂时无法更新技能目录 <button id="skillRetry">重新加载</button>';
     $('#skillRetry').onclick=loadSkills;
     if(skillReady){for(const d of skillItems){d.command='';d.stale=true;d.growth=null}renderSkills()}
-  }finally{Assistant.refreshSkills()}
+  }finally{Assistant.refreshSkills();if($('#toolQuery').value)Studio.render()}
 }
 function initSkills(){
   const existing=read('skillSaved',[]);

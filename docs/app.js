@@ -265,6 +265,8 @@ $('#top').onclick=()=>window.scrollTo(0,0);
 $('#stamp').textContent='资料核对日期 '+checkedOn;
 function openDialog(body){
   delete popup.dataset.deal;
+  delete $('#panel').dataset.view;
+  delete $('#panel').dataset.label;
   $('#panel').innerHTML=`<button class="close square" aria-label="关闭">${icon('X')}</button>`+body;
   $('.close').onclick=()=>popup.close();
   if(!popup.open)popup.showModal();
@@ -332,6 +334,11 @@ document.addEventListener('click',e=>{
   const replacement=(inModal?popup:inExplore?$('#toolGrid'):results).querySelector('[data-id="'+id+'"]');
   if(replacement)replacement.focus({preventScroll:true});
   else $('#savedTab').focus({preventScroll:true});
+  if(saved.has(id)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const bag=$('#savedTab');
+    bag.classList.add('packed');
+    setTimeout(()=>bag.classList.remove('packed'),550);
+  }
   if(!stored||!inModal)toast(!stored?'浏览器未允许保存，本次仅临时生效':saved.has(id)?'已加入我的背包':'已取消收藏');
 });
 let currentDay=today();
