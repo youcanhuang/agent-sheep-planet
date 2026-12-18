@@ -71,7 +71,7 @@ dialog:has(#suggestions){width:min(558px,94%)}
 .historyList span{font-size:12px;min-width:36px;text-align:right;color:var(--accent)}
 .conditionTags,.options,.dealOptions{gap:7px;flex-wrap:wrap;margin-top:12px}
 .conditionTags span{background:var(--faint);color:var(--text);padding:5px 8px;border-radius:6px;font-size:12px}
-.options button,.goalList button,.dealOptions button{min-height:38px;border:1px solid var(--line);padding:6px 12px;font-size:14px;border-radius:9px;color:var(--text)}
+.options button,.goalList button,.dealOptions button,#recommendOffer{min-height:38px;border:1px solid var(--line);padding:6px 12px;font-size:14px;border-radius:9px;color:var(--text)}
 .options [aria-pressed=true],.goalList [aria-pressed=true],.dealOptions [aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
 .dealOptions button{flex:1;color:var(--accent)}
 .goalList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -129,6 +129,7 @@ dialog:has(#suggestions){width:min(558px,94%)}
 }
 @media(max-width:903px){
   #guide span,nav .icon{display:none}
+  #giveFeedback{font-size:13px}
   .station button{padding-inline:12px}
 }
 @media(max-width:760px){
@@ -151,6 +152,7 @@ dialog:has(#suggestions){width:min(558px,94%)}
 @media(max-width:700px){
   .actions{gap:5px}
   .actions .square{width:30px}
+  .actions #giveFeedback{font-size:12px}
   .packTools{justify-content:center;gap:15px;margin-top:3px;font-size:13px}
   .savedSwitch h1{font-size:14px}
   .bag{width:22px;height:22px;margin-right:4px}
@@ -189,6 +191,7 @@ dialog:has(#suggestions){width:min(558px,94%)}
   .benefitsTitle{font-size:13px;margin-left:4px}
 }
 @media(max-width:430px){
+  #giveFeedback:not([hidden])~#guide span{display:none}
   .actions{gap:7px}
   .station button{font-size:12px;gap:3px}
   .station [data-tool=finder]{flex:1.25}

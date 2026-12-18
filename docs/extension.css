@@ -1,0 +1,128 @@
+/* 4.6 · 星球百宝箱和提示词模板 */
+#boxTab{color:var(--accent)}
+#boxTab span{display:inline-flex;gap:5px;align-items:center}
+#boxTab span:after{content:'12';font-size:11px;line-height:18px;padding:0 5px;border-radius:5px;background:var(--soft)}
+.appMonogram{background:#284acf;color:white;font-weight:700;font-size:16px}
+.boxTop,.boxTabs,.boxHero label,.boxItem,.kitFlags,.fileQueue>div,.localNotice,.paletteRow,.promptTabs{display:flex;align-items:center;gap:10px}
+.boxTop{margin:19px 0 14px;justify-content:space-between;color:var(--muted);font-size:14px}
+.boxTop a{color:var(--accent);min-height:32px}
+.boxHero{position:relative;isolation:isolate;overflow:hidden;padding:34px 44px;border-radius:20px;background:linear-gradient(110deg,#e3f6ff 5%,#b3e3ff 60%,#8bd1ff);color:#142952}
+.boxHero:before{content:"";position:absolute;inset:0 0 0 30%;z-index:-1;background:url(assets/hills.svg) right bottom/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.boxHero>svg{width:min(47%,555px);position:absolute;right:0;bottom:0;z-index:-1;image-rendering:pixelated}
+.boxHero h1{font-size:36px;line-height:1.25;color:inherit}
+.boxHero p{margin:6px 0 18px}
+.boxHero label{border:1px solid #9fc7ff;max-width:51%;width:520px;background:var(--paper);border-radius:12px;padding:0 16px;box-shadow:0 5px 12px #1b619212;color:var(--muted)}
+.boxHero input{height:46px;flex:1;font-size:16px;color:var(--ink)}
+.boxHero label:focus-within{outline:2px solid var(--blue)}
+[data-theme=dark] .boxHero{background:linear-gradient(120deg,#213264,#253772 65%,#324798);color:#edf5ff}
+[data-theme=dark] .boxHero:before{filter:brightness(.65)}
+.boxTabs,.promptTabs{gap:7px;flex-wrap:wrap;margin:20px 0 16px}
+.boxTabs button,.promptTabs button,.copyKit,.twin button{background:var(--paper);border:1px solid var(--line);font-size:14px;padding:8px 16px;border-radius:9px;font-weight:550}
+.boxTabs button[aria-pressed=true],.promptTabs button[aria-pressed=true],#starPrompt[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+#boxTotal,#promptCount{font-size:14px;color:var(--muted);margin-left:auto}
+#boxGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:24px}
+.boxItem{justify-content:start;text-align:left;padding:21px 18px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:var(--shadow);gap:14px}
+.boxItem:hover{border-color:var(--accent)}
+.boxItem b,.boxItem small{display:block}
+.boxItem b{font-size:17px}
+.boxItem small{color:var(--text);font-size:13px;margin-top:4px}
+.boxItem>svg{color:var(--muted);margin-left:auto;width:16px}
+.boxItem i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:var(--tint,#e4edff);color:var(--paint,#2051d0)}
+.boxItem i svg{width:25px;height:25px}
+.tone-文字{--paint:#7341bc;--tint:#f0eaff}
+.tone-实用{--paint:#047459;--tint:#dbf8ec}
+.tone-文档{--paint:#be4422;--tint:#ffebdf}
+dialog:has(.kitView){width:min(610px,94%);max-height:92dvh}
+.kitView h2{font-size:23px}
+.kitView p,.kitView label{font-size:14px;color:var(--text);line-height:1.65}
+.kitView .lessonKicker{margin:0 0 4px;color:var(--accent);font-weight:600}
+.kitView .localNotice{background:var(--soft);color:var(--accent);border-radius:9px;padding:9px 12px;margin:12px 0 16px;font-size:13px;gap:6px}
+.kitView .kitInputs{margin:8px 0}
+#panel .kitView label{margin:10px 0;gap:6px}
+#panel .kitView .pickFile{position:relative;display:flex;align-items:center;justify-content:center;min-height:92px;cursor:pointer;border:1.5px dashed var(--accent);border-radius:13px;background:var(--faint);color:var(--accent);font-weight:600}
+.pickFile:focus-within{outline:3px solid var(--accent)}
+.pickFile input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.kitFlags,.paletteRow{flex-wrap:wrap}
+#panel .kitView .flag{display:flex;gap:5px;align-items:center;cursor:pointer}
+.flag input{height:18px;width:18px;accent-color:var(--blue)}
+#panel .kitView :is(select,textarea,input:not([type=file],[type=checkbox])),.twin select{font:inherit;font-size:15px;min-width:0;width:100%;max-width:100%;color:var(--ink);background:var(--faint);padding:10px;border:1px solid var(--line);border-radius:9px;line-height:1.5}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.fileQueue>div{border-bottom:1px solid var(--line);font-size:13px;gap:5px;padding:4px 0}
+.fileQueue span{flex:1;min-width:0;overflow-wrap:anywhere}
+.fileQueue button{width:34px;height:36px;color:var(--accent);border-radius:6px;background:var(--soft);font-size:18px}
+.fileQueue button:disabled{opacity:.35}
+#panel .kitView .kitStatus{color:var(--accent);font-size:13px;margin:9px 0}
+.kitOutput:not(:empty){padding:14px;background:var(--faint);border-radius:12px;overflow-wrap:anywhere}
+.kitOutput a,.copyKit,.paletteRow button,#copyMessage a,.sendPrompt button{color:var(--accent)}
+.kitOutput a{font-size:14px;display:block;padding:12px 0}
+.kitOutput img,.kitOutput canvas{display:block;max-width:100%;max-height:260px;margin:6px auto;object-fit:contain;border-radius:6px}
+.kitOutput canvas{cursor:crosshair;height:auto;width:auto}
+.kitOutput strong{font-size:21px}
+.kitOutput code{display:block;font:600 18px/1.6 monospace;white-space:pre-wrap}
+.copyKit,.paletteRow{margin-top:10px}
+.paletteRow button{background:var(--paper);border-radius:8px;padding:5px 8px;font-size:13px}
+.paletteRow i{width:24px;height:24px;border-radius:5px;border:1px solid var(--line)}
+.mdView{max-height:340px;overflow:auto;line-height:1.7}
+.mdView :is(h1,h2,h3,h4){font-size:18px;margin:8px 0}
+.mdView h1{font-size:22px}
+.mdView pre{white-space:pre-wrap}
+.mdView td,.mdView th{border:1px solid var(--line);padding:5px}
+.promptTabs{margin:12px 0;gap:6px}
+.promptTabs button{padding:7px 11px}
+#panel .promptEditor .resourceLinks{gap:6px}
+#panel .promptEditor .resourceLinks button{padding-inline:10px}
+.promptEditor #starPrompt{margin-left:auto}
+#panel #copyMessage{font-size:13px;min-height:20px;margin:6px 0;color:var(--text)}
+#panel .sendPrompt{margin-top:10px;align-items:stretch}
+#panel .sendPrompt button{padding:6px}
+@media(max-width:1000px){
+  #boxGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boxHero{padding:26px}
+  .boxHero>svg{width:52%;bottom:20px}
+}
+@media(max-width:760px){
+  #boxTab span:after{display:none}
+  #exploreHub .launch>*{font-size:12px}
+  .boxTop{margin:6px 0;font-size:12px}
+  .boxHero{padding:18px 14px 14px;border-radius:14px}
+  .boxHero h1{font-size:25px}
+  .boxHero p{font-size:12px;margin:5px 0 13px}
+  .boxHero label{max-width:100%;padding-inline:12px}
+  .boxHero input{height:41px}
+  .boxHero>svg{width:235px;bottom:60px;right:-38px}
+  .boxHero:before{bottom:32px;left:48%}
+  .boxTabs{gap:5px;flex-wrap:nowrap;margin:14px 0 12px}
+  .boxTabs button{padding:7px 0;flex:1;font-size:13px;min-height:38px}
+  #boxTotal{display:none}
+  #boxGrid{gap:10px}
+  .boxItem{padding:13px;gap:9px}
+  .boxItem small{font-size:12px}
+  .boxItem b{font-size:15px}
+  .boxItem i{width:40px;height:40px;border-radius:11px}
+  .boxItem i svg{width:22px;height:22px}
+  .promptTabs button{padding:7px 9px;font-size:13px}
+  #panel .kitView :is(select,textarea,input:not([type=file],[type=checkbox])),.twin select{font-size:16px}
+  #panel .kitView .flag{margin-block:4px}
+}
+@media(max-width:580px){
+  #boxGrid .boxItem{flex-direction:column;align-items:start;position:relative}
+  #boxGrid .boxItem>svg{position:absolute;right:12px;top:18px}
+  .boxItem small{line-height:1.5}
+  .boxItem b{font-size:14px}
+  #exploreHub .launch>*{font-size:clamp(10px,3.08vw,13px)}
+  #exploreHub .launch #mobileWork{font-size:clamp(10px,3.08vw,13px)}
+}
+@media(max-width:365px){
+  .boxHero>svg{width:190px;right:-39px;bottom:75px}
+  .boxHero p{max-width:160px}
+  #boxGrid .boxItem{padding:10px}
+  .boxItem b{font-size:13px}
+  .kitView .localNotice{font-size:12px}
+  .twin{gap:6px}
+}
+.kitView select,.twin select{min-height:43px}
+.kitInputs[inert]{opacity:.68}
+.kitOutput .mdView{user-select:text}
+.boxItem small{text-wrap:pretty}
+#panel .kitView .pickFile{font-size:15px}
+@media(max-width:365px){.bar nav [data-helper=kits]{font-size:11px}}

@@ -115,6 +115,9 @@ function toggleFilters(open) {
 $('#filterToggle').onclick=()=>toggleFilters(filters.hidden);
 function badge(d){return `<span class="tag ${tags[d.kind]}">${d.kind}</span>`}
 function logo(d){
+  if(d.brand)return '<span class="logo brandIcon"><img src="assets/apps46/'+d.id+'.png" alt=""></span>';
+  if(d.directory)return '<span class="logo appMonogram">'+esc(d.mark)+'</span>';
+  if(['metaso','canvacn','ima','aippt','feishu'].includes(d.id))return '<span class="logo brandIcon"><img src="assets/workshop/'+d.id+(d.id==='ima'?'.svg':'.png')+'" alt=""></span>';
   if(d.mark)return '<span aria-hidden="true" class="logo localMark '+d.id+'">'+d.mark+'</span>';
   if(d.external)return '<span class="logo generated '+(d.student?'student':'model')+'">'+icon(types[d.category]||'Cloud')+'</span>';
   return `<span class="logo ${d.id}"><img src="assets/${d.icon||d.id}.svg" alt=""></span>`}
@@ -193,6 +196,7 @@ function render(){
   overview(live);
   Planet.update();
   const filtered=allDeals().filter(d=>match(d,words));
+  if(state.saved)for(const t of Additions.tools)if(match(t.d,words))filtered.push(t.d);
   const topic=Toolkit.lookup(query.value);
   $('#altHint').hidden=state.saved||!topic;
   if(topic)$('#altHint').textContent='查看 '+topic.name+' 的免费平替 →';
@@ -211,7 +215,7 @@ function render(){
 
   const ending=$('[data-value="即将结束"]');
   ending.hidden=!live.some(d=>inCollection(d,'即将结束'))&&state.collection!=='即将结束';
-  results.innerHTML=filtered.map(card).join('');
+  results.innerHTML=filtered.map(d=>d.directory?Studio.toolCard(Additions.tools.find(t=>t.id===d.id)):card(d)).join('');
   updateSavedCounts();
   Studio.render();
   filterOptions.forEach(b=>b.setAttribute('aria-pressed',state[b.dataset.field]===b.dataset.value));
@@ -222,7 +226,7 @@ function render(){
   $('#clear').hidden=!query.value;$('#search kbd').hidden=!!query.value;
   const changed=state.collection||words.length||advanced.length||state.category!==defaultFilters.category;
   $('#summary').hidden=!state.saved&&!changed;
-  $('#summary strong').textContent=(state.saved?'我的背包':state.collection||'筛选结果')+' · '+filtered.length+(state.saved?' 项收藏':' 项福利')+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
+  $('#summary strong').textContent=(state.saved?'我的 AI 工作台':state.collection||'筛选结果')+' · '+filtered.length+(state.saved?' 项收藏':' 项福利')+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
   $('#reset').hidden=!changed;
   const emptySaved=state.saved&&!saved.size;
   $('#empty').hidden=filtered.length>0;
@@ -256,7 +260,7 @@ $('#search').onsubmit=e=>{
 };
 document.addEventListener('keydown',e=>{
   if(popup.open||e.metaKey||e.ctrlKey||e.altKey)return;
-  const input=skillMode()?$('#sq'):!$('#exploreHub').hidden?$('#toolQuery'):!$('#schoolHub').hidden?$('#classQuery'):query;
+  const input=location.hash==='#box'?$('#boxSearch'):skillMode()?$('#sq'):!$('#exploreHub').hidden?$('#toolQuery'):!$('#schoolHub').hidden?$('#classQuery'):query;
   if(!input||e.target.closest('textarea'))return;
   if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();input.select()}
   if(e.key==='Escape'&&document.activeElement!==query){toggleFilters(false);categoriesOpen(false)}
@@ -284,6 +288,7 @@ function details(d){
     <h3>领取条件 · ${grade(d)} 级</h3><p>${terms(d).slice(0,2).join(' · ')}</p><p>${d.limits}</p>
     ${Planet.detailsExtra(d)}
     <h3>${d.kind==='开源免费'||d.kind==='免费安装'?'使用步骤':'领取步骤'}</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    ${Explore.tools.some(t=>t.id===d.id)?'<div data-link-info="'+d.id+'" data-status-only>'+Chooser.linkInfo(d,true)+'</div>':''}
     <div class="source"><a target="_blank" href="${d.source||d.url}" rel="noopener noreferrer">${d.sourceLabel||'查看官方规则'}${icon('ExternalLink')}</a>${checkLine(d)}</div>
     <p class="added">收录于 ${ctime(d.added)}（北京时间）</p>
     <div class="links" data-offer="${d.id}">${shareControls(d)}</div>
@@ -291,9 +296,9 @@ function details(d){
   popup.dataset.deal=d.id;
 }
 $('#guide').onclick=()=>skillMode()?skillHelp():$('#dealsHub').hidden?openDialog(`<h2 id="detailTitle">从这里开始</h2>
-  <h3>想找到合适的工具？</h3><p>在探索广场选一个场景，点「使用示例」看第一步怎么做。常用推荐和难度由编辑整理。国内版按产品版本分类，实际可用范围以官网为准。</p>
-  <h3>想跟着做一遍？</h3><p>AI 学院按五个阶段安排练习。先看成品示例，打开模板，填入自己的材料，再复制给所选工具。提示词就是你给 AI 的任务说明。</p>
-  <h3>想看免费范围？</h3><p>福利中心可以对比领取条件和额度。免费安装只代表下载免费。点书签把工具、福利或技能存到本机的「我的背包」。</p>
+  <h3>想把任务做完？</h3><p>输入任务或选一个场景，点「使用示例」看上手步骤。点卡片上的「对比」，可同时比较三款工具的费用、适用人群和局限。常用推荐和难度由编辑整理。国内版按产品版本分类，实际可用范围以官网为准。</p>
+  <h3>想练出可复用的方法？</h3><p>AI 学院按五个阶段安排练习。先看成品示例，打开模板，填入自己的材料，再复制给所选工具。提示词就是你给 AI 的任务说明。</p>
+  <h3>想控制工具成本？</h3><p>福利中心可以对比领取条件、额度和变化。免费安装只代表下载免费。点书签把工具、福利或技能存到本机的「我的 AI 工作台」。</p>
   <div class="resourceLinks"><button data-tool="finder">按用途选工具</button><button data-lesson="ask">开始第一课</button><button data-template="weekly">试用周报模板</button></div>`):openDialog(`<h2 id="detailTitle">领取指南</h2>
   ${Companion.tutorial}<h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
   <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
@@ -317,7 +322,7 @@ document.addEventListener('click',e=>{
   if(info){details(allDeals().find(d=>d.id===info.dataset.info));return}
   const b=e.target.closest('.save');
   if(!b)return;
-  const id=b.dataset.id, d=allDeals().find(d=>d.id===id);
+  const id=b.dataset.id, d=allDeals().find(d=>d.id===id)||Additions.tools.find(t=>t.id===id)?.d;
   if(saved.has(id))saved.delete(id);else saved.add(id);
   Planet.noteSaved(id);
   const stored=persist('saved',[...saved]);

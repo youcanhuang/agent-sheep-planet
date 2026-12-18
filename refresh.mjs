@@ -51,3 +51,7 @@ await updateCatalog();
 
 const {updateSkills}=await import('./lib/skills.mjs');
 await updateSkills();
+
+// 入口探测失败不应中断福利核对或发布。
+const {updateEntrances}=await import('./lib/entrances.mjs');
+await updateEntrances().catch(()=>console.warn('本次官网入口检查未完成'));

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反馈审核 · 小羊星球</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+<script defer src="admin.js"></script>
+</head>
+<body>
+<main>
+  <a href="/">← 返回小羊星球</a>
+  <h1>反馈审核</h1>
+  <form id="login" method="post">
+    <label>管理员口令<input type="password" id="key" required autocomplete="off"></label>
+    <button class="primary">查看反馈</button>
+  </form>
+  <section id="inbox" hidden>
+    <div class="controls">
+      <select id="filter" aria-label="审核状态">
+        <option value="pending">待审核</option><option value="published">已公开</option><option value="hidden">不公开</option>
+      </select>
+      <button id="refresh">刷新</button><button id="logout">退出</button>
+    </div>
+    <p>仅公开你填写的摘要、分类和发布时间。请先去掉姓名、账号、联系方式和链接。</p>
+    <div id="rows"></div>
+    <button id="more" hidden>查看更多</button>
+  </section>
+  <p id="reviewStatus" role="status"></p>
+</main>
+</body></html>

@@ -275,6 +275,7 @@ dialog:has(.lesson){width:min(640px,94%)}
   .toolCard .bottom{gap:17px;font-size:14px}
 }
 @media(max-width:440px){
+  .bar:has(#giveFeedback:not([hidden])) .brand small,.bar:has(#giveFeedback:not([hidden])) .actions #skillsTab .icon{display:none}
   .bar .actions{gap:4px}
   .bar .actions .square{width:34px}
   .toolCard .bottom{gap:14px;font-size:13px}

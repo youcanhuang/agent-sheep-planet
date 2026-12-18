@@ -1,0 +1,139 @@
+/* 选工具、看差异、再开始练习 */
+#exploreHub .hero p span{display:inline}
+#exploreHub .hero .copy{padding-block:30px}
+#exploreHub .launch>*:hover{color:var(--accent)}
+#searchHints{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:12px 16px;margin:12px 0}
+.hintBar,#hintList,#quickHints,.hintBar label,#openCompare,.decisionActions,.matchControls,.linkInfo,.sheetTitle{display:flex;align-items:center}
+.hintBar{font-size:13px;color:var(--muted);gap:14px;margin-bottom:6px}
+.hintBar b{color:var(--ink)}
+.hintBar label{margin-left:auto;gap:5px;cursor:pointer}
+.hintBar input{width:16px;height:16px;accent-color:var(--blue)}
+#hintList,#quickHints{gap:6px;flex-wrap:wrap}
+#hintList button,#quickHints button{font-size:14px;padding:7px 11px;background:var(--faint);border-radius:9px;min-height:36px;min-width:0;max-width:100%;justify-content:start}
+#hintList button:hover,#hintList [aria-selected=true],#quickHints button:hover{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#hintList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hintList small{font-size:11px;color:var(--muted);white-space:nowrap}
+#hintList .icon,#openCompare .icon,[data-pick] .icon{width:16px;height:16px;flex:none}
+#forgetSearch,#emptyMatch,#trySample,#compareCurrent,#resetSheet{color:var(--accent);min-height:34px;font-size:14px}
+#openCompare{gap:0;padding:0 10px;flex:none;border:1px solid var(--line);color:var(--text);background:var(--paper);border-radius:7px;font-size:14px;min-height:38px;font-weight:550}
+#openCompare .icon{margin-right:6px}
+#openCompare:hover{border-color:var(--accent);color:var(--accent)}
+.catalogBar{gap:8px}
+@media(min-width:761px){#toolGroups{margin-right:auto}}
+#toolGroups{min-width:0;max-width:100%}
+#toolGroups button{padding-inline:11px}
+.toolCard .product{padding-right:32px;gap:10px}
+.toolCard .save{top:21px}
+.toolCard .identity{min-width:0;flex:1}
+.toolCard .identity h2 button{text-align:left;overflow-wrap:anywhere}
+.toolCard .product .logo{flex:none}
+[data-pick]{gap:4px;font-size:13px;min-height:34px;padding:0 7px;border-radius:8px;color:var(--muted);white-space:nowrap;flex:none}
+[data-pick]:hover,[data-pick][aria-pressed=true]{color:var(--accent);background:var(--soft)}
+#toolDock{position:fixed;z-index:11;bottom:20px;right:max(16px,calc((100vw - 1180px)/2));box-shadow:0 6px 22px #13285e3b;border:1px solid var(--line);padding:10px 15px;border-radius:13px;font-size:14px;font-weight:600;background:var(--ink);color:var(--paper)}
+#toolDock span{font-weight:700;margin-left:3px}
+body:has(#toolDock:not([hidden])) #exploreHub footer{padding-bottom:85px}
+body:has(#toolDock:not([hidden])) #toast{bottom:84px}
+dialog:has(.decisionActions){width:min(600px,94%)}
+.decisionActions{gap:16px;margin:10px 0 14px}
+.decisionActions [data-pick]{border:1px solid var(--line);font-size:14px;padding:0 10px}
+.outcome{border-radius:12px;padding:14px 16px;background:var(--soft);display:grid;gap:4px}
+.outcome small{font-weight:600;color:var(--accent)}
+.outcome strong{font-size:18px;text-wrap:pretty}
+.outcome span,.tradeoffs{font-size:14px;line-height:1.65;color:var(--text)}
+.tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-block:17px}
+#panel .tradeoffs h3{font-size:14px;margin:0 0 4px;color:#087152}
+#panel .tradeoffs>div+div h3{color:#9e4b11}
+[data-theme=dark] #panel .tradeoffs h3{color:#7de1bb}
+[data-theme=dark] #panel .tradeoffs>div+div h3{color:#ffc88a}
+#panel .toolFacts{margin:10px 0}
+.firstTry{padding-left:22px}
+.firstTry li::marker{color:var(--accent);font-weight:700}
+#trySample{display:block}
+.linkInfo{flex-wrap:wrap;gap:6px 13px;font-size:13px;margin:10px 0;color:var(--muted)}
+.linkInfo a,.linkInfo a:hover{color:var(--accent)}
+.linkInfo .okLink{color:var(--text)}
+dialog:has(#toolMatch){width:min(960px,96%)}
+#toolMatch h2{padding-right:40px;font-size:22px}
+#toolMatch p{font-size:14px;margin:5px 0;color:var(--muted)}
+.matchControls{margin:12px 0;gap:12px}
+#emptyMatch{margin-left:auto;white-space:nowrap;flex:none}
+#addTool{min-width:0;width:min(390px,100%);font-size:14px;min-height:42px;background:var(--faint);color:var(--ink);padding-inline:11px;border-radius:9px;border:1px solid var(--line)}
+.matchScroll{max-height:56dvh;overflow:auto;border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain}
+#toolMatch table{border-spacing:0;border-collapse:separate;width:100%;font-size:14px;line-height:1.55;text-align:left}
+#toolMatch :is(td,th){min-width:172px;color:var(--text);text-align:left;vertical-align:top;padding:11px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#toolMatch th{background:var(--faint);color:var(--ink)}
+#toolMatch tr>:first-child{position:sticky;left:0;min-width:90px;width:100px;z-index:1;font-size:13px}
+#toolMatch thead th{position:sticky;top:0;z-index:2;background:var(--paper)}
+#toolMatch thead th:first-child{z-index:3}
+#toolMatch thead th:not(:first-child){min-width:180px}
+#toolMatch thead button{font-weight:650;text-align:left;justify-content:start}
+#toolMatch thead .logo{width:26px;height:26px;flex:none}
+#toolMatch [data-remove-tool]{display:flex;font-size:12px;color:var(--muted);min-height:28px;font-weight:500}
+#toolMatch [data-remove-tool]:hover{color:var(--accent)}
+#toolMatch .claim{padding:6px 10px;font-size:13px}
+#toolMatch .checkLine{white-space:normal}
+#toolMatch .matchControls:has(#emptyMatch:only-child){margin-block:2px}
+#toolMatch [data-remove-tool]{text-decoration:underline;text-underline-offset:3px}
+#toolMatch thead button[data-product]{color:var(--accent)}
+#toolMatch :is(td,th):last-child{border-right:0}
+#toolMatch tbody tr:last-child>*{border-bottom:0}
+#tagHome:empty{display:none}
+#panel:has(.decisionActions) .modalActions{margin-top:18px}
+#panel:has(.decisionActions) .close{z-index:1}
+#skillHub .skillCard:hover,.courseCard:hover{border-color:var(--accent)}
+#skillHub .skillCard:focus-within,.toolCard:focus-within,#results article:focus-within{border-color:var(--accent)}
+#panel .tradeoffs>div{min-width:0}
+#filterSheet{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;max-height:86dvh;overscroll-behavior:contain}
+.sheetTitle{background:var(--paper);position:sticky;top:0;padding:10px 15px;gap:18px;z-index:2;border-bottom:1px solid var(--line)}
+.sheetTitle h2{font-size:17px;margin-right:auto}
+#closeSheet{width:36px;height:36px;background:var(--faint);border-radius:50%}
+#filterSheet #tagPanel{margin:0;padding:0 16px;border:0;display:flex;flex-direction:column;min-height:0}
+#filterSheet[open]{display:flex;flex-direction:column}
+#filterSheet #tagChoices{overflow-y:auto;overscroll-behavior:contain;padding:8px 1px}
+#filterSheet .tagChoice[aria-pressed=true]{background:var(--blue);color:#fff}
+#filterSheet .sheetTitle,#filterSheet .tagFooter{flex:none}
+#filterSheet .tagFooter{margin:0}
+#filterSheet .tagFooter{position:sticky;bottom:0;background:var(--paper);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#filterSheet #tagDone{min-height:44px}
+@media(max-width:1100px){
+  #toolGroups button{padding-inline:9px}
+  .toolCard .product{gap:7px}
+  .toolCard .save{top:17px}
+  .toolCard [data-pick] .icon{display:none}
+  .toolCard [data-pick]{padding-inline:3px}
+}
+@media(max-width:760px){
+  #exploreHub .hero .copy{padding-block:14px 10px}
+  #exploreHub .catalogBar{grid-template-columns:minmax(0,1fr) auto auto;gap:0 5px}
+  #openCompare,#tagToggle{font-size:13px;padding-inline:8px;min-height:40px}
+  #openCompare span{display:none}
+  #openCompare .icon{margin-right:3px}
+  #toolGroups button{padding-inline:10px}
+  #toolDock{bottom:calc(var(--dock) + 12px);right:14px}
+  body:has(#toolDock:not([hidden])) #toast{bottom:calc(var(--dock) + 72px)}
+  .toolCard [data-pick]{min-height:40px;font-size:13px;padding-inline:5px}
+  .toolCard [data-pick] .icon{display:block}
+  .toolCard .product{gap:10px}
+  #toolMatch h2{font-size:19px}
+  #toolMatch table{font-size:13px}
+  #toolMatch :is(td,th),#toolMatch thead th:not(:first-child){min-width:124px;padding:9px 8px}
+  #toolMatch tr>:first-child{width:69px;min-width:69px;font-size:12px}
+  #toolMatch thead .logo{display:none}
+  #toolMatch [data-remove-tool]{min-height:32px}
+  dialog:has(#toolMatch) #panel{padding:18px 10px 12px}
+  #toolMatch .matchScroll{max-height:54dvh}
+  #toolMatch .matchControls:has(#emptyMatch:only-child)::before{content:"左右滑动查看更多";font-size:12px;color:var(--muted)}
+  #toolMatch .matchScroll th[scope=row]{text-wrap:balance}
+  #addTool,#toolQuery{font-size:16px}
+  .tradeoffs{grid-template-columns:1fr;gap:10px}
+  #searchHints{padding:8px 12px;margin-block:8px}
+  #hintList button,#quickHints button{padding:6px 8px;min-height:36px;font-size:13px}
+  #hintList{max-height:124px;overflow:auto}
+  .hintBar{font-size:12px;gap:9px}
+  #forgetSearch{font-size:12px}
+}
+@media(max-width:365px){
+  .toolCard [data-pick] .icon,#openCompare .icon{display:none}
+  .toolCard .product{gap:7px}
+  #toolMatch :is(td,th),#toolMatch thead th:not(:first-child){min-width:112px}
+}

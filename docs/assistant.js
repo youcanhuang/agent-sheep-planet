@@ -76,7 +76,7 @@ const Assistant=(()=>{
   let kitPage=0,area='cn',selectedKit=0;
   function kits(){
     openDialog(`<div id="kitGuide">
-      ${heading(kitPage?'AI 学院':'工具箱')}
+      ${heading(kitPage?'AI 学院':'工具组合')}
       <div class="guideControls">
         <div role="group" aria-label="工具组合视图">
           <button data-guide="0" aria-pressed="${kitPage===0}">分类速查</button>
@@ -89,7 +89,7 @@ const Assistant=(()=>{
     drawGuide();
   }
   function drawGuide(){
-    $('#kitGuide #detailTitle').textContent=kitPage?'AI 学院':'工具箱';
+    $('#kitGuide #detailTitle').textContent=kitPage?'AI 学院':'工具组合';
     select('guide',kitPage);
     const target=$('#guideContent');
     if(kitPage){
@@ -160,7 +160,7 @@ const Assistant=(()=>{
     for(const d of items)skillSaved.add(d.id);
     const stored=persist('saved',[...saved])&&persist('skillSaved',[...skillSaved]);
     render();renderSkills();
-    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的背包」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
+    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的 AI 工作台」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
   }
   function inspect(b){
     const back=$('#kitGuide')?kits:$('#taskRows')?tasks:alternatives;

@@ -112,14 +112,24 @@ const Explore=(()=>{
     ['hermesagent','8 9','搭建个人任务助手，测试重复流程','根据虚构任务清单生成一份每日摘要，不连接外部服务。',2],
     ['cline','4','在编辑器中逐步审阅代码修改建议','只分析一段报错原因，逐条解释修复建议。',2]
   ].map(([id,keys,use,example,level=0])=>({id,...profile(id),scenes:keys.split(' ').map(Number),use,example,level}));
+  // 应用目录独立于福利数据，允许只加载基础目录。
+  if(typeof Additions!=='undefined')tools.push(...Additions.tools);
   const aliases=['写文案 写文章 写周报 润色','画画 绘画 生图 做海报 做封面','剪视频 剪辑 做视频 短视频','做PPT 幻灯片 表格 办公','写代码 做网页 建站 编程','读论文 复习 阅读','配音 配乐 作曲','小红书 抖音 自媒体','知识库 助手','工作流 提醒','商品 淘宝','查资料 找资料 搜索'];
   const difficulty=['新手友好','需简单配置','进阶使用'];
   const fee=d=>d.check!=='matched'?'费用待核对':d.kind==='免费安装'?'仅下载免费':d.kind==='开源免费'?'开源项目':d.kind;
-  const tags=t=>[t.ability,t.feature,difficulty[t.level],fee(t.d),t.d.market+'版',...t.access];
+  const usable=d=>d.check==='matched'&&(['免费额度','有免费版'].includes(d.kind)||d.directory&&d.kind==='开源免费');
+  const conditions=t=>[
+    ...(t.access.includes('手机端')?['手机可用']:[]),
+    ...(t.access.includes('网页端')?['无需下载']:[]),
+    ...(usable(t.d)?['免费可用']:[]),
+    ...t.access.filter(s=>['中文界面','本地处理','无需注册','无需 API Key','软件可商用','无水印导出需升级','免费版有水印'].includes(s))
+  ];
+  const tags=t=>[...new Set([t.ability,t.feature,difficulty[t.level],fee(t.d),t.d.market+'版',...t.access,...conditions(t)])];
   const groupTags=items=>[
     ['功能与特点',[...new Set(items.flatMap(t=>[t.ability,t.feature]))]],
     ['产品版本',['国内版','海外版'],true],['费用',[...new Set(items.map(t=>fee(t.d)))],true],
-    ['上手难度',difficulty,true],['使用方式',[...new Set(items.flatMap(t=>t.access))]]
+    ['上手难度',difficulty,true],['使用方式',[...new Set(items.flatMap(t=>t.access.filter(s=>!conditions(t).includes(s))))]],
+    ['使用条件',[...new Set(items.flatMap(conditions))]]
   ];
   function tagLessons(search){
     const {tagKey}=intent(search);
@@ -141,7 +151,10 @@ const Explore=(()=>{
   };
   const groups=['全部工具','今日精选','新手必备','常用推荐','最新收录','国内版','有免费额度','小众精选','编辑推荐'];
   const lists={'常用推荐':'deepseekchat doubao jianying openai claude canvacn metaso qianwen trae jimeng','小众精选':'ima make dify workbuddy qwen n8n notebooklm comate','编辑推荐':'metaso feishu jimeng deepseekchat notebooklm trae suno gamma'};
-  const live=()=>{const map=new Map(allDeals().filter(isActive).map(d=>[d.id,d]));return tools.filter(t=>map.has(t.id)).map(t=>({...t,d:map.get(t.id)}))};
+  const live=()=>{
+    const map=new Map(allDeals().filter(isActive).map(d=>[d.id,d]));
+    return tools.filter(t=>t.d?.directory||map.has(t.id)).map(t=>t.d?t:{...t,d:map.get(t.id)});
+  };
   // 按目标匹配课程，工具名、场景与收费条件仍独立过滤，避免搜索一个品牌却推荐整类工具。
   const tasks=[
     ['poster',1,/小红书.{0,5}封面|封面|海报|插画|画画|画图|生图|配图|绘画|图片设计|文生图/,'jimeng canvacn klingcn runway'],
@@ -169,7 +182,7 @@ const Explore=(()=>{
     const cost=['仅下载免费','免费安装','免费试用','开源免费'].find(word=>raw.includes(word));
     const free=!cost&&raw.includes('免费')&&!/平替|替代/.test(raw);
     const key=stripped.replace(cost||'','').replace(/国内版?|国产|海外版?|国外|免费(额度|的)?/g,'').replace(/^的|的$/g,'');
-    const tagKey=key.replace(/^(制作|生成)字幕$/,'字幕配乐').replace(/^ai写作$/,'文案写作');
+    const tagKey=['免费可用','有免费版','免费版有水印'].includes(raw)?raw:key.replace(/^(制作|生成)字幕$/,'字幕配乐').replace(/^ai写作$/,'文案写作');
     return {raw,key,tagKey,free,market,cost:({'免费安装':'仅下载免费','开源免费':'开源项目'})[cost]||cost,lesson:task?.[0],scene:task?.[1],preferred:task?task[3].split(' '):[]};
   }
   function matchTools(items,scene,search){
@@ -185,7 +198,7 @@ const Explore=(()=>{
     const exactTag=tagKey&&items.some(t=>tags(t).some(s=>compact(s)===tagKey));
     const score=t=>{
       if(scene>=0&&!t.scenes.includes(scene)||market&&market!==t.d.market)return 0;
-      if(free&&!(t.d.kind==='免费额度'&&t.d.check==='matched'))return 0;
+      if(free&&!usable(t.d))return 0;
       if(plan.cost&&fee(t.d)!==plan.cost)return 0;
       if(named.length)return named.includes(t)?100:0;
       if(exactTag)return tags(t).some(s=>compact(s)===tagKey)?95:0;

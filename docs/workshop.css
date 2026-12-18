@@ -1,0 +1,162 @@
+/* 4.4 · 主导航、实战任务及学习进度 */
+@media(min-width:761px){
+  header{position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #10244908}
+  html{scroll-padding-top:82px}
+}
+#exploreHub #mobileWork,.searching #workbench,#exploreHub:has(#searchHints:not([hidden])) #workbench{display:none}
+#workbench .sectionLine{margin:20px 0 10px}
+#workbench .sectionLine button,.learnTop button{font-weight:600;color:var(--accent);font-size:14px;gap:4px;min-height:32px}
+#workbench .sectionLine svg{width:16px}
+.jobTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.job-social{--paint:#ffe1e6;--edge:#ffd1dd;--shade:#af3056;--offset:0%}
+.job-slides{--paint:#ffebc8;--edge:#ffdcaa;--shade:#a34d17;--offset:20%}
+.job-video{--paint:#e9e1ff;--edge:#dcd1ff;--shade:#6845af;--offset:40%}
+.job-resume{--paint:#d8f6f0;--edge:#b9ebdf;--shade:#097265;--offset:60%}
+.job-code{--paint:#d7ebff;--edge:#bddcff;--shade:#225abb;--offset:80%}
+.job-weekly{--paint:#fff2c2;--edge:#f7df96;--shade:#99530b;--offset:100%}
+.job,.jobHead{isolation:isolate;position:relative;overflow:hidden;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:16px 20px;background:linear-gradient(112deg,color-mix(in srgb,var(--paint) 42%,white),var(--paint));border:1px solid var(--edge);border-radius:15px;color:#202e4d}
+.job strong,.job small{display:block}
+.job strong{font-size:18px;font-weight:700;line-height:1.5}
+.job small,.jobHead .lessonKicker{font-size:13px;margin-top:3px;color:var(--shade);font-weight:550}
+.job:hover{border-color:var(--shade);color:var(--shade)}
+.job:after,.jobHead:after{position:absolute;content:"";bottom:0;right:0;width:53%;height:30px;background:var(--edge);clip-path:polygon(0 100%,0 83%,14% 83%,14% 70%,24% 70%,24% 55%,35% 55%,35% 38%,57% 38%,57% 52%,79% 52%,79% 35%,87% 35%,87% 15%,100% 15%,100% 100%);z-index:-1}
+.taskArt{position:absolute;right:14px;bottom:2px;width:126px;height:77px;pointer-events:none;image-rendering:pixelated}
+.taskArt img{position:absolute;width:63px;right:10px;bottom:16px;transform:rotate(8deg)}
+.taskArt:before{content:"";position:absolute;bottom:4px;right:14px;width:48px;height:20px;border-radius:14px 14px 4px 4px;background:#fff;box-shadow:0 0 0 2px #1f3860,inset 0 -7px var(--shade)}
+.taskArt .prop{position:absolute;width:58px;height:48px;left:14px;bottom:1px;background:url(assets/workshop/props.svg) var(--offset) center/600% 100% no-repeat;transform:rotate(-7deg)}
+.taskArt .twinkle,.taskArt .twinkle:after{position:absolute;left:8px;top:20px;width:4px;height:13px;background:var(--shade)}
+.taskArt .twinkle:after{content:"";left:-5px;top:5px;width:14px;height:4px;box-shadow:34px -12px white}
+.taskArt .paw{position:absolute;width:15px;height:12px;background:white;border:2px solid #1f3860;border-radius:6px;bottom:7px;left:64px;box-shadow:32px 0 0 -2px white,32px 0 #1f3860}
+.art-slides img,.art-resume img{transform:rotate(-9deg)}
+.art-slides .prop,.art-video .prop{transform:rotate(5deg)}
+.art-video img{bottom:19px}
+.art-code .prop{left:30px;bottom:-2px;transform:none}
+[data-theme=dark] :is(.job,.jobHead){background:linear-gradient(120deg,#1c2b49,color-mix(in srgb,var(--shade) 40%,#182642));border-color:color-mix(in srgb,var(--shade) 62%,#516991);color:var(--ink)}
+[data-theme=dark] :is(.job small,.jobHead .lessonKicker){color:var(--paint)}
+[data-theme=dark] :is(.job,.jobHead):after{opacity:.18}
+[data-theme=dark] .job:hover{border-color:var(--paint)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .taskArt{transition:transform .2s ease}
+  .job:hover .taskArt{transform:translateY(-4px)}
+}
+#exploreHub .sceneArea{margin-top:16px}
+.toolCard .brandIcon img,.brandIcon img{width:84%;height:84%;object-fit:contain;border-radius:20%}
+.toolCard .toolTags .ability{font-weight:600}
+.toolCard .toolTags .tagChoice{border-radius:7px}
+.toolCard .toolUse{color:var(--ink)}
+.emptyTools img{display:block;margin:0 auto 12px;image-rendering:pixelated}
+.loadingCards{grid-column:1/-1;color:var(--muted);text-align:center;padding:15px}
+.loadingCards:after{display:block;content:"";background:linear-gradient(100deg,var(--line),var(--soft),var(--line));background-size:200% 100%;height:130px;margin:12px auto;border-radius:14px}
+@media(prefers-reduced-motion:no-preference){.loadingCards:after{animation:loading44 1.6s infinite linear}}
+@keyframes loading44{to{background-position:200% 0}}
+#learnProgress{padding:16px 20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:20px}
+.learnTop,.learnTop>div,.routeList,.courseActions,.jobTrack,.stepTools,.finishRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.learnTop,.stepTools{justify-content:space-between}
+.learnTop>div{font-size:17px}
+.learnTop span,.jobTrack b{font-size:13px;color:var(--muted);white-space:nowrap}
+.learnTop progress,.jobTrack progress{height:8px;accent-color:var(--blue);width:168px;appearance:none;border:none;border-radius:6px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+.resumeStudy{color:var(--accent);font-weight:600;margin:6px 0 10px;min-height:36px;text-align:left}
+.routeList button,.courseActions button,.finishRow button:not(.primary),.copyStep{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 12px;min-height:38px;font-size:14px;color:var(--text)}
+.courseActions{margin-top:10px}
+.courseActions button{flex:1}
+.courseActions button .icon,.courseCard strong svg{width:16px;height:16px}
+.courseCard strong svg{margin-right:5px;color:var(--accent)}
+:is(.routeList,.courseActions,.finishRow) button:is(:hover,[aria-pressed=true]),.copyStep:not(:disabled):hover{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.routeList [aria-pressed=true]{font-weight:650}
+.allJobs .jobTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px auto}
+.allJobs .job{padding:14px}
+.allJobs strong{font-size:16px}
+.allJobs .taskArt{transform:scale(.8);transform-origin:right bottom;right:3px}
+.jobHead{padding:14px 16px;margin-top:14px}
+.jobHead .taskArt{right:30px}
+.jobHead .lessonKicker{margin:0}
+.jobTrack{margin:14px 0}
+.jobTrack progress{flex:1}
+.jobSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jobSteps button{font-size:13px;border-radius:9px;gap:6px;color:var(--text);padding:10px 2px;background:var(--faint)}
+.jobSteps b{color:var(--accent);font-size:14px}
+.jobSteps button[aria-pressed=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px currentColor;font-weight:650}
+#panel .stepBody h3{margin-top:16px;font-size:17px;outline:none}
+#panel .stepBody label{font-size:14px;font-weight:600;margin:12px 0;gap:5px}
+#panel .stepBody textarea{width:100%;resize:vertical;padding:9px 12px;font:inherit;font-weight:400;font-size:15px;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.jobPrompt{padding:12px 14px;background:var(--faint);border-radius:10px;font-size:14px;line-height:1.65}
+.jobPrompt b{color:var(--accent);font-size:13px}
+.jobPrompt output{display:block;overflow-wrap:anywhere;white-space:pre-wrap;max-height:160px;overflow:auto;margin-top:4px}
+.stepTools,.finishRow{margin-top:12px}
+.stepTools :is(button,a),.finishRow button{flex:auto;min-height:42px}
+.copyStep:disabled{opacity:.6;cursor:default}
+.lesson .privacy{font-size:12px;line-height:1.6;color:var(--muted)}
+.lesson .privacy:last-child{margin-top:14px}
+.contrastSample,.officialShot{border-block:1px solid var(--line);margin:18px 0 10px;padding:12px 0;font-size:14px}
+:is(.contrastSample,.officialShot) summary{cursor:pointer;font-weight:600}
+:is(.contrastSample,.officialShot) small{font-weight:500;color:var(--muted);margin-left:8px}
+.contrastSample div{margin-top:10px;background:var(--faint);border-radius:10px;padding:14px}
+.contrastSample div small{font-weight:600;margin:0;color:var(--accent)}
+.contrastSample button,.officialShot p a{color:var(--accent);min-height:34px}
+.officialShot>a,.officialShot img{display:block;width:100%;height:auto}
+.officialShot img{margin-block:12px;border-radius:9px;border:1px solid var(--line)}
+@media(min-width:761px) and (max-width:1020px){
+  #workbench .taskArt{transform:scale(.72);transform-origin:right bottom;right:1px}
+  #workbench .job{padding-inline:12px}
+  #workbench .job small{font-size:12px}
+  #workbench .jobTiles{gap:9px}
+}
+@media(max-width:760px){
+  #workbench,#exploreHub .launch .studyLaunch{display:none}
+  #exploreHub #mobileWork{display:flex;color:var(--accent);background:var(--soft);margin-right:4px;border:0;border-radius:9px;min-height:36px}
+  .bar nav a[aria-current]{color:var(--accent);background:linear-gradient(var(--soft),transparent);border-radius:12px}
+  .bar nav a[aria-current] .icon{transform:translateY(-1px)}
+  .bar nav a:focus-visible,.bar nav button:focus-visible{outline-offset:-2px}
+  #learnProgress{padding:12px 14px;margin-top:14px}
+  .learnTop>div{font-size:15px;gap:5px}
+  .learnTop progress{display:none}
+  .learnTop button{font-size:13px}
+  .resumeStudy{font-size:14px;margin-top:4px}
+  .routeList{gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .routeList button{font-size:12px;padding:6px 1px}
+  .jobSteps button{flex-direction:column;gap:2px;padding:5px 1px;font-size:12px}
+  .courseActions button{font-size:13px;gap:4px;padding-inline:4px}
+  .jobHead .taskArt{transform:scale(.7);transform-origin:right bottom;right:5px}
+  #panel .stepBody textarea{font-size:16px}
+  dialog:has(.jobPage){max-height:94dvh}
+  #panel[data-view]:has(.jobPage) .panelBack{margin-bottom:0}
+  #panel[data-view] .panelBack+.jobPage .jobHead{margin-top:8px}
+  .jobTrack{margin:10px 0}
+  #panel .stepBody label{margin:9px 0}
+  .jobPrompt{padding:9px 12px}
+  .jobPage .stepTools{margin-top:9px}
+  #panel .jobPage .stepBody h3{margin-top:10px}
+}
+@media(max-width:590px){
+  .allJobs .jobTiles{gap:8px;margin:12px 0}
+  .allJobs .job{padding:10px 8px 54px;justify-content:flex-start}
+  .allJobs .taskArt{transform:scale(.68);right:4px}
+  .allJobs .job strong{font-size:14px}
+  .allJobs .job small{font-size:11px}
+  .jobHead{padding:10px 12px;margin-top:38px}
+  .jobHead .lessonKicker{font-size:12px}
+  .packTools{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){
+  .jobHead .taskArt{transform:scale(.5);right:2px}
+  .jobHead .lessonKicker{font-size:11px}
+  #exploreHub #mobileWork{font-size:11px}
+  .routeList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .allJobs .job small{font-size:10px}
+}
+.posterExhibit{padding:0;white-space:normal;border:0;background:none}
+.posterLab{display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:center;margin:6px 0}
+.posterLab .mockPoster{position:relative;isolation:isolate;background:#c8eaff url(assets/hills.svg) 79% bottom / auto 58% no-repeat;aspect-ratio:3/4;overflow:hidden;border-radius:12px;text-align:center;color:#162d5e}
+.mockPoster div{position:absolute;left:0;right:0;top:12%;display:grid}
+.mockPoster b{font-size:clamp(19px,4vw,27px);letter-spacing:.05em}
+.mockPoster span{font-size:12px;font-weight:600}
+.mockPoster svg{position:absolute;width:62%;bottom:20%;right:4%;z-index:-1;image-rendering:pixelated}
+.crowded .mockPoster svg{width:122%;bottom:22%;right:-14%}
+.crowded .mockPoster div{top:31%}
+.posterLab .assistLink{margin:0}
+@media(max-width:535px){
+  .posterLab{grid-template-columns:1fr;gap:12px}
+  .mockPoster{width:min(190px,85%);margin:auto}
+}

@@ -77,7 +77,7 @@ async function poster(d){
   c.fillStyle='#e5f4ff';c.fillRect(0,0,1080,1440);
   c.imageSmoothingEnabled=false;
   c.drawImage(scene,1080-scene.width*394/scene.height,0,scene.width*394/scene.height,394);
-  line('小羊星球',75,110,56,'#102249',850);line('发现好工具，解锁新技能。',75,174,30);
+    line('小羊星球',75,110,56,'#102249',850);line('找到合适的 AI 工具，把任务真正做完。',75,174,30);
   c.fillStyle='white';c.beginPath();c.roundRect(36,364,1008,1040,40);c.fill();
   line((d.skill?d.tier:grade(d))+' 级   /   '+d.kind+'   /   '+d.category,86,465,34,'#2461ee',650);
   const last=wrap(d.name,570,58);
@@ -109,6 +109,10 @@ async function poster(d){
   return canvas.toDataURL('image/png');
 }
 function feedback(d){
+  if(!$('#giveFeedback').hidden)return showFeedback(d);
+  publicReport(d);
+}
+function publicReport(d){
   openDialog(`<h2 id="detailTitle">失效反馈</h2><p>${d.name}</p><label>遇到了什么问题？
     <select id="reason"><option>入口打不开</option><option>活动已结束</option><option>额度或资格有变化</option><option>信息重复或错误</option></select></label>
     <p>将打开 GitHub 公开反馈草稿。需登录并手动提交，提交后所有人可见。请勿填写账号、密钥或个人信息。</p>

@@ -1,7 +1,7 @@
 'use strict';
 const Companion=(()=>{
   let mode,season,promptEvent;
-  const modes={auto:'自动昼夜',light:'白天',dark:'夜晚'};
+  const modes={auto:'自动昼夜',light:'白天',dark:'夜晚',system:'跟随系统'};
   const scenes={auto:'跟随节日',meadow:'晴空草地',spring:'新春灯笼',winter:'圣诞雪原',newyear:'新年烟花'};
   function setMode(next){
     mode=next;
@@ -10,7 +10,7 @@ const Companion=(()=>{
   }
   function apply(){
     const hour=new Date().getHours();
-    const dark=mode==='auto'?(hour<7||hour>=19):mode==='dark';
+    const dark=mode==='system'?matchMedia('(prefers-color-scheme: dark)').matches:mode==='auto'?(hour<7||hour>=19):mode==='dark';
     if(document.documentElement.dataset.theme!==(dark?'dark':'light')||!$('#theme svg'))setTheme(dark);
     const active=season==='auto'?Insights.scene(today()):season;
     document.documentElement.dataset.scene=active;
@@ -42,7 +42,7 @@ const Companion=(()=>{
     };
   }
   const tutorial=`<section class="firstSteps">
-    <div><span class="illustration"><i>⌕</i><b>AI</b></span><p><strong>先找合适的工具</strong>在「工具箱」按用途选工具，到「AI 学院」跟着示例练习。想给 AI 助手添加技能，可以逛逛「技能库」。</p></div>
+    <div><span class="illustration"><i>⌕</i><b>AI</b></span><p><strong>先找能完成任务的工具</strong>在「工具组合」按任务选工具，到「AI 学院」跟着示例做出成果。想给 AI 助手添加能力，可以逛逛「技能库」。</p></div>
     <div><span class="illustration"><i>✓</i><b>Free</b></span><p><strong>打开详情，看清限制</strong>确认免费范围、学生资格、绑卡和续费要求。待确认的条款请到官网核实。</p></div>
     <div><span class="illustration"><i>↗</i><b>官网</b></span><p><strong>去官网注册并领取</strong>登录或创建账号，按详情步骤选择免费方案。在账户用量页核实到账，再回本站点「标记已领」。</p></div>
     <div class="demoSteps"><button class="primary" data-tool="finder">按用途选工具</button><button data-open="githubcopilot">看领取示例</button></div>
@@ -57,6 +57,7 @@ const Companion=(()=>{
       sky.insertAdjacentHTML('beforeend','<g class="festive spring"><use href="#lantern" x="92"/><use href="#lantern" x="212"/></g><use class="festive winter" href="#snow"/><g class="festive newyear"><use href="#burst" x="88" y="8" color="#ff7752"/><use href="#burst" x="211" y="24" color="#ffda48"/></g>');
     }
     apply();setInterval(apply,60000);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(mode==='system')apply()});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)apply()});
     $('#setup').onclick=settings;
     document.querySelectorAll('.installLink').forEach(b=>b.title='添加到桌面');

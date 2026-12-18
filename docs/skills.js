@@ -130,6 +130,7 @@ function skillDetails(d){
   if(d.command)$('#copyInstall').onclick=e=>copyText(d.command,e.currentTarget);
 }
 async function loadSkills(){
+  if(!skillReady)$('#skillGrid').innerHTML='<div class="loadingCards" role="status">正在读取技能…</div>';
   try{
     const files=await Promise.all(['skill-guide.json','skill-stats.json'].map(async file=>{
       const response=await fetch(file,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
@@ -148,6 +149,7 @@ async function loadSkills(){
   }catch{
     $('#skillStats').innerHTML='暂时无法更新技能目录 <button id="skillRetry">重新加载</button>';
     $('#skillRetry').onclick=loadSkills;
+    if(!skillReady)$('#skillGrid').replaceChildren();
     if(skillReady){for(const d of skillItems){d.command='';d.stale=true;d.growth=null}renderSkills()}
   }finally{Assistant.refreshSkills();if($('#toolQuery').value)Studio.render()}
 }
