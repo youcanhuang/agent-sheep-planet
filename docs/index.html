@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>小羊星球 · AI 工具选型、学习与实战平台</title>
-<meta name="description" content="找到合适的 AI 工具，把任务真正做完。在小羊星球按任务选工具、比较费用和限制，用模板、教程和工作流完成工作、学习和内容创作。">
+<title>小羊星球 · AI 工具、免费资源与技能教程</title>
+<meta name="description" content="省钱、提效、成长，让普通人也能用好 AI。在小羊星球按用途找工具、比较免费额度、跟着分步教程练习，把 AI 用到工作和生活里。">
 <link rel="icon" href="assets/sheep.png">
 <script>
 try {
@@ -44,11 +44,9 @@ try {
 <script src="practice.js?v=1" defer></script>
 <script src="workshop.js?v=1" defer></script>
 <link rel="stylesheet" href="extension.css?v=1">
-<link rel="stylesheet" href="commercial.css?v=1">
 <script src="prompts.js?v=1" defer></script>
 <script src="utility.js?v=1" defer></script>
 <script src="treasure.js?v=1" defer></script>
-<script src="commercial.js?v=1" defer></script>
 <script src="studio.js?v=6" defer></script>
 <script src="app.js?v=16" defer></script>
 <script src="feedback.js?v=2" data-endpoint="" defer></script>
@@ -140,7 +138,6 @@ try {
       <a aria-label="AI 学院" id="academyTab" href="#academy"><i data-i="BookOpen"></i><span class="navLabel"><span>AI </span>学院</span></a>
       <a id="skillsTab" href="#skills"><i data-i="CodeXml"></i>技能库</a>
       <a aria-label="福利中心" id="benefitsTab" href="#benefits"><i data-i="Gift"></i><span class="navLabel">福利<span>中心</span></span></a>
-      <a aria-label="会员服务" id="membershipTab" href="#membership"><i data-i="BadgePercent"></i><span class="navLabel">会员<span>服务</span></span></a>
       <a id="savedTab" href="#saved"><i data-i="Bookmark"></i><span class="navLabel"><span>我的</span>背包</span><span id="count">0</span><span id="alertFlag" hidden aria-label="收藏有动态"></span></a>
     </nav>
     <div class="actions">
@@ -151,8 +148,7 @@ try {
     </div>
   </div>
 </header>
-<main class="wrap" id="membershipHub" hidden></main>
-<div class="wrap savedSwitch" hidden><h1><span class="bag" aria-hidden="true"></span>我的 AI 工作台</h1><a href="#saved">工具与福利</a><a href="#saved-skills">收藏的技能</a></div>
+<div class="wrap savedSwitch" hidden><h1><span class="bag" aria-hidden="true"></span>我的背包</h1><a href="#saved">工具与福利</a><a href="#saved-skills">收藏的技能</a></div>
 <div class="wrap packTools" hidden>
   <button id="savedLearning"><i data-i="GraduationCap"></i>收藏课程</button>
   <button data-helper="tasks"><i data-i="CalendarDays"></i>每日清单</button>
@@ -209,8 +205,8 @@ try {
       <use href="#sheepFlight" class="fly"/>
     </svg>
     <div class="copy">
-      <h1>找到合适的 AI 工具，<br>把任务真正做完<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb508" d="M12 5h4v7h3v3h6v4h-6v3h-3v7h-4v-7H9v-3H3v-4h6v-3h3zM25 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffe64b" d="M12 12h4v3h3v4h-3v3h-4v-3H9v-4h3z"/></svg></h1>
-      <p><span>按任务选工具，比较费用和限制。</span><span>用模板、教程和工作流，把 AI 用到工作和生活里。</span></p>
+      <h1>让每个人都能<br>轻松用好 AI<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb508" d="M12 5h4v7h3v3h6v4h-6v3h-3v7h-4v-7H9v-3H3v-4h6v-3h3zM25 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffe64b" d="M12 12h4v3h3v4h-3v3h-4v-3H9v-4h3z"/></svg></h1>
+      <p><span>省钱、提效、成长，</span><span>选工具、比费用、跟着示例把 AI 用起来。</span></p>
       <form role="search" id="toolSearch">
         <i data-i="Search"></i>
         <input id="toolQuery" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hintList" aria-label="搜索工具、标签、教程、模板、技能和福利" autocomplete="off" placeholder="试试「周报」「做 PPT」" maxlength="120">
@@ -225,8 +221,7 @@ try {
     <a href="#box" id="boxTab"><i data-i="LayoutGrid"></i><span>百宝箱</span></a>
     <a href="#templates"><i data-i="BookMarked"></i>提示词模板</a>
     <button data-helper="alternatives"><i data-i="Search"></i>免费平替</button>
-    <a class="studyLaunch" href="#academy"><i data-i="BookOpen"></i>完成任务</a>
-    <a href="#membership"><i data-i="BadgePercent"></i>会员方案</a>
+    <a class="studyLaunch" href="#academy"><i data-i="BookOpen"></i>实战教程</a>
     <button id="mobileWork" data-work-list>实战工作台</button>
   </div>
   <section id="workbench" aria-label="实战工作台"></section>
@@ -238,7 +233,7 @@ try {
   </section>
   <div class="sceneArea">
     <div class="sectionLine">
-      <h2>按任务找工具</h2>
+      <h2>按用途找工具</h2>
       <button id="clearScene" hidden>取消选择</button>
       <button id="moreScenes" aria-expanded="false" aria-controls="scenes"><span>展开全部</span><i data-i="ChevronDown"></i></button>
     </div>
@@ -280,9 +275,9 @@ try {
       <use href="#magicStar" transform="translate(203 18) rotate(15) scale(.72)"/>
       <use href="#sheepFlight" class="fly"/>
     </svg>
-    <div class="copy"><h1>AI 学院</h1><p><span>从找到工具到完成作品，按任务练习。</span><span>跟着示例，做出可复用的成果。</span></p></div>
+    <div class="copy"><h1>AI 学院</h1><p><span>从提问到自动化，每次练习完成一件小作品。</span><span>跟着示例，动手做一遍。</span></p></div>
   </section>
-  <div class="launch"><a href="#academy">实战路线</a><a href="#templates">模板库</a><button data-helper="academy">国内外工具组合</button><a href="#membership">会员服务</a></div>
+  <div class="launch"><a href="#academy">实战课程</a><a href="#templates">提示词模板</a><button data-helper="academy">国内外工具组合</button></div>
   <div id="schoolBody"></div>
   <footer><span>练习示例由本站编写。请用虚构或已脱敏的材料练习。</span><button class="installLink">添加到桌面</button></footer>
 </main>
@@ -301,7 +296,7 @@ try {
     </svg>
     <div class="copy">
       <h1>福利中心<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb508" d="M12 5h4v7h3v3h6v4h-6v3h-3v7h-4v-7H9v-3H3v-4h6v-3h3zM25 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffe64b" d="M12 12h4v3h3v4h-3v3h-4v-3H9v-4h3z"/></svg></h1>
-      <p><span>查额度、比条件、跟踪变化。</span><span>先用免费权益，再决定哪些工具值得订阅。</span></p>
+      <p><span>查免费额度、比领取条件，跟踪每天可领的福利。</span><span>查额度、比条件、看更新。</span></p>
       <form role="search" id="search">
         <i data-i="Search"></i>
         <input id="query" type="search" aria-label="搜索工具、额度或福利" autocomplete="off" placeholder="搜索工具、额度或福利…" maxlength="120">
@@ -355,7 +350,6 @@ try {
 <dialog id="filterSheet" aria-labelledby="filterHeading">
   <div class="sheetTitle"><h2 id="filterHeading">标签筛选</h2><button id="resetSheet">重置</button><button id="closeSheet" aria-label="关闭筛选"><i data-i="X"></i></button></div>
 </dialog>
-<dialog id="commerceDialog" aria-labelledby="commerceDialogTitle"><div id="commerceDialogBody"></div></dialog>
 <button id="toolDock" hidden aria-haspopup="dialog"><i data-i="LayoutList"></i>工具对比 <span></span></button>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>

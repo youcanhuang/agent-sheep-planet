@@ -95,13 +95,11 @@ const Studio=(()=>{
     const hash=location.hash;
     const school=['#academy','#templates'].includes(hash);
     const benefits=hash==='#benefits'||hash==='#saved';
-    const membership=hash==='#membership';
     $('#dealsHub').hidden=!benefits;
     $('#schoolHub').hidden=!school;
     $('#boxHub').hidden=hash!=='#box';
-    $('#membershipHub').hidden=!membership;
-    $('#exploreHub').hidden=school||benefits||membership||skillMode()||hash==='#box';
-    const active=school?'academyTab':membership?'membershipTab':hash==='#benefits'?'benefitsTab':hash==='#skills'?'skillsTab':
+    $('#exploreHub').hidden=school||benefits||skillMode()||hash==='#box';
+    const active=school?'academyTab':hash==='#benefits'?'benefitsTab':hash==='#skills'?'skillsTab':
       hash==='#saved'||hash==='#saved-skills'?'savedTab':'allTab';
     for(const link of document.querySelectorAll('header a:not(.brand)')){
       if(link.id===active)link.setAttribute('aria-current','page');
@@ -109,7 +107,6 @@ const Studio=(()=>{
     }
     Chooser.refresh();
     if(school)schoolPage(hash==='#templates');
-    if(membership)Commercial.show();
     $('#guide span').textContent=benefits?'领取指南':'新手指南';
   }
   function toolCard(t){
@@ -208,7 +205,7 @@ const Studio=(()=>{
     level=0;
     if(!templates)Workshop.resetRoute(true);
     $('#schoolHub h1').textContent=templates?'提示词模板库':'AI 学院';
-    $('#schoolHub .hero p').innerHTML=templates?'<span>填入你的素材，预览完整提示词，再复制到合适的工具。</span><span>填内容，预览，再复制。</span>':'<span>从找到工具到完成作品，按任务练习。</span><span>跟着示例，做出可复用的成果。</span>';
+    $('#schoolHub .hero p').innerHTML=templates?'<span>填入你的素材，预览完整提示词，再复制到合适的工具。</span><span>填内容，预览，再复制。</span>':'<span>从提问到自动化，每次练习完成一件小作品。</span><span>跟着示例，动手做一遍。</span>';
     for(const a of document.querySelectorAll('#schoolHub .launch a'))a.classList.toggle('selected',a.hash===location.hash);
     $('#schoolBody').innerHTML=`${templates?'':'<section id="learnProgress" aria-label="学习进度与路线"></section>'}<div class="sectionLine"><h2>${templates?'按任务选模板':'按阶段选课'}</h2>
       <label class="classSearch">${icon('Search')}<input type="search" id="classQuery" aria-label="搜索${templates?'模板':'课程'}" placeholder="搜索主题、标签或工具" maxlength="80"></label></div>

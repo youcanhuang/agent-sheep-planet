@@ -160,7 +160,7 @@ const Assistant=(()=>{
     for(const d of items)skillSaved.add(d.id);
     const stored=persist('saved',[...saved])&&persist('skillSaved',[...skillSaved]);
     render();renderSkills();
-    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的 AI 工作台」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
+    $('#kitMessage').textContent=stored?`已收藏 ${tools.length} 个工具和 ${items.length} 个技能，在「我的背包」中分栏查看。`:'保存不完整，部分收藏仅本次有效。';
   }
   function inspect(b){
     const back=$('#kitGuide')?kits:$('#taskRows')?tasks:alternatives;

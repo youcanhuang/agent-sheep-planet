@@ -42,7 +42,7 @@ const Companion=(()=>{
     };
   }
   const tutorial=`<section class="firstSteps">
-    <div><span class="illustration"><i>⌕</i><b>AI</b></span><p><strong>先找能完成任务的工具</strong>在「工具组合」按任务选工具，到「AI 学院」跟着示例做出成果。想给 AI 助手添加能力，可以逛逛「技能库」。</p></div>
+    <div><span class="illustration"><i>⌕</i><b>AI</b></span><p><strong>先找合适的工具</strong>在「工具组合」按用途选工具，到「AI 学院」跟着示例练习。想给 AI 助手添加技能，可以逛逛「技能库」。</p></div>
     <div><span class="illustration"><i>✓</i><b>Free</b></span><p><strong>打开详情，看清限制</strong>确认免费范围、学生资格、绑卡和续费要求。待确认的条款请到官网核实。</p></div>
     <div><span class="illustration"><i>↗</i><b>官网</b></span><p><strong>去官网注册并领取</strong>登录或创建账号，按详情步骤选择免费方案。在账户用量页核实到账，再回本站点「标记已领」。</p></div>
     <div class="demoSteps"><button class="primary" data-tool="finder">按用途选工具</button><button data-open="githubcopilot">看领取示例</button></div>

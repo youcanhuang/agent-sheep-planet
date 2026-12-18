@@ -226,7 +226,7 @@ function render(){
   $('#clear').hidden=!query.value;$('#search kbd').hidden=!!query.value;
   const changed=state.collection||words.length||advanced.length||state.category!==defaultFilters.category;
   $('#summary').hidden=!state.saved&&!changed;
-  $('#summary strong').textContent=(state.saved?'我的 AI 工作台':state.collection||'筛选结果')+' · '+filtered.length+(state.saved?' 项收藏':' 项福利')+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
+  $('#summary strong').textContent=(state.saved?'我的背包':state.collection||'筛选结果')+' · '+filtered.length+(state.saved?' 项收藏':' 项福利')+(advanced.length?'（'+advanced.map(k=>state[k]).join('、')+'）':'');
   $('#reset').hidden=!changed;
   const emptySaved=state.saved&&!saved.size;
   $('#empty').hidden=filtered.length>0;
@@ -296,9 +296,9 @@ function details(d){
   popup.dataset.deal=d.id;
 }
 $('#guide').onclick=()=>skillMode()?skillHelp():$('#dealsHub').hidden?openDialog(`<h2 id="detailTitle">从这里开始</h2>
-  <h3>想把任务做完？</h3><p>输入任务或选一个场景，点「使用示例」看上手步骤。点卡片上的「对比」，可同时比较三款工具的费用、适用人群和局限。常用推荐和难度由编辑整理。国内版按产品版本分类，实际可用范围以官网为准。</p>
-  <h3>想练出可复用的方法？</h3><p>AI 学院按五个阶段安排练习。先看成品示例，打开模板，填入自己的材料，再复制给所选工具。提示词就是你给 AI 的任务说明。</p>
-  <h3>想控制工具成本？</h3><p>福利中心可以对比领取条件、额度和变化。免费安装只代表下载免费。点书签把工具、福利或技能存到本机的「我的 AI 工作台」。</p>
+  <h3>想找到合适的工具？</h3><p>输入任务或选一个场景，点「使用示例」看上手步骤。点卡片上的「对比」，可同时比较三款工具的费用、适用人群和局限。常用推荐和难度由编辑整理。国内版按产品版本分类，实际可用范围以官网为准。</p>
+  <h3>想跟着做一遍？</h3><p>AI 学院按五个阶段安排练习。先看成品示例，打开模板，填入自己的材料，再复制给所选工具。提示词就是你给 AI 的任务说明。</p>
+  <h3>想看免费范围？</h3><p>福利中心可以对比领取条件和额度。免费安装只代表下载免费。点书签把工具、福利或技能存到本机的「我的背包」。</p>
   <div class="resourceLinks"><button data-tool="finder">按用途选工具</button><button data-lesson="ask">开始第一课</button><button data-template="weekly">试用周报模板</button></div>`):openDialog(`<h2 id="detailTitle">领取指南</h2>
   ${Companion.tutorial}<h3>怎样看懂福利</h3><p>今日新增按北京时间首次收录计算。今日精选从近期匹配来源的福利中每天轮选 5 项，数量不足时按实际展示。S 级为编辑优选的长期订阅、较大额度或实用开发权益，A 级为常用资源，B 级为短期试用、安装或折扣。评级仅供参考。</p>
   <p>已核对表示来源的主要条款匹配，不保证账号符合资格。软件限免含认证后的限期使用权。7 天内截止按自然日计算，截止日当天仍会显示。</p>
