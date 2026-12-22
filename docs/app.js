@@ -169,6 +169,7 @@ function statView(label){
   state.saved=false;
   Object.assign(state,defaultFilters);query.value='';
   if(label==='已核对')state.status='已核对';
+  if(label==='待核对')state.status='待核对';
   if(['今日新增','7 天内截止'].includes(label))state.collection=label;
   order.value=label==='7 天内截止'?'即将截止':label==='今日新增'?'最新收录':'推荐排序';
   render();$('.toolbar').scrollIntoView();
