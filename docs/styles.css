@@ -340,6 +340,10 @@ li+li{margin-top:4px}
 #stats button:hover,#stats button:hover strong,#stats button:nth-child(2) strong{color:var(--accent)}
 #stats button:last-child strong{color:#bd550c}
 [data-theme=dark] #stats button:last-child strong{color:#ffb777}
+#reviewStat{border:1px solid #f2c996;border-radius:999px;padding:4px 9px;background:#fff6e9;color:#a6530e;font-size:12px;white-space:nowrap;cursor:pointer}
+#reviewStat:hover{border-color:#d98232;background:#ffedd8}
+[data-theme=dark] #reviewStat{border-color:#795033;background:#3d2b23;color:#ffcb94}
+[data-theme=dark] #reviewStat:hover{border-color:#b97842;background:#4b3024}
 .overview .updateLine{margin:0;gap:10px}
 #catalogWarning{color:var(--muted);margin:10px 0}
 .overview:has(+#catalogWarning[hidden]+#notice:not([hidden])){border-radius:0;border-bottom:none}
