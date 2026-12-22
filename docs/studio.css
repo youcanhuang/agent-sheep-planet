@@ -166,6 +166,27 @@ dialog:has(.lesson){width:min(640px,94%)}
 [data-theme=dark] #schoolHub .launch .selected{color:#ffbd85}
 #schoolHub .studyPath [aria-pressed=true]{background:#af5011}
 #skillHub .skillRanks button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #9060f5}
+/* 频道页的首屏以内容为主，保留像素场景但降低装饰占比。 */
+#skillHub .copy,#dealsHub .copy{padding-block:30px}
+[data-theme=dark] #skillHub .hero::before,[data-theme=dark] #dealsHub .hero::before{filter:hue-rotate(80deg) saturate(.78) brightness(.72)}
+
+/* 技能榜单统一成一组轻量分段控件，减少选中态抢焦。 */
+#skillHub .skillRanks{
+  gap:4px;margin:8px 0 12px;padding:4px 6px;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)
+}
+#skillHub .skillRanks button{padding:7px 12px;border:0;border-radius:8px;white-space:nowrap}
+#skillHub .skillRanks button[aria-pressed=true]{background:var(--soft);color:var(--accent);box-shadow:none}
+#skillHub .browse{padding:11px 14px;margin-bottom:13px}
+#skillHub .skillFilters{gap:8px;margin-top:8px;padding-top:8px}
+
+/* 福利页把辅助入口压成一条可扫描的工具带，让第一组福利更早出现。 */
+#dealsHub .station{margin-top:10px;padding:5px;gap:3px}
+#dealsHub .station button{padding-inline:12px}
+#dealsHub .collections{margin:8px 0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 2px 3px}
+#dealsHub .collections::-webkit-scrollbar{display:none}
+#dealsHub .collections button{min-width:112px;padding-block:7px;background:var(--paper);border:1px solid transparent}
+#dealsHub .browse{padding:10px 14px;margin-bottom:12px}
 :root:not([data-theme=dark]) .savedSwitch[hidden]~#dealsHub .hero{--sky:#ffd677;--haze:#fff7de}
 .savedSwitch:not([hidden])~#dealsHub .hero{--sky:#50cdb0;--haze:#d5f8ec}
 [data-theme=dark] .savedSwitch:not([hidden])~#dealsHub .hero{--sky:#1b6b66;--haze:#18384c}
@@ -220,6 +241,7 @@ dialog:has(.lesson){width:min(640px,94%)}
   .bar .actions #skillsTab{font-size:13px;gap:4px;color:var(--accent);font-weight:600;min-height:40px}
   #skillsTab .icon{width:17px}
   #skillsTab[aria-current]{box-shadow:inset 0 -2px currentColor}
+  .bar nav [data-helper="kits"]{display:none}
   .bar nav{position:fixed;bottom:0;left:0;right:0;height:var(--dock);padding:4px 5px env(safe-area-inset-bottom,0px);z-index:12;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -5px 24px #1737650a;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0}
   .bar nav :is(a,button){flex-direction:column;gap:3px;min-height:52px;height:100%;font-size:12px;line-height:1.35;font-weight:550}
   .bar nav :is(a,button) .icon{display:block;margin:0;width:22px;height:22px}
@@ -353,4 +375,17 @@ dialog:has(#kitGuide){--blue:#087f73;--accent:#06685f;--soft:#dff6ef}
 @media(max-width:370px){
   .toolTags{gap:4px}
   .toolTags .tagChoice{padding-inline:5px}
+}
+
+@media(max-width:760px){
+  #skillHub .skillRanks{margin:5px 0 8px;padding:3px;overflow-x:auto;scrollbar-width:none}
+  #skillHub .skillRanks::-webkit-scrollbar{display:none}
+  #skillHub .skillRanks button{flex:0 0 auto;padding:7px 10px;font-size:12px}
+  #skillHub .browse{padding:8px;margin-bottom:10px}
+  #skillHub .skillFilters{padding-top:7px;margin-top:5px}
+  #dealsHub .station{overflow-x:auto;scrollbar-width:none}
+  #dealsHub .station::-webkit-scrollbar{display:none}
+  #dealsHub .station button{flex:0 0 auto;min-width:94px}
+  #dealsHub .collections{margin-block:4px 8px}
+  #dealsHub .browse{padding:8px;margin-bottom:10px}
 }
