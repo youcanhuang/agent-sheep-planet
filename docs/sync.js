@@ -37,10 +37,12 @@ function displayReport(report,notice){
   }
   refreshExtras();
   review+=[...extras,...Mainland.products].filter(d=>isActive(d)&&d.check!=='matched').length;
-  const message=notice+' · '+ctime(report.at).slice(5)+' 检查';
+  const message=notice+' · '+dateStamp(report.at)+' 检查';
   $('#freshness').textContent=message;
   $('#reviewStat').textContent=review?'待核对 '+review+' 项':'全部匹配';
   $('#reviewStat').classList.toggle('attention',!!review);
+  $('#reviewStat').hidden=!review;
+  $('#reviewStat').setAttribute('aria-label',review?'查看待核对福利':'所有福利均已匹配');
   $('#stamp').textContent='上次检查 '+ctime(report.at)+'（北京时间）';
   render();
   if(popup.open&&popup.dataset.deal){
@@ -88,6 +90,8 @@ function startUpdates(){
   const cache=read('status2',null);
   displayReport(valid(cache)&&cache.at>=fallback.at?cache:fallback,endpoint?'本地记录':'离线版');
   $('#sync').hidden=!endpoint;
+  $('#reviewStat').onclick=()=>statView('待核对');
+  $('#reviewStat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();statView('待核对')}};
   if(!endpoint)return;
   $('#sync').onclick=()=>sync(true);
   sync();
