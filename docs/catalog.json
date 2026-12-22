@@ -53,9 +53,9 @@
     {
       "id": "edu-github-copilot",
       "key": "github-copilot",
-      "name": "GitHub Copilot",
+      "name": "GitHub Copilot 学生版",
       "category": "编程开发",
-      "intro": "AI 编程助手",
+      "intro": "学生专属 AI 编程助手",
       "benefit": "学生版不限代码补全次数，聊天与智能体有限额且仅可自动选模型",
       "source": "education",
       "added": 1797297573724,
