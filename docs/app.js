@@ -132,11 +132,12 @@ function claim(d,label=d.action||(d.kind==='开源免费'?'看项目':'去领取
 }
 function checkLine(d){
   const status=!isActive(d)?(d.withdrawn?'已下架':'已结束'):d.check==='matched'?'已核对':'待核对';
-  return '<span class="checkLine '+(status==='已核对'?'ok':'')+'">'+status+(d.checked?' · '+(status==='已核对'?'':'上次 ')+dateStamp(d.checked):'')+'</span>';
+  const detail=status==='已核对'?'来源主要条款已匹配':'领取前请先查看官方规则';
+  return '<span class="checkLine '+(status==='已核对'?'ok':'')+'" title="'+detail+'">'+status+(d.checked?' · '+(status==='已核对'?'':'上次 ')+dateStamp(d.checked):'')+'</span>';
 }
 function shareControls(d){
   return (isActive(d)?'<button data-action="copy">复制</button><button data-action="share">文案与海报</button>':'')+
-    '<button data-action="report">失效反馈</button>';
+    '<button data-action="more" aria-expanded="false">更多</button><span class="moreActions" hidden><button data-action="report">失效反馈</button></span>';
 }
 function card(d){
   return `<article data-offer="${d.id}">
@@ -232,7 +233,7 @@ function render(){
   $('#empty').hidden=filtered.length>0;
   $('#empty').innerHTML=emptySaved?
     `${icon('Bookmark')}<h2>还没有收藏工具或福利</h2><p>点卡片右上角的书签，就能在这里找到它。</p><a href="#all" class="primary">去探索广场</a>`:
-    `${icon('SearchX')}<h2>没有找到匹配的福利</h2><p>试试更短的关键词，或清除当前筛选。</p><button class="primary">清除筛选</button>`;
+    `${icon('SearchX')}<h2>没有找到匹配的福利</h2><p>试试更短的关键词，或清除当前筛选。</p><div class="emptySuggestions"><span>可以试试</span><button data-search="学生">学生福利</button><button data-search="每日刷新">每日刷新</button><button data-search="开源">开源工具</button></div><button class="primary">清除筛选</button>`;
   if(!emptySaved)$('#empty button').onclick=reset;
 }
 function reset(){
@@ -307,9 +308,18 @@ $('#guide').onclick=()=>skillMode()?skillHelp():$('#dealsHub').hidden?openDialog
   <h3>在这台设备上收藏</h3><p>点击书签可收藏或取消。收藏保存在当前浏览器，清理网站数据、更换浏览器或移动本地文件后可能无法读取。</p>
   <div class="note">云端计划每小时检查一次官网。打开页面时同步最新结果，停留在前台时每 5 分钟同步一次。刷新页面不会重新检查官网。只更新明确的额度，待核对项保留历史信息。不代领、不收款，也不需要你的账号密码。</div>`);
 document.addEventListener('click',e=>{
+  const suggestion=e.target.closest('[data-search]');
+  if(suggestion){query.value=suggestion.dataset.search;render();query.focus();return}
   const control=e.target.closest('[data-action],[data-stat],[data-due]');
   if(control){
     if(control.dataset.stat)return statView(control.dataset.stat);
+    if(control.dataset.action==='more'){
+      const menu=control.parentElement.querySelector('.moreActions');
+      const expanded=control.getAttribute('aria-expanded')==='true';
+      if(menu)menu.hidden=expanded;
+      control.setAttribute('aria-expanded',String(!expanded));
+      return;
+    }
     const id=control.dataset.due||control.closest('[data-offer]').dataset.offer;
     const d=allDeals().find(item=>item.id===id);
     if(!d)return;
