@@ -152,6 +152,7 @@ async function loadSkills(){
     $('#skillRepo').innerHTML='<option value="">全部仓库</option>'+repos.map(r=>'<option>'+r+'</option>').join('');
     if(repos.includes(selected))$('#skillRepo').value=selected;
     $('#skillStats').innerHTML=`<span><b>${items.length}</b> 个技能</span><span><b>${repos.length}</b> 个仓库</span><span>更新于 ${skillDay(stats.at)}</span>`;
+    $('#skillGrid').removeAttribute('aria-busy');
     renderSkills();
   }catch{
     $('#skillStats').innerHTML='暂时无法更新技能目录 <button id="skillRetry">重新加载</button>';
