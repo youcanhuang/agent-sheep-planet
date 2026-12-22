@@ -384,6 +384,12 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
 .bottom{margin-top:11px;padding-top:12px}
 .links{font-size:13px;gap:14px;color:var(--text);flex-wrap:wrap}
 .links button{height:30px}
+.moreActions{display:inline-flex;gap:8px;align-items:center}
+.moreActions[hidden]{display:none}
+.moreActions button{color:var(--muted)}
+.emptySuggestions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 auto 18px;color:var(--muted);font-size:13px}
+.emptySuggestions button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 10px;color:var(--text);cursor:pointer}
+.emptySuggestions button:hover{color:var(--accent);border-color:var(--accent);background:var(--soft)}
 #panel .links{justify-content:space-between;margin:12px 0;color:var(--accent);font-size:14px}
 #panel .added{font-size:12px;color:var(--muted)}
 #panel h2{padding-right:18px;overflow-wrap:anywhere}
