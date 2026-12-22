@@ -134,7 +134,10 @@ function skillDetails(d){
   if(d.command)$('#copyInstall').onclick=e=>copyText(d.command,e.currentTarget);
 }
 async function loadSkills(){
-  if(!skillReady)$('#skillGrid').innerHTML='<div class="loadingCards" role="status">正在读取技能…</div>';
+  if(!skillReady){
+    $('#skillStats').innerHTML='<span class="loadingText" role="status">正在读取技能目录…</span>';
+    skillLoading();
+  }
   try{
     const files=await Promise.all(['skill-guide.json','skill-stats.json'].map(async file=>{
       const response=await fetch(file,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
