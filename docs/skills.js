@@ -103,6 +103,10 @@ function renderSkills(){
   $('#skillGrid').innerHTML=matches.length?matches.map(skillCard).join(''):`<div class="skillEmpty">${icon('SearchX')}<p>${message}</p>
     ${location.hash==='#saved-skills'&&!skillSaved.size?'<a href="#skills" class="primary">逛技能库</a>':'<button class="primary" data-skill="reset">查看全部</button>'}</div>`;
 }
+function skillLoading(){
+  $('#skillGrid').setAttribute('aria-busy','true');
+  $('#skillGrid').innerHTML=Array.from({length:3},(_,i)=>`<article class="skillSkeleton" aria-hidden="true"><div class="skeletonLine wide"></div><div class="skeletonLine"></div><div class="skeletonBlock"></div><div class="skeletonLine short"></div></article>`).join('');
+}
 function skillHelp(){
   openDialog(`<h2 id="detailTitle">如何使用技能库</h2>
     <h3>先看技能能做什么</h3><p>Skills 是给 AI 助手用的任务说明包。打开教程，看示例并核对所需软件。适用助手是建议的使用环境，未经逐个安装验证。</p>
