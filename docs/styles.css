@@ -459,6 +459,10 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
   #stats strong{font-size:17px}
   .overview .updateLine{margin-top:3px}
   #notice [data-stat]{white-space:nowrap}
+  #dealsHub .collections{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0 2px 3px;scrollbar-width:none}
+  #dealsHub .collections::-webkit-scrollbar{display:none}
+  #dealsHub .collections button{flex:0 0 auto;min-width:102px;padding:5px 9px;background:var(--faint);border:1px solid transparent}
+  #dealsHub .collections button[aria-pressed=true]{border-color:var(--accent)}
 }
 @media(max-width:380px){
   #shortcuts button,#order{font-size:12px;padding:6px}
