@@ -155,10 +155,12 @@ async function loadSkills(){
     $('#skillGrid').removeAttribute('aria-busy');
     renderSkills();
   }catch{
-    $('#skillStats').innerHTML='暂时无法更新技能目录 <button id="skillRetry">重新加载</button>';
-    $('#skillRetry').onclick=loadSkills;
-    if(!skillReady)$('#skillGrid').replaceChildren();
+    const localPreview=location.protocol==='file:';
+    $('#skillStats').innerHTML=localPreview?'本地预览受限':'暂时无法更新技能目录';
+    if(!skillReady)$('#skillGrid').innerHTML=`<div class="skillEmpty" role="alert">${icon(localPreview?'Globe2':'RefreshCw')}<h2>${localPreview?'本地预览无法读取技能目录':'技能目录暂时不可用'}</h2><p>${localPreview?'Safari 的本地文件安全策略会阻止读取同目录 JSON。请打开线上页面，或通过本地服务器访问。':'网络连接或数据校验失败，请稍后重试。'}</p>${localPreview?'<a class="primary" target="_blank" rel="noopener" href="https://youcanhuang.github.io/agent-sheep-planet/#skills">打开线上技能库</a>':''}<button id="skillRetry" class="secondaryAction">重新加载</button></div>`;
+    if($('#skillRetry'))$('#skillRetry').onclick=loadSkills;
     if(skillReady){for(const d of skillItems){d.command='';d.stale=true;d.growth=null}renderSkills()}
+    $('#skillGrid').removeAttribute('aria-busy');
   }finally{Assistant.refreshSkills();if($('#toolQuery').value)Studio.render()}
 }
 function initSkills(){
