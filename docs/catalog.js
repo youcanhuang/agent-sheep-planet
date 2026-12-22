@@ -1,11 +1,18 @@
 'use strict';
 const site='https://youcanhuang.github.io/agent-sheep-planet/';
 const extras=[];
-const allDeals=()=>[...deals,...Mainland.products,...extras];
+const allDeals=()=>{
+  const seen=new Set();
+  return [...deals,...Mainland.products,...extras].filter(d=>d?.id&&!seen.has(d.id)&&seen.add(d.id));
+};
 const isActive=d=>!d.withdrawn&&days(d)>=0;
 const isNew=d=>ctime(d.added).slice(0,10)===today();
 const ageLimit=36*3600000;
-const dateStamp=t=>ctime(t).slice(5);
+const dateStamp=t=>{
+  const value=ctime(t);
+  if(!/^\d{4}-\d{2}-\d{2}/.test(value))return value;
+  return value.slice(5,10).replace('-','月')+'日'+(value.length>10?' '+value.slice(11):'');
+};
 let catalogAt=0,catalogWarning='',mainlandReport;
 function validCatalog(data){
   if(!Number.isSafeInteger(data?.at)||data.at<=0||data.at>Date.now()+600000||
