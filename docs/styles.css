@@ -534,6 +534,13 @@ article .benefit strong{font-size:17px;font-weight:650;line-height:1.45;color:va
 .skillEmpty{grid-column:1/-1;text-align:center;color:var(--text);padding:40px 0}
 .skillEmpty>svg{width:40px;height:40px;color:var(--accent)}
 .skillEmpty p{margin:10px 0 20px}
+.skillEmpty .secondaryAction{margin-left:8px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:var(--accent);background:var(--paper);cursor:pointer}
+.skillEmpty .secondaryAction:hover{border-color:var(--accent);background:var(--soft)}
+.skillSkeleton{border-radius:17px;background:var(--paper);border:1px solid var(--line);padding:20px;min-height:250px;overflow:hidden}
+.skeletonLine,.skeletonBlock{border-radius:8px;background:linear-gradient(90deg,var(--faint) 25%,var(--soft) 50%,var(--faint) 75%);background-size:220% 100%;animation:skeletonPulse 1.4s ease-in-out infinite}
+.skeletonLine{height:16px;width:68%;margin-bottom:16px}.skeletonLine.wide{height:23px;width:48%;margin-top:4px}.skeletonLine.short{width:38%;margin-top:18px}.skeletonBlock{height:76px;margin-top:22px}
+@keyframes skeletonPulse{0%{background-position:200% 0}100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.skeletonLine,.skeletonBlock{animation:none}}
 .skillExample,.installCode{display:block;font-size:14px;line-height:1.7;overflow-wrap:anywhere;background:var(--faint);border-radius:10px;padding:14px;margin:10px 0}
 .installCode{font-size:13px;user-select:all}
 #panel .skillSave{margin:0;color:var(--accent)}
